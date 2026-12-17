@@ -1,5 +1,7 @@
-# 小羊个人作品集 · 互动展厅
+# Lily Yang · 小羊个人作品集
 
-2026-12-17，新增互动前的私有备份。旧作品集未改动，未开启 GitHub Pages。
+2026-12-17 发布版：互动展厅、产品运营与市场营销案例、演示视频。
 
-源文件为 `opening/` 和 `前期参考/素材核对/data.js`。完整恢复需三份 `gallery-snapshot-*.zip`（含素材）与 `SNAPSHOT.md`。若压缩包尚未出现在仓库，请勿把此源码提交视为完整备份。
+[浏览作品集](https://yllld8848lilyang.github.io/lily-portfolio-gallery/)
+
+本地预览：在仓库根目录运行 `python3 -m http.server 8000`，打开 `http://localhost:8000/opening/`。
