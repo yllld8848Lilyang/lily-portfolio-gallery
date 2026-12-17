@@ -5,6 +5,7 @@ window.portfolioEnglish = {
     {title:'University of Leeds', role:'MSc in International Marketing Management'},
     {title:'Zhejiang University of Water Resources and Electric Power', role:'Bachelor’s degree in Human Resource Management'}
   ],
+  companyContext: {"insightloop":["Wuyou Media","A Chinese creator-management and digital media company. Xiao U is its in-house AI tool for content teams; Insight Loop is the separate feedback tool I built to help improve it."],"wuyou":["Wuyou Media","A Chinese creator-management and digital media company that works with online creators and brands on content production and commercial partnerships."],"didi":["DiDi / Xiaoju Charging","DiDi is a Chinese mobility platform best known for ride-hailing. Xiaoju Charging is its electric-vehicle charging business in China."],"zeekr":["Zeekr / Lynk & Co","Zeekr is a Chinese premium electric car brand in the Geely group. This event was for Lynk & Co, another automotive brand in the group."],"xingyao":["Xingyao Group","A Chinese fire-safety products business. My e-commerce team promoted portable fire extinguishers for home and car use."],"rush":["Rush","A Chinese travel and outdoor activities platform that organises group trips. My work combined trip promotion, community coordination and leading groups."],"biskery":["The Biskery","A bakery in Leeds, UK, that makes personalised biscuits, including biscuits printed with customers’ photographs."],"fusion":["FUSION UGC Studio","A four-person student team at the University of Leeds, not a commercial agency. We made social videos about everyday products and for a local business."]},
   works: {
     insightloop: {
       title: "InsightLoop",
@@ -166,11 +167,13 @@ window.portfolioEnglish = {
       ]
     },
     media: {
-      title:'Student Union President', role:'Campus experience',
-      tagline:'Covering more than 200 campus events together',
-      body:[
-        'I served as student union president at Zhejiang University of Water Resources and Electric Power. My campus media work included covering events and producing stories for the university’s WeChat account with the team.',
-        'The media team covered more than 200 events and published 397 articles.'
+      title:'Student Union President', role:'Campus experience · Head of Communications and Planning, Youth Media Centre',
+      tagline:'From editorial planning and interviews to recurring campus coverage',
+      star:[
+        ['Situation','Campus events needed more than one-off coverage','At Zhejiang University of Water Resources and Electric Power, four teams in the Youth Media Centre worked together to cover campus events and produce articles and films.'],
+        ['Task','Keep two recurring content strands on schedule','As head of Communications and Planning, I moved from reporting and editing into series planning, cross-team coordination and member training. My team worked on a senior-student interview series and a recurring youth-learning bulletin.'],
+        ['Action','Connect planning, filming and publishing','For the interview series, we planned topics, prepared interviews and scripts, and coordinated filming and live events with the video team. For the bulletin, we turned participation data into illustrated recaps and used a template to hand off the next issue.'],
+        ['Result','12 recorded editions and 22 bulletin articles','In my annual report, our planning team recorded 12 editions of the interview series, including two in-person sessions, and published 22 bulletin articles. Separately, the operations team published 397 WeChat articles that year, including 42 originals.']
       ]
     },
     visual: {

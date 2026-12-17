@@ -10,6 +10,10 @@ try {
  if(saved === 'zh' || saved === 'en') lang = saved;
 } catch {} // Local file previews can run without storage.
 const t = (zh, en) => lang === 'zh' ? zh : en;
+function companyContext(id){
+ const profile=window.portfolioEnglish.companyContext[id];
+ return lang==='en'&&profile?'<aside class="company-context" aria-label="Company or project background"><strong>'+profile[0]+'</strong>'+profile[1]+'</aside>':'';
+}
 function localise(w){
  if(lang === 'zh') return w;
  const translation = english.works[w.id];
@@ -33,7 +37,7 @@ const publicDemos=Object.freeze({
  house:'https://yllld8848lilyang.github.io/inspiration-house/'
 });
 const demoFor=id=>publicDemos[id]?{url:publicDemos[id]}:null;
-const textOnly=id=>id==='media';
+const textOnly=id=>id==='media'; // Title plate in the gallery and directory, not in case details.
 const hasLeadFilm=id=>id==='piano'||id==='biskery'||id==='xingyao';
 function demoArt(id){
  if(id!=='fusion')return '<img alt="" src="'+src(cover(id))+'">';
@@ -116,15 +120,15 @@ const frames=[
  ['xingyao',-114,44,16,.86,0], ['rush',-107,75,24,1.65,2],
  ['media',-86,13,13,.73,0], ['visual',-83,58,19,1.58,1],
  ['zeekr',-59,43,24,1.62,2], [null,-48,19,10,1.65,-1,'banquet.jpg'],
- ['luozi',-21,49,25.5,1.5,2,'luozi.png'], ['house',-30,73,18,1.72,0],
+ ['piano',-21,49,25.5,1.76,2], ['house',-30,73,18,1.72,0],
  [null,-25,18,15,1.7,-1,'fusion-char-gran.jpg'],
- ['piano',-11,15,21.5,1.76,0], ['insightloop',1,76,24,1.67,1],
+ ['luozi',-11,15,20.5,1.5,0,'luozi.png'], ['insightloop',1,76,24,1.67,1],
  [null,7,28,10,1.56,-1,'fusion-char-memory.jpg'],
  ['fusion',23,20,21,2048/1325,1,'fusion-hero-selected.png'], ['biskery',29,51,23,1.71,2],
  [null,27,73,15,1.65,-1,'biskery-boxes-hd.jpg'],
- ['yunshiji',58,68,19,.82,1], [null,59,26,13,1.72,-1,'study.jpg'],
+ ['didi',58,68,21,1.34,1], [null,59,26,13,1.72,-1,'study.jpg'],
  ['wuyou',84,42,22,1.74,2], [null,80,10,17,1.69,-1,'sichuan.png'],
- ['didi',110,65,21,1.34,1], [null,98,82,12,1.7,-1,'lynk.jpg']
+ ['yunshiji',110,65,19,.82,1], [null,98,82,12,1.7,-1,'lynk.jpg']
 ];
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const trail=$('#cursor-trail'), letters=trail.firstElementChild;
@@ -138,13 +142,15 @@ const motion=Object.freeze({
  yaw:90, cameraTau:148, pointerTau:74, focusDwell:time('focus-dwell',128),
  focusGrace:time('focus-grace',168), turnStep:30, settle:0.16, dragPx:8,
  dragGuard:time('drag-guard',230), maxFrame:48,
- intro:time('intro-total',1760), cueOut:time('cue-out',230),
+ intro:time('sample-arrival-time',3500), hold:time('sample-type-hold',280),
+ arrivalDepth:Number(token('sample-arrival-depth',2720)), arrivalDepthMobile:Number(token('sample-arrival-depth-mobile',1900)), sand:time('sample-sand-time',1800), cueOut:time('cue-out',230),
  cueStagger:time('cue-stagger',84), close:time('portal-close',225),
  open:time('portal-open',270), content:time('portal-content',380),
  flight:time('portal-flight',520), ease:token('ease-cinema','cubic-bezier(.22,.72,.22,1)'),
  leave:token('ease-exit','cubic-bezier(.38,.12,.74,.62)')
 });
-const camera={base:0,yaw:0,hover:0,pitch:0,level:0,drag:null,raf:0,last:0,suppressUntil:0,absolute:false};
+let arrivalMs=null;
+const camera={introAt:null,base:0,yaw:0,hover:0,pitch:0,level:0,drag:null,raf:0,last:0,suppressUntil:0,absolute:false};
 const marker={x:0,y:0,tx:0,ty:0,cx:0,cy:0,visible:false,inside:false,burst:false,lit:null,tail:[],dx:0,dy:0,candidate:null,changedAt:0,lastHit:0};
 const coarseMotion=matchMedia('(pointer: coarse)');
 const compact=matchMedia('(max-width: 680px)');
@@ -155,6 +161,84 @@ const mobileMode=()=>compact.matches||coarseMotion.matches;
 const gallery=$('#gallery');
 const quiet=()=>reducedMotion.matches;
 let introTimer=0;
+
+let entryDust=null;
+function destroyEntryDust(){
+ if(!entryDust)return;
+ entryDust.canvas.remove();entryDust=null;
+ document.body.classList.remove('entry-grains');
+}
+function prepareEntryDust(){
+ destroyEntryDust();
+ const canvas=document.createElement('canvas');
+ const w=innerWidth,h=innerHeight;
+ const scale=Math.min(1.5,devicePixelRatio||1);
+ canvas.width=Math.ceil(w*scale);canvas.height=Math.ceil(h*scale);
+ const ctx=canvas.getContext('2d');
+ const stamp=document.createElement('canvas');
+ const sw=Math.ceil(w*.77),sh=Math.min(250,h);
+ const sx=Math.floor((w-sw)/2),sy=Math.floor((h-sh)/2);
+ stamp.width=sw;stamp.height=sh;
+ const paper=stamp.getContext('2d',{willReadFrequently:true});
+ const glyphs=[...document.querySelectorAll('#words i')];
+ if(!ctx||!paper||!glyphs.length)return;
+ for(const glyph of glyphs){
+  const rect=glyph.getBoundingClientRect(),style=getComputedStyle(glyph);
+  paper.font=style.fontWeight+' '+style.fontSize+' '+style.fontFamily;
+  paper.textAlign='center';paper.textBaseline='middle';
+  paper.fillStyle=style.color;
+  paper.globalAlpha=Number(style.opacity)||.93;
+  const letter=getComputedStyle($('#listen')).textTransform==='uppercase'?glyph.textContent.toLocaleUpperCase(lang):glyph.textContent;
+  paper.fillText(letter,rect.left+rect.width/2-sx,rect.top+rect.height/2-sy);
+ }
+ const pixels=paper.getImageData(0,0,sw,sh).data, dots=[];
+ for(let y=0;y<sh;y++)for(let x=0;x<sw;x++){
+  const alpha=pixels[(y*sw+x)*4+3]/255;
+  if(alpha<.21)continue;
+  const seed=Math.random(), angle=Math.random()*Math.PI*2, edge=(x/sw-.5);
+  dots.push({x:x+sx,y:y+sy,alpha,delay:105+(1-x/sw)*380+seed*255,
+   duration:640+seed*415,dx:38+Math.cos(angle)*(35+seed*140)+edge*74,
+   dy:-40+Math.sin(angle)*(25+seed*125),size:.7+seed*.85,tone:Math.min(3,Math.floor(seed*4))});
+ }
+ if(!dots.length)return;
+ canvas.id='entry-dust';canvas.setAttribute('aria-hidden','true');
+ document.body.append(canvas);document.body.classList.add('entry-grains');
+ ctx.scale(scale,scale);entryDust={canvas,ctx,w,h,dots};
+ drawEntryDust(0);
+}
+function drawEntryDust(ms){
+ if(!entryDust)return;
+ if(ms>motion.sand){destroyEntryDust();return;}
+ const {ctx,w,h,dots}=entryDust;
+ ctx.clearRect(0,0,w,h);
+ const tones=['#f5e6ce','#f4eee4','#f0d8aa','#a99479'];
+ for(const d of dots){
+  const life=clamp((ms-d.delay)/d.duration,0,1);
+  if(life>=1)continue;
+  const drift=life*(.35+life*.65);
+  ctx.fillStyle=tones[d.tone];ctx.globalAlpha=d.alpha*Math.pow(1-life,1.35);
+  ctx.fillRect(d.x+d.dx*drift,d.y+d.dy*drift+life*life*21,d.size*(1-.36*life),d.size*(1-.36*life));
+ }
+ ctx.globalAlpha=1;
+}
+// The viewpoint stays still. Each frame travels independently towards its final plane.
+function arrivalFlight(item,narrow){
+ if(arrivalMs===null)return null;
+ const wing=clamp(Math.abs(item.bearing)/90,0,1);
+ const delay=motion.hold+wing*390+(2-item.depth)*42;
+ const u=clamp((arrivalMs-delay)/(motion.intro-delay),0,1);
+ const k=.79, exponent=1.72, d=1/(k/exponent+(1-k)/2);
+ const progress=u<k?d*k/exponent*(u/k)**exponent:1-d*(1-k)/2*((1-u)/(1-k))**2;
+ const rest=1-progress;
+ return {
+  xScale:1-rest*(.34+wing*.28),
+  yScale:1-rest*.28,
+  z:rest*(narrow?motion.arrivalDepthMobile:motion.arrivalDepth)*(.90+wing*.23+(2-item.depth)*.085),
+  wings:1-smooth(clamp((u-.70)/.30,0,1)),
+  alpha:smooth(clamp((arrivalMs-delay-145)/670,0,1))* (.76+progress*.24)
+ };
+}
+
 const credit=$('#space-credit');
 const panels=[];
 for(const [id,bearing,lane,width,aspect,depth,file] of frames){
@@ -173,7 +257,7 @@ for(const [id,bearing,lane,width,aspect,depth,file] of frames){
  el.style.setProperty('--delay',(.24+Math.abs(bearing%30)*.022+Math.max(0,depth)*.07)+'s');
  el.style.setProperty('--card-light',depth<0?.31:.45+depth*.12);
  if(id)el.onclick=e=>{
-  if(performance.now()<camera.suppressUntil||dialog.open)return;
+  if(performance.now()<camera.suppressUntil||dialog.open||gallery.dataset.phase==='arrival')return;
   const selected=marker.inside&&marker.lit&&!mobileMode()&&e.detail>0 ? marker.lit : el;
   const targetId=selected.dataset.id;
   scatterLabel();
@@ -255,21 +339,23 @@ function paintOrbit(){
  const painted=[];
  for(const item of panels){
   const delta=item.bearing-camera.yaw;
+  const flight=arrivalFlight(item,narrow);
   const theta=delta*deg, sn=Math.sin(theta), cs=Math.cos(theta);
   const radius=[980,790,686,570][item.depth+1];
-  const x=radius*sn, y=(item.lane/100-.5)*h*radius/f*(narrow?.70:1), z=radius*cs;
+  const x=radius*sn*(flight?.xScale??1), y=(item.lane/100-.5)*h*radius/f*(narrow?.70:1)*(flight?.yScale??1), z=radius*cs+(flight?.z??0);
   const cy=y*orbit-z*lift, cz=y*lift+z*orbit;
   const clothW=clamp(item.width*w*(narrow?2.54:1)/100,narrow?96:118,narrow?296:489);
   const worldW=clothW*(narrow?.97:1.02), worldH=worldW/item.aspect;
   const ux=cs, uy=sn*lift, uz=-sn*orbit;
   const vx=0,vy=orbit,vz=lift;
   const left=x-ux*worldW/2, top=cy-uy*worldW/2-vy*worldH/2, depth=cz-uz*worldW/2-vz*worldH/2;
-  const vis=cz>radius*.26&&depth>radius*.21?smooth(clamp((68-Math.abs(delta))/16,0,1)):0;
+  const arc=68+(flight?.wings??0)*45;
+  const vis=smooth(clamp((arc-Math.abs(delta))/16,0,1))*smooth(clamp((depth-radius*.18)/(radius*.1),0,1))*(flight?.alpha??1);
   const el=item.el;
-  assignImage(item,Math.abs(delta)<77||(!lightweight.matches&&Math.abs(delta)<94));
+  assignImage(item,vis>0||Math.abs(delta)<77||(!lightweight.matches&&Math.abs(delta)<94));
   el.style.setProperty('--orbit-visibility',vis);
   el.classList.toggle('outside-arc',vis===0);
-  if(item.id&&el!==document.activeElement)el.tabIndex=vis>.26?0:-1;
+  if(item.id&&el!==document.activeElement)el.tabIndex=vis>.26&&gallery.dataset.phase!=='arrival'?0:-1;
   if(!vis)continue;
   const d=1/depth;
   const cols=[
@@ -336,6 +422,11 @@ function tickOrbit(now){
  camera.level+=(camera.pitch-camera.level)*k;
  const mk=quiet()?1:1-Math.exp(-dt/motion.pointerTau);
  marker.x+=(marker.tx-marker.x)*mk;marker.y+=(marker.ty-marker.y)*mk;
+ if(camera.introAt!==null){
+  const elapsed=now-camera.introAt;
+  arrivalMs=elapsed;drawEntryDust(elapsed);
+  if(elapsed>=motion.intro){finishIntro();if(document.activeElement===document.body)$('#replay').focus({preventScroll:true});}
+ }
  paintOrbit();
  const angularVelocity=Math.abs(camera.yaw-previous)*1000/dt;
  scene.style.setProperty('--sweepblur',quiet()?'0px':Math.min(2.2,angularVelocity*.019)+'px');
@@ -345,7 +436,7 @@ function tickOrbit(now){
   trail.style.transform='translate3d('+marker.x+'px,'+marker.y+'px,0)';
   letterLag=stepTrail();
  }
- if(Math.abs(target-camera.yaw)+Math.abs(camera.pitch-camera.level)+Math.abs(marker.tx-marker.x)+Math.abs(marker.ty-marker.y)+letterLag>motion.settle||candidatePending)scheduleOrbit(true);
+ if(Math.abs(target-camera.yaw)+Math.abs(camera.pitch-camera.level)+Math.abs(marker.tx-marker.x)+Math.abs(marker.ty-marker.y)+letterLag>motion.settle||candidatePending||camera.introAt!==null)scheduleOrbit(true);
  else camera.last=0;
 }
 function scheduleOrbit(continueFrame=false){
@@ -396,6 +487,7 @@ function scatterLabel(){
  },motion.cueOut+motion.cueStagger);
 }
 scene.addEventListener('pointermove',e=>{
+ if(camera.introAt!==null)return;
  const w=scene.clientWidth||innerWidth,h=scene.clientHeight||innerHeight;
  if(camera.drag&&camera.drag.id===e.pointerId){
   const dx=e.clientX-camera.drag.x,dy=e.clientY-camera.drag.y;
@@ -455,7 +547,7 @@ function refreshInputMode(){
 }
 window.addEventListener('resize',refreshInputMode);
 coarseMotion.addEventListener?.('change',refreshInputMode);
-function clearParallax(){camera.absolute=false;camera.base=0;camera.hover=0;camera.pitch=0;camera.yaw=0;camera.level=0;hideMarker();paintOrbit();}
+function clearParallax(){destroyEntryDust();camera.introAt=null;arrivalMs=null;camera.absolute=false;camera.base=0;camera.hover=0;camera.pitch=0;camera.yaw=0;camera.level=0;hideMarker();paintOrbit();}
 reducedMotion.addEventListener?.('change',()=>{clearParallax();finishIntro();});
 // Original ambient score: eight slow bars and a felt-piano-like attack.
 let ctx,on=false,master,musicGain,musicSource,musicBuffer;
@@ -517,7 +609,9 @@ function clickSound(soft=false){
  source.buffer=buffer;filter.type='lowpass';filter.frequency.value=soft?1900:3150;
  source.connect(filter).connect(master);source.start();
 }
-function setSound(enable){
+let ambientStartTimer=0;
+function setSound(enable,deferScore=false){
+ clearTimeout(ambientStartTimer);
  if(enable&&!ctx){
    try{
     ctx=new AudioContext();master=ctx.createGain();master.connect(ctx.destination);
@@ -530,7 +624,8 @@ function setSound(enable){
    master.gain.value=enable?.6:0;
    if(enable){
     ctx.resume().catch(()=>setSound(false));
-    startAmbient();
+    if(deferScore&&!musicBuffer)ambientStartTimer=setTimeout(()=>{if(on){startAmbient();syncAmbient();}},75);
+    else startAmbient();
    }else if(musicSource){
     musicSource.stop();musicSource.disconnect();musicSource=null;
    }
@@ -542,6 +637,8 @@ function setSound(enable){
 }
 function finishIntro(){
  clearTimeout(introTimer);
+ camera.introAt=null;arrivalMs=null;destroyEntryDust();
+ gallery.inert=!document.body.classList.contains('open');
  gallery.dataset.phase='ready';
  gallery.querySelector('footer').inert=false;
  $('#orbit-controls').inert=false;
@@ -551,18 +648,21 @@ function finishIntro(){
 function enter(listen,instant=false){
  clearTimeout(introTimer);
  const already=document.body.classList.contains('open');
- setSound(listen);
- gallery.dataset.phase=instant||quiet()||already?'ready':'arrival';
+ setSound(listen,!instant);
+ gallery.dataset.phase=instant||quiet()||already||staticSpace()?'ready':'arrival';
+ const arriving=gallery.dataset.phase==='arrival';
+ if(arriving)prepareEntryDust();
  document.body.classList.add('open');
- $('#entry').inert=true;gallery.inert=false;
+ $('#entry').inert=true;gallery.inert=arriving;
  if(gallery.dataset.phase==='arrival'){
   gallery.querySelector('footer').inert=true;
   $('#orbit-controls').inert=true;
   $('#directory').setAttribute('aria-hidden','true');$('#directory').tabIndex=-1;
-  introTimer=setTimeout(finishIntro,motion.intro);
+  camera.absolute=false;camera.base=0;camera.hover=0;camera.pitch=0;camera.yaw=0;camera.level=0;hideMarker();
+  camera.introAt=performance.now();arrivalMs=0;paintOrbit();scheduleOrbit();
  }else finishIntro();
  refreshInputMode();
- if(!instant)$('#replay').focus({preventScroll:true});
+ if(!instant&&!arriving)$('#replay').focus({preventScroll:true});
 }
 $('#listen').onclick=()=>enter(true);$('#silent').onclick=()=>enter(false);
 $('#audio').onclick=()=>setSound(!on);
@@ -640,7 +740,7 @@ function syncRoute(from=null){
  if(next==='space'){if(viewer.open)viewer.close();closePortal();if(document.body.classList.contains('open'))finishIntro();return;}
  if(viewer.open&&!hash.endsWith('?image')){viewer.close();if(next===old)return;}
  if(!dialog.open||next!==old||historyClosing)openPage(next,from);
- if(hash.endsWith('?image')&&validCases.has(next)&&!textOnly(next)&&next!=='fusion'&&!hasLeadFilm(next)&&!viewer.open)enlarge(false);
+ if(hash.endsWith('?image')&&validCases.has(next)&&next!=='fusion'&&!hasLeadFilm(next)&&!viewer.open)enlarge(false);
  if((next==='index'||next==='demos')&&validCases.has(old)&&previousOrigin.view===next){
   dialog.scrollTop=previousOrigin.top;
   [...dialog.querySelectorAll(next==='index'?'.row':'[data-case]')].find(e=>(e.dataset.id||e.dataset.case)===previousOrigin.id)?.focus({preventScroll:true});
@@ -937,6 +1037,7 @@ function renderFusionWebsite(w){
 }
 function renderPage(){
  const article=$('article');
+ article.dataset.activeCase=page;
  article.querySelectorAll('video').forEach(v=>v.pause());
  flushFilms();
  article.dataset.view=page==='index'||page==='demos'?page:'detail';
@@ -974,14 +1075,95 @@ function renderPage(){
   article.innerHTML='<small>LILY YANG</small><h1 id="heading">'+t('联系','Contact')+'</h1><p>'+t('欢迎就产品运营、内容运营和市场营销机会交流。','Open to conversations about product operations, content operations and marketing.')+'</p><a class="primary-live" href="https://github.com/yllld8848Lilyang" target="_blank" rel="noopener noreferrer">'+t('在 GitHub 查看项目和个人资料','View projects and profile on GitHub')+' ↗</a><p><a href="#/resume">'+t('查看简历','View CV')+' →</a></p>';
  } else {
   const w=localise(works.find(item=>item.id===page));
-  article.innerHTML='<small>'+[w.role,w.time].filter(Boolean).join('　/　')+'</small>'+(w.honour?'<span class="case-honour">'+w.honour+'</span>':'')+'<h1 id="heading" lang="'+(/[\u3400-\u9fff]/.test(w.title)?document.documentElement.lang:'en')+'">'+w.title+'</h1><p>'+w.tagline+'</p>'+(w.id==='fusion'?renderFusionWebsite(w):w.id==='wuyou'?'<a class="primary-live" href="'+routePath('insightloop')+'">'+t('查看 Insight Loop 项目','View the Insight Loop case study')+' →</a>':liveLink(w,'primary-live'))+
-   (hasLeadFilm(w.id)?(w.id==='xingyao'?renderXingyaoCover():'')+renderEvidence(w.id):textOnly(w.id)||w.id==='fusion'?'':'<figure class="album"><button class="photo" aria-label="'+t('放大图片','Enlarge image')+'"><img alt=""></button><figcaption class="image-controls">'+controls(false)+'</figcaption>'+'</figure>')+
-   (w.story?.length?renderStoryOverview(w.story):w.star?.length?renderCaseStar(w.star):w.body.map(line=>'<p>'+line+'</p>').join(''))+(w.id==='house'?renderHouseInstall():w.id==='didi'?renderDidiReview():'')+(hasLeadFilm(w.id)?'':renderEvidence(w.id))+renderCaseSteps(w.id)+
+  article.innerHTML='<small>'+[w.role,w.time].filter(Boolean).join('　/　')+'</small>'+(w.honour?'<span class="case-honour">'+w.honour+'</span>':'')+'<h1 id="heading" lang="'+(/[\u3400-\u9fff]/.test(w.title)?document.documentElement.lang:'en')+'">'+w.title+'</h1><p>'+w.tagline+'</p>'+companyContext(w.id)+(w.id==='fusion'?renderFusionWebsite(w):w.id==='wuyou'?'<a class="primary-live" href="'+routePath('insightloop')+'">'+t('查看 Insight Loop 项目','View the Insight Loop case study')+' →</a>':liveLink(w,'primary-live'))+
+   (hasLeadFilm(w.id)?(w.id==='xingyao'?renderXingyaoCover():'')+renderEvidence(w.id):w.id==='fusion'?'':'<figure class="album"><button class="photo" aria-label="'+t('放大图片','Enlarge image')+'"><img alt=""></button><figcaption class="image-controls">'+controls(false)+'</figcaption>'+'</figure>')+
+   (w.id==='insightloop'?renderLoopTrial()+renderCaseStar(t(loopCase.zh,loopCase.en)):w.story?.length?renderStoryOverview(w.story):w.star?.length?renderCaseStar(w.star):w.body.map(line=>'<p>'+line+'</p>').join(''))+(w.id==='house'?renderHouseInstall():w.id==='didi'?renderDidiReview():'')+(hasLeadFilm(w.id)?'':renderEvidence(w.id))+renderCaseSteps(w.id)+
    w.links.filter(link=>link.url!==demoFor(w.id)?.url&&!/\/(?:lily-portfolio|new_profile-v2)(?:\/|$)/i.test(new URL(link.url).pathname)).map(link=>'<a href="'+link.url+'" rel="noopener noreferrer" target="_blank">'+link.name+'　↗</a>').join('')+renderNextCase(w.id);
-  if(!textOnly(w.id)&&w.id!=='fusion'&&!hasLeadFilm(w.id))refreshPhotos();
+  if(w.id!=='fusion'&&!hasLeadFilm(w.id))refreshPhotos();
  }
  activateEvidence(article);
+ if(page==='insightloop')bindLoopTrial(article);
 }
+const loopCase={
+ zh:[
+  ['背景','问题收得到，改完却难追踪','在无忧传媒，编导、剪辑和设计师用小U同学拆视频、写脚本和做海报。早期由问卷星收集、运营人工整理，历史提报、需求顺序和上线回访没有连起来。'],
+  ['任务','把「收集意见」变成「验证改动」','我想让运营能回看原始问题、判断先改什么，并追到原提报人，确认改动是否真的解决了卡点。'],
+  ['行动','独立设计 Insight Loop，保留人工判断','我开发了从出题、分发、反馈复核到排序与回访的流程。AI 辅助归纳，运营可看原文并改排序；回访没解决，就让同一条需求回池重排。'],
+  ['结果','内部跑了约一个月，至少三轮','实习期间，我和带教用它做了至少三轮问卷与回访。上方是决策微体验，也可打开独立原型体验完整流程。']
+ ],
+ en:[
+  ['Situation','Feedback was collected, but fixes were hard to verify','At Joy Media, teams used Small U for video analysis, scripting and posters. Surveys collected responses and operations sorted them manually, but earlier reports, priorities and post-release follow-ups were disconnected.'],
+  ['Task','Move from collecting feedback to validating changes','I wanted operators to find the original issue, decide what to address first and go back to the person who reported it to see if the fix worked.'],
+  ['Action','Build Insight Loop and keep operators in control','I designed and built the workflow from survey creation and distribution to review, prioritisation and follow-up. AI assisted synthesis; operators could review and reorder results. Unresolved requests returned to the same backlog.'],
+  ['Result','About a month in use, across at least three rounds','During my internship, my mentor and I ran at least three rounds of surveys and follow-up. Try the decision exercise above or open the independent prototype for the complete workflow.']
+ ]
+};
+const loopTape=[
+ ['看反馈','Read feedback','两类需求都有人提，先看它们卡住了谁。','Both requests came up in research. Start with who was blocked.'],
+ ['排优先级','Make the call','这一周，你先排哪一条？','What would you prioritise this week?'],
+ ['验收与回访','Follow up','新版已发给原提报人。她的答复会怎么改变需求状态？','The update was shared with the original reporter. What happens to the request next?']
+];
+const loopSignals=[
+ ['生日海报','Birthday posters','档期固定，有时同一周要给两三位达人做海报，还得贴合各自人设。','Birthdays do not move. Some weeks needed two or three different posters, each matching a creator’s persona.'],
+ ['爆款视频拆解','Video breakdown','单条解析要等；比对多条脚本时，又不能同时开始。这是两个不同的卡点。','One analysis takes too long; comparing several scripts is harder because they cannot run in parallel. These are two separate bottlenecks.']
+];
+const loopPriority=[
+ ['先做生日海报','Posters first','先解固定档期的交付压力；爆款拆解的等待和并行问题仍需保留在需求池。','Protect the fixed birthday deadline; latency and concurrency still need separate backlog entries.'],
+ ['先修爆款拆解','Video breakdown first','先解高频核心工作，但需要为临近生日的海报留一条人工交付方案。','Tackle a frequent core task, but plan a manual fallback for near-term birthdays.'],
+ ['两条线并行','Run two workstreams','海报按固定档期交付，拆解的速度和并行能力独立验收；前提是团队能分出人手。','Deliver posters against their deadlines while validating latency and concurrency separately, if the team has capacity.']
+];
+const loopFollow=[
+ ['还没解决','Still unresolved','回到需求池 · 重新排序','Reopened · Back to prioritisation','保留原提报与本次回访，不另建重复需求，也不标记完成。','Keep the original report and follow-up together without opening a duplicate or marking it done.'],
+ ['已经解决','Resolved','待运营复核','Ready for operator review','原提报人确认后，再由运营复核；不是 AI 自动结项。','The original reporter confirmed the fix. An operator reviews it before closure.'],
+ ['没试过新版','Have not tried it','继续待验证','Verification pending','没有新的使用证据，暂不结项，也不把沉默当成解决。','Without fresh usage evidence, leave it open. Silence does not prove a fix.']
+];
+let loopSession={step:0,read:[false,false],choice:null,follow:null};
+function renderLoopTrial(){
+ return '<section class="loop-trial" aria-labelledby="loop-title"><div class="loop-head"><div><small>INSIGHT LOOP / '+t('交互试阅','INTERACTIVE CASE')+'</small><h2 id="loop-title">'+t('做一次需求排序','Make a prioritisation call')+'</h2></div><a href="#case-star-heading" data-loop-read>'+t('跳到 STAR 案例','Skip to the STAR case')+' ↓</a></div><p class="loop-intro">'+t('试着排一次优先级，再看看回访怎么改变同一条需求的状态。','Set priorities, then see how follow-up changes the status of the same request.')+'</p><div data-loop-host></div></section>';
+}
+function bindLoopTrial(article){
+ const host=article.querySelector('[data-loop-host]');
+ if(!host)return;
+ function draw(focus){
+  const {step,read,choice,follow}=loopSession;
+  const allowed=step===0?read.some(Boolean):step===1?choice!==null:follow!==null;
+  const opts=(items,kind,sel)=>'<div class="loop-options">'+items.map((v,i)=>'<button type="button" data-loop="'+kind+'" data-number="'+i+'" aria-pressed="'+(sel===i)+'">'+t(v[0],v[1])+'</button>').join('')+'</div>';
+  let panel='';
+  if(step===0){
+   panel='<div class="loop-signals">'+loopSignals.map(([a,b,c,d],i)=>'<details data-signal="'+i+'"'+(read[i]?' open':'')+'><summary><small>0'+(i+1)+'</small>'+t(a,b)+'</summary><p>'+t(c,d)+'</p></details>').join('')+'</div>';
+  }else if(step===1){
+   panel=opts(loopPriority,'pick',choice)+(choice===null?'':'<div class="loop-result"><p>'+t(loopPriority[choice][2],loopPriority[choice][3])+'</p><small>'+t('LILY 的实际做法','WHAT LILY DID')+'</small><p>'+t('我建议海报优先交付；团队最后定了双线推进，继续迭代核心的爆款拆解。','I proposed prioritising posters. The team kept two tracks open so core video analysis still improved.')+'</p></div>');
+  }else{
+   panel=opts(loopFollow,'follow',follow)+(follow===null?'':'<div class="loop-result"><small>'+t('同一条需求 · 回访后','SAME REQUEST · AFTER FOLLOW-UP')+'</small><h4>'+t(loopFollow[follow][2],loopFollow[follow][3])+'</h4><p>'+t(loopFollow[follow][4],loopFollow[follow][5])+'</p></div>');
+  }
+  host.innerHTML='<ol class="loop-tape" aria-label="'+t('体验步骤','Experience steps')+'">'+loopTape.map(([a,b],i)=>'<li'+(i===step?' aria-current="step"':'')+'><b>0'+(i+1)+'</b><span>'+t(a,b)+'</span></li>').join('')+'</ol><div class="loop-stage" data-loop-stage tabindex="-1"><h3>'+t(loopTape[step][2],loopTape[step][3])+'</h3><div aria-live="polite">'+panel+'</div><div class="loop-actions">'+(step?'<button type="button" data-loop="back">'+t('上一步','Back')+'</button>':'')+(step<2?'<button type="button" data-loop="next"'+(allowed?'':' disabled')+'>'+t(step===0?'去排序':'去回访',step===0?'Set priorities':'Start follow-up')+' →</button>':'<button type="button" data-loop="reset">'+t('重新体验','Restart')+' ↻</button>')+'</div></div>';
+  for(const detail of host.querySelectorAll('[data-signal]'))detail.addEventListener('toggle',()=>{
+   loopSession.read[Number(detail.dataset.signal)]=detail.open;
+   const next=host.querySelector('[data-loop="next"]');
+   if(next)next.disabled=!loopSession.read.some(Boolean);
+  });
+  if(focus==='stage')host.querySelector('[data-loop-stage]').focus({preventScroll:true});
+  else if(focus)host.querySelector(focus)?.focus({preventScroll:true});
+ }
+ host.onclick=e=>{
+  const b=e.target.closest('button[data-loop]');if(!b||b.disabled)return;
+  const n=Number(b.dataset.number);
+  if(b.dataset.loop==='next')loopSession.step=Math.min(loopSession.step+1,2);
+  else if(b.dataset.loop==='back')loopSession.step=Math.max(0,loopSession.step-1);
+  else if(b.dataset.loop==='reset')loopSession={step:0,read:[false,false],choice:null,follow:null};
+  else if(b.dataset.loop==='pick'||b.dataset.loop==='follow'){
+   const k=b.dataset.loop;loopSession[k==='pick'?'choice':'follow']=n;draw('[data-loop="'+k+'"][data-number="'+n+'"]');return;
+  }
+  draw('stage');
+ };
+ article.querySelector('[data-loop-read]').onclick=e=>{
+  e.preventDefault();const target=article.querySelector('.case-star');
+  const heading=target?.querySelector('h2');if(heading){heading.tabIndex=-1;heading.focus({preventScroll:true});}
+  target?.scrollIntoView({block:'start',behavior:quiet()?'instant':'smooth'});
+ };
+ draw();
+}
+
 const stepAnimations=new WeakMap();
 panelArticle.addEventListener('click',e=>{
  const summary=e.target.closest('.process-step > summary');

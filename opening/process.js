@@ -15,22 +15,6 @@ window.caseProcess = {
       ""
     ]
   ],
-  "media": [
-    [
-      "用活动现场做校园报道",
-      "Turn campus events into coverage",
-      "我在校青年融媒体中心和团队一起完成校园活动报道及公众号内容。",
-      "At the student media centre, I worked with the team to cover campus events and prepare material for its official account.",
-      ""
-    ],
-    [
-      "按团队成果说明我的职责",
-      "Separate my role from the team’s totals",
-      "活动报道和发文数量是团队成果，不是个人产出。",
-      "The event coverage and publication totals reflect the team’s work, not my individual output.",
-      ""
-    ]
-  ],
   "visual": [
     [
       "让旅行镜头讲出一条路线",

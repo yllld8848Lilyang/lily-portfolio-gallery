@@ -74,7 +74,12 @@ window.projectImages = {
     ['northeast.jpg','东北不太热','A chilly trip to northeast China'],
     ['fusion-logo.jpg','FUSION · 账号视觉','FUSION · Social profile']
   ],
-  media: [['media.png','校青年融媒体中心 · 宣传策划部招新海报','Student Media Centre · Recruitment poster']],
+  media: [
+    ['campus-talk.jpg','《学长浙漾说》· 线下宣讲会现场','Campus alumni series · In-person talk venue'],
+    ['campus-shoot.jpg','校园内容拍摄 · 幕后工作照','Campus content production · Behind the scenes'],
+    ['campus-interview.jpg','青年大学习 · 校园访谈成片画面','Campus learning series · Interview still'],
+    ['campus-series.jpg','《学长浙漾说》· 栏目视觉','Campus alumni series · Programme artwork']
+  ],
   didi: [
     ['didi-campaign-folded.jpg','小桔充电 · 两波大促案例示意','Xiaoju Charging · Two campaign phases (illustration)'],
     ['didi.jpg','历史权益素材 · 会员券包','Historical offer reference · Member voucher bundles'],

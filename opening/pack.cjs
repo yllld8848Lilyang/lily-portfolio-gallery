@@ -18,7 +18,9 @@ async function pack() {
   const tags = ['../前期参考/素材核对/data.js','english.js','photos.js','process.js','main.js']
     .map(src => '<script src="' + src + '"></script>').join('\n');
   if (!doc.includes(tags)) throw new Error('Check script loading order in opening/index.html');
-  const html = doc.replace('<link rel="stylesheet" href="style.css">', () => '<style>' + css + '</style>')
+  const zhFace = await read('art/fonts/portfolio-noto-serif-sc.woff2', 'base64');
+  const fontCSS = css.replace('art/fonts/portfolio-noto-serif-sc.woff2', 'data:font/woff2;base64,' + zhFace);
+  const html = doc.replace('<link rel="stylesheet" href="style.css">', () => '<style>' + fontCSS + '</style>')
     .replace(tags, () => '<script>\n' + script + '\n</script>');
   await fs.writeFile(path.resolve(__dirname,'../离线版/Lily · 开场试镜.html'),html);
 }
