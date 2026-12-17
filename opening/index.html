@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Lily Yang · Selected Work</title>
+<meta name="description" content="Lily Yang · Product operations, marketing and creative projects. 杨莉 · 产品运营、市场营销与创作作品集。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<noscript><div class="no-js"><h1>Lily Yang · 作品集</h1><p>展厅需要 JavaScript。你可以直接打开这些公开项目 / Open selected projects directly:</p><a href="https://yllld8848lilyang.github.io/Small-U-Feedback-Assistant/">InsightLoop</a> · <a href="https://yllld8848lilyang.github.io/UGC-PROFILE/">FUSION UGC</a> · <a href="https://yllld8848lilyang.github.io/xmas-piano-tree/">Christmas Piano Tree</a> · <a href="https://yllld8848lilyang.github.io/inspiration-house/">Inspiration House</a></div></noscript>
+<main>
+  <button class="language" type="button" lang="en">EN</button>
+  <section id="entry" aria-label="进入作品集">
+    <button id="listen" aria-label="Enter with sound · 开启声音进入"><span id="entry-kicker" aria-hidden="true">LILY YANG · SELECTED WORK</span><span id="words" aria-hidden="true">Enter with sound</span></button>
+    <button id="silent" aria-label="Enter in silence · 静音进入">Enter in silence</button>
+  </section>
+  <section id="gallery" aria-label="作品空间" inert>
+    <h1 class="sr-only">Lily Yang · Selected Work</h1>
+    <div id="frames"></div>
+    <div id="cursor-trail" aria-hidden="true"><div></div></div>
+    <div id="space-credit" aria-hidden="true"><strong></strong><span></span></div>
+    <div id="orbit-controls" role="group" aria-label="展厅方向">
+       <button type="button" id="orbit-left" aria-label="向左看">←</button>
+       <div><span id="orbit-angle" aria-hidden="true">0°</span><small id="orbit-hint">拖动探索 · 180°</small></div>
+       <button type="button" id="orbit-right" aria-label="向右看">→</button>
+    </div>
+    <header>
+      <button id="replay" title="重看开场" aria-label="Lily Yang · 重看开场">
+        <svg class="signature" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 344 128" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.85" aria-hidden="true">
+          <g transform="rotate(-3 172 64)">
+            <path pathLength="1" d="M18 49 C8 27 56 5 63 16 C73 32 26 85 10 81 C-4 76 19 66 38 72 C56 78 61 81 74 69
+              Q92 46 81 58 C74 66 70 80 81 76 C98 70 130 11 117 15 C105 18 78 90 103 75 Q110 71 121 53
+              C112 69 112 85 129 67 L143 50 C132 73 116 120 100 112 C85 104 142 73 161 61"/>
+            <path pathLength="1" d="M88 40 l2 -3" stroke-width="4.4"/>
+            <path pathLength="1" d="M163 36 C170 24 194 8 189 22 C186 32 163 80 186 65 C204 53 233 12 228 16
+              C215 30 196 113 171 111 C156 109 174 88 195 79 Q212 70 230 58"/>
+            <path pathLength="1" d="M239 58 C237 43 213 61 217 73 C220 83 237 60 242 52 C230 78 238 84 258 54
+              L249 75 C273 43 278 48 272 62 C265 81 277 77 292 58
+              M305 55 C301 44 280 65 286 74 C291 79 304 56 308 51 C301 76 279 125 263 114 C249 103 297 77 337 64"/>
+          </g>
+        </svg>
+      </button>
+      <button id="lamb" title="杨 · 关于我" aria-label="小绵羊 · 关于我">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 114 83" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <g class="legs">
+            <path d="M27 54 Q26 63 22 73 Q21 75 25 74 M36 57 Q35 65 37 70 L39 70 M60 57 Q60 63 59 74 L63 73 M69 53 Q70 61 75 68 L78 67"/>
+          </g>
+          <path d="M13 36 C8 36 3 31 5 29 Q7 26 13 32"/>
+          <path d="M17 41 C7 39 11 25 19 25 C15 17 28 10 32 17 C27 14 35 5 43 10 Q45 11 45 14 C43 7 57 4 60 14 C65 8 76 14 74 21
+                   M76 41 C81 50 70 58 65 53 C67 59 54 64 50 56 C49 63 35 62 33 55 C31 60 19 57 20 50 C13 52 9 41 17 39"/>
+          <path stroke-width="2.1" d="M36 35 C44 36 43 27 39 29 C34 31 39 40 47 34"/>
+          <g class="head">
+            <path fill="#000" d="M73 24 Q65 19 56 25 C55 30 65 33 72 28 M92 23 Q101 16 109 20 C108 25 102 30 94 28"/>
+            <path fill="#000" d="M72 23 C70 34 77 49 85 47 C95 46 96 29 93 21"/>
+            <path fill="#000" d="M72 26 C65 26 64 16 72 16 C70 10 79 6 82 12 C86 5 95 10 93 15 C102 17 98 26 90 24 C87 28 81 28 79 24 Q75 29 72 26Z"/>
+            <path stroke-width="3.8" d="M78 32 l.12 .7 M89 31 l.2 .75"/>
+            <path stroke-width="2.2" d="M82 39 q2 3 5 -.4 M84.5 40.5 l.2 1.6"/>
+          </g>
+        </svg>
+      </button>
+    </header>
+    <div id="arrival-note" aria-hidden="true"><span id="arrival-work"></span><span id="arrival-role"></span></div>
+    <a id="directory" href="#/work"><span>作品目录</span></a>
+    <button id="mobile-case" type="button" hidden><span></span><b aria-hidden="true">→</b></button>
+    <footer aria-label="Portfolio navigation"><a id="work" href="#/work">Work</a><a id="try-work" href="#/experiences">Experiences</a><a id="bio" href="#/about">About</a><a id="resume" href="#/resume">CV</a><a id="contact" href="#/contact">Contact</a></footer>
+    <button id="intro-again" type="button">Replay intro</button>
+    <button id="audio" aria-label="声音" aria-pressed="false"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+      <path d="M3 10h4l5-4v12l-5-4H3Z"/><path class="off" d="M16 10l5 5m0-5-5 5"/><path class="on" d="M16 9q3 3 0 6m3-9q6 6 0 12"/>
+    </svg></button>
+  </section>
+</main>
+<dialog aria-labelledby="heading">
+  <nav><button id="back">←　目录</button><button class="language" type="button" lang="en">EN</button><button id="close">关闭　×</button></nav>
+  <article></article>
+</dialog>
+<dialog id="viewer" aria-labelledby="viewName">
+  <div class="viewer-bar"><button id="zoom" aria-pressed="false"></button><button id="exitZoom"></button></div>
+  <div id="viewportPhoto"><img alt=""></div>
+  <div class="image-controls"></div>
+</dialog>
+<!-- Keep these ordered classic scripts usable when opening index.html from file://. -->
+<script src="../前期参考/素材核对/data.js"></script>
+<script src="english.js"></script>
+<script src="photos.js"></script>
+<script src="process.js"></script>
+<script src="main.js"></script>
+</body>
+</html>

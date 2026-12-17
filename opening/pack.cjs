@@ -1,0 +1,25 @@
+// Run node opening/pack.cjs to build the standalone local preview.
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const read = (name, encoding = 'utf8') => fs.readFile(path.resolve(__dirname, name), encoding);
+async function pack() {
+  const [doc, css, js, data, english, photos, processData] = await Promise.all([
+    read('index.html'), read('style.css'), read('main.js'), read('../前期参考/素材核对/data.js'), read('english.js'), read('photos.js'), read('process.js')
+  ]);
+  const files = [...new Set([...(photos+"\n"+js+"\n"+processData).matchAll(/['"]([\w-]+\.(?:jpg|png))['"]/g)].map(m => m[1]))];
+  const images = Object.fromEntries(await Promise.all(files.map(async file => {
+    const type = file.endsWith('.png')?'png':'jpeg';
+    const dir = 'art/';
+    return [file, 'data:image/'+type+';base64,' + await read(dir+file, 'base64')];
+  })));
+  const compact = Object.fromEntries(await Promise.all(files.map(async file=>[file,'data:image/jpeg;base64,'+await read('art/preview/'+file.replace(/\.(jpg|png)$/i,'')+'.jpg','base64')])));
+  const videos = Object.fromEntries(await Promise.all(['biskery-ai','piano-gameplay','xingyao-fire','xingyao-hammer','xingyao-seat'].map(async name=>[name,'data:video/mp4;base64,'+await read('art/video/'+name+'.mp4','base64')])));
+  const script = [data, english, photos, processData, js.replace('const images = {};', () => 'const images = ' + JSON.stringify(images) + ';').replace('const thumbs = {};',()=> 'const thumbs = ' + JSON.stringify(compact) + ';').replace('let sourceVideo={};',()=> 'let sourceVideo = ' + JSON.stringify(videos) + ';')].join('\n');
+  const tags = ['../前期参考/素材核对/data.js','english.js','photos.js','process.js','main.js']
+    .map(src => '<script src="' + src + '"></script>').join('\n');
+  if (!doc.includes(tags)) throw new Error('Check script loading order in opening/index.html');
+  const html = doc.replace('<link rel="stylesheet" href="style.css">', () => '<style>' + css + '</style>')
+    .replace(tags, () => '<script>\n' + script + '\n</script>');
+  await fs.writeFile(path.resolve(__dirname,'../离线版/Lily · 开场试镜.html'),html);
+}
+pack().catch(err => { console.error(err); process.exitCode=1; });

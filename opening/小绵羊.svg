@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="160" viewBox="-18 -8 150 100" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Lily Yang · 小绵羊">
+          <rect x="-18" y="-8" width="150" height="100" stroke="none" fill="black"/>
+          <g class="legs">
+            <path d="M27 54 Q26 63 22 73 Q21 75 25 74 M36 57 Q35 65 37 70 L39 70 M60 57 Q60 63 59 74 L63 73 M69 53 Q70 61 75 68 L78 67"/>
+          </g>
+          <path d="M13 36 C8 36 3 31 5 29 Q7 26 13 32"/>
+          <path d="M17 41 C7 39 11 25 19 25 C15 17 28 10 32 17 C27 14 35 5 43 10 Q45 11 45 14 C43 7 57 4 60 14 C65 8 76 14 74 21
+                   M76 41 C81 50 70 58 65 53 C67 59 54 64 50 56 C49 63 35 62 33 55 C31 60 19 57 20 50 C13 52 9 41 17 39"/>
+          <path stroke-width="2.1" d="M36 35 C44 36 43 27 39 29 C34 31 39 40 47 34"/>
+          <g transform="rotate(-8 81 30)">
+            <path fill="#000" d="M73 24 Q65 19 56 25 C55 30 65 33 72 28 M92 23 Q101 16 109 20 C108 25 102 30 94 28"/>
+            <path fill="#000" d="M72 23 C70 34 77 49 85 47 C95 46 96 29 93 21"/>
+            <path fill="#000" d="M72 26 C65 26 64 16 72 16 C70 10 79 6 82 12 C86 5 95 10 93 15 C102 17 98 26 90 24 C87 28 81 28 79 24 Q75 29 72 26Z"/>
+            <path stroke-width="3.8" d="M78 32 l.12 .7 M89 31 l.2 .75"/>
+            <path stroke-width="2.2" d="M82 39 q2 3 5 -.4 M84.5 40.5 l.2 1.6"/>
+          </g>
+        </svg>
