@@ -1083,7 +1083,7 @@ article[data-active-case=media] .photo img{object-fit:contain}
 }
 :root:lang(zh-CN) :is(article h3,.row strong,#directory,#silent,#cursor-trail):lang(zh-CN){font-weight:var(--type-zh-section)}
 :root:lang(zh-CN) :is(article p,article li,article figcaption,article td,article th,article summary,article small,article .case-honour,article .tag,article a,article button,dialog nav button,#gallery footer a,#orbit-controls small):lang(zh-CN){
- font-family:var(--type-zh),var(--font-reading);
+ font-family:var(--type-zh),"Songti SC","Noto Serif SC",var(--font-reading);
  font-weight:var(--type-zh-copy);
 }
 :root:lang(zh-CN) article p:lang(zh-CN){line-height:1.8}
@@ -1208,3 +1208,25 @@ article .loop-options button,article .loop-actions button{letter-spacing:.04em;t
 @media(prefers-reduced-motion:reduce){article .pick img{transition:none}.pick:is(:hover,:focus-visible) img{transform:none}}
 @media print{article .folio-nav{display:none!important}}
 
+
+
+/* Keep the work navigation balanced at narrow widths. */
+@media(max-width:480px){
+ article .folio-nav:lang(en){display:grid;grid-template-columns:1.35fr .8fr 1fr;gap:0 10px}
+ article .folio-nav:lang(en) a{justify-self:start;letter-spacing:0}
+ article .skill-map summary:lang(en){font-size:16px}
+ article .skill-map summary small:lang(en){display:none}
+}
+@media(max-width:365px){
+ article .folio-nav:lang(zh-CN){gap:0;justify-content:space-between}
+ article .folio-nav:lang(zh-CN) a{font-size:12px;letter-spacing:0}
+}
+@media(max-width:780px){
+ article .pick[data-feature=insightloop] img{object-position:left top}
+ article .pick[data-feature=zeekr] img{object-position:50% 38%}
+}
+@media(min-width:1080px){
+ .index-layout .index-group .row{grid-template-columns:30px minmax(0,1fr) minmax(135px,28%)}
+ .index-layout .index-group .company-row{grid-template-columns:30px 48px minmax(0,1fr) minmax(135px,28%)}
+ .index-layout .index-role{text-wrap:balance}
+}

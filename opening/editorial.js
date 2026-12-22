@@ -17,7 +17,7 @@ function featuredWork(){
  return folioNav()+'<div class="edition"><h1 id="heading">'+t('精选作品','Featured Work')+'</h1><a href="#catalogue" data-jump="catalogue">'+t('全部作品','All work')+' ↓</a></div>'+
  '<div class="picks">'+selections.map((id,i)=>{
   const w=localise(works.find(x=>x.id===id));
-  return '<a class="pick" href="'+routePath(id)+'" data-feature="'+id+'"><span class="still"><img src="'+src(cover(id))+'" alt=""></span><small>0'+(i+1)+'　/　'+picks[i][0]+'</small><strong>'+w.title+' <i aria-hidden="true">↗</i></strong><span>'+picks[i][1]+'</span></a>';
+  return '<a class="pick" href="'+routePath(id)+'" data-feature="'+id+'"><picture class="still">'+(id==='zeekr'?'<source media="(max-width:780px)" srcset="'+src('lynk.jpg')+'">':'')+'<img src="'+src(cover(id))+'" alt=""></picture><small>0'+(i+1)+'　/　'+picks[i][0]+'</small><strong>'+w.title+' <i aria-hidden="true">↗</i></strong><span>'+picks[i][1]+'</span></a>';
  }).join('')+'</div>'+skillMap(true);
 }
 function skillMap(fold){
@@ -38,7 +38,7 @@ function readNotes(){
    '我在做 Yuti 时，把「拆解爆款」和「写原创」分开。拆解阶段需要保存的是开头提出了什么问题、哪个画面给出证据，以及观众为什么愿意继续看。到了创作阶段，再从自己的素材里选一个能回答问题的场景。',
    'While designing Yuti, I separated analysing an existing video from writing a new one. I want to capture the opening question, the shot that supplies evidence and the reason to keep watching. Only then do I look for a scene in my own footage that can answer the question.',
    '我想用同一个旅行选题试两次。一次只提供标题，一次再加入我收藏的开头和手头素材。逐镜检查哪些建议能拍、哪些要补录、哪些只是重复了参考视频。',
-   'I would test one travel brief twice, first with a title alone and then with saved openings and available footage. For each shot I would check what I could film, what needed a new recording and what merely copied the reference.','house'],
+   'I would test one travel brief twice, first with a title alone and then with saved openings and available footage. For each shot I would check what I could film, what needed a new recording and what merely copied the reference.','wuyou'],
   ['02　/　Inspiration AI','「车主」这个标签，能指导一场活动吗？','Is “car owner” a useful audience brief?',
    '设计营销简报时，我发现年龄和身份能描述一个人，却很难直接决定现场该讲什么。第一次接触车型的人想问补能需要多久，已经在用车的人有自己的长途经历。两类人坐在一起，对谈就比单向介绍更有价值。',
    'Age and occupation describe a person, yet they tell me little about the programme for an event. A prospective buyer may wonder about charging stops. A current owner has a road trip to talk about. Pairing the two gives the event a reason to be a conversation.',
@@ -62,7 +62,7 @@ function factStrip(rows){
 }
 function loopOpening(){
  return '<p>'+t('在无忧传媒，我把编导和设计师对「小U同学」的反馈归为七个方向。我独立开发了 InsightLoop，让团队改完功能后还能找到最初提问题的人。','At Wuyou Media I grouped feedback on Xiao U from producers and designers into seven themes. I built InsightLoop so the team could go back to the original reporter after a release.')+'</p>'+
- factStrip([['50+','调研收集的需求','Requests in the research'],['07','提交团队评审的方向','Themes for team review'],['3+','约一个月内的问卷与回访轮次','Survey and follow-up rounds in about a month']])+
+ factStrip([['50+','调研收集的需求','Requests in the research'],['7','提交团队评审的方向','Themes for team review'],['3+','约一个月内的问卷与回访轮次','Survey and follow-up rounds in about a month']])+
  '<div class="trial-links"><a href="#trial" data-jump="trial">'+t('试一次需求排序','Try prioritising')+' ↓</a><a href="#checks" data-jump="checks">'+t('看验收方案','See the test plan')+' ↓</a></div>';
 }
 function loopWorkflow(){
