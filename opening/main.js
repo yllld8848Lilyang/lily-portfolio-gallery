@@ -50,7 +50,7 @@ function liveLink(w,cls){
  return '<a class="'+cls+'" href="'+link.url+'" target="_blank" rel="noopener noreferrer" aria-label="'+w.title+'：'+t(zh,en)+'">'+t(zh,en)+' <span aria-hidden="true">↗</span></a>';
 }
 function renderDemoShelf(){
- return '<h2 id="heading">'+t('点击体验','Try the work')+'</h2><p class="demo-intro">'+t('选一张封面，或直接打开项目。','Pick a cover to read the story, or open the live project.')+'</p><div class="demo-shelf">'+
+ return folioNav()+'<h2 id="heading">'+t('在线体验','Playground')+'</h2><p class="demo-intro">'+t('选一张封面，或直接打开项目。','Pick a cover to read the story, or open the live project.')+'</p><div class="demo-shelf">'+
  Object.keys(demoPosters).map(id=>{
   const w=localise(works.find(x=>x.id===id));
   const [num,zh,en]=demoPosters[id];
@@ -664,6 +664,7 @@ function enter(listen,instant=false){
  refreshInputMode();
  if(!instant&&!arriving)$('#replay').focus({preventScroll:true});
 }
+$('#entry-brand').append($('#replay svg').cloneNode(true),$('#lamb svg').cloneNode(true));
 $('#listen').onclick=()=>enter(true);$('#silent').onclick=()=>enter(false);
 $('#audio').onclick=()=>setSound(!on);
 $('#intro-again').onclick=()=>{
@@ -684,7 +685,7 @@ let objectVideos=new Map();
 let renderAnimation=null;
 let historyClosing=null;
 
-const routes={index:'work',demos:'experiences',bio:'about',resume:'resume',contact:'contact'};
+const routes={index:'work',notes:'notes',demos:'experiences',bio:'about',resume:'resume',contact:'contact'};
 const validCases=new Set(works.map(w=>w.id));
 const routePath=view=>view==='space'?'':'#/'+(routes[view]||'work/'+view);
 function getRoute(){
@@ -735,15 +736,19 @@ function syncRoute(from=null){
  const old=page, previousOrigin=caseOrigin;
  if(state?.filter)activeFilter=state.filter;
  if(state?.origin)caseOrigin=state.origin;
- else if(validCases.has(next)&&next!==page)caseOrigin={view:'index',top:0,id:next,ids:works.map(w=>w.id)};
+ else if(validCases.has(next)&&next!==page)caseOrigin={view:'index',top:0,id:next,ids:fillIndexGroups().flatMap(g=>g[3])};
  if(!document.body.classList.contains('open')&&next!=='space')enter(false,true);
  if(next==='space'){if(viewer.open)viewer.close();closePortal();if(document.body.classList.contains('open'))finishIntro();return;}
  if(viewer.open&&!hash.endsWith('?image')){viewer.close();if(next===old)return;}
  if(!dialog.open||next!==old||historyClosing)openPage(next,from);
  if(hash.endsWith('?image')&&validCases.has(next)&&next!=='fusion'&&!hasLeadFilm(next)&&!viewer.open)enlarge(false);
- if((next==='index'||next==='demos')&&validCases.has(old)&&previousOrigin.view===next){
+ if(validCases.has(old)&&previousOrigin.view===next){
+   if(previousOrigin.expanded&&$('.skill-map'))$('.skill-map').open=true;
   dialog.scrollTop=previousOrigin.top;
-  [...dialog.querySelectorAll(next==='index'?'.row':'[data-case]')].find(e=>(e.dataset.id||e.dataset.case)===previousOrigin.id)?.focus({preventScroll:true});
+  if(previousOrigin.link){
+   const link=dialog.querySelectorAll('article a')[previousOrigin.link-1];
+   link?.focus({preventScroll:true});
+  }else [...dialog.querySelectorAll(next==='index'?'.row':'[data-case]')].find(e=>(e.dataset.id||e.dataset.case)===previousOrigin.id)?.focus({preventScroll:true});
  }
 }
 window.addEventListener('popstate',()=>syncRoute());
@@ -801,7 +806,7 @@ function openPage(next,from){
  const already=dialog.open;
  dialog.querySelectorAll('.cover-flight').forEach(x=>x.remove());
  page=next;photoIndex=0;renderPage();
- document.title=$('#heading')?.textContent+' · Lily Yang';
+ document.title=($('#heading')?.textContent||t('关于我','About'))+' · Lily Yang';
  if(!already){
   if(!focusedEntry)focusedEntry=document.activeElement;
   dialog.showModal();
@@ -925,7 +930,7 @@ document.addEventListener('click',e=>{
 const indexGroups=[
  ['product','产品运营案例','Product Operations Cases',['insightloop','yunshiji']],
  ['marketing','市场营销案例','Marketing Cases',['biskery','fusion']],
- ['lab','AI 项目','AI Projects',['house','piano','luozi']],
+ ['lab','AI 项目与互动实验','AI Playground',['house','piano','luozi']],
  ['internships','实习经历','Internships',['didi','zeekr','wuyou','xingyao','rush']],
  ['creative','校园与独立创作','Campus & Independent Work',['media','visual']]
 ];
@@ -960,10 +965,10 @@ function renderIndex(){
     return '<button class="row'+(mark?' company-row':'')+'" data-id="'+w.id+'"><small>'+String(counter).padStart(2,'0')+'</small>'+(thumb?'<span class="index-thumb"><img loading="lazy" alt="" src="'+src(thumb)+'"></span>':'')+'<span class="index-copy"><strong lang="'+(/[\u3400-\u9fff]/.test(w.title)?document.documentElement.lang:'en')+'">'+w.title+'</strong><span>'+w.tagline+'</span></span><small class="index-role">'+w.role+'　→</small></button>';
    }).join('')+'</section>';
  }).join('');
- return '<h2 id="heading">'+t('作品目录','Work Index')+'</h2><div class="index-filters" role="group" aria-label="'+t('按方向筛选','Filter by career track')+'">'+
+ return featuredWork()+'<div id="catalogue"><h2>'+t('作品目录','Work Index')+'</h2><div class="index-filters" role="group" aria-label="'+t('按方向筛选','Filter by career track')+'">'+
   filters.map(([id,zh,en])=>'<button type="button" data-filter="'+id+'" aria-pressed="'+(activeFilter===id)+'">'+t(zh,en)+'</button>').join('')+
   '</div><div class="index-meta"><p class="index-count" role="status">'+counter+' '+t('项','entries')+'</p>'+
-  (activeFilter==='all'?'':'<button type="button" class="index-reset" data-filter="all">'+t('查看全部','Show all')+'</button>')+'</div>'+body+'<aside class="index-peek" aria-hidden="true"><img alt=""><small></small><strong></strong></aside>';
+  (activeFilter==='all'?'':'<button type="button" class="index-reset" data-filter="all">'+t('查看全部','Show all')+'</button>')+'</div><div class="index-layout"><div class="index-list">'+body+'</div><aside class="index-peek" aria-hidden="true"><img alt=""><small></small><strong></strong></aside></div></div>'+folioNav();
 }
 
 const evidenceFilms={
@@ -1043,41 +1048,44 @@ function renderPage(){
  article.dataset.view=page==='index'||page==='demos'?page:'detail';
  $('#back').style.visibility='visible';
  const backSpace=!validCases.has(page)||caseOrigin.view==='space';
- $('#back').textContent=backSpace?t('←　返回展厅','←　Space View'):caseOrigin.view==='demos'?t('←　返回体验','←　Experiences'):t('←　返回目录','←　Work Index');
+ $('#back').textContent=backSpace?t('←　返回展厅','←　Space View'):caseOrigin.view==='demos'?t('←　返回体验','←　Experiences'):caseOrigin.view==='index'?t('←　返回目录','←　Work Index'):t('←　返回','←　Back');
  if(page==='index'){
   article.innerHTML=renderIndex();
  } else if(page==='demos'){
   article.innerHTML=renderDemoShelf();
+ } else if(page==='notes'){
+  article.innerHTML=readNotes();
  } else if(page==='bio'){
   const intro=t(
    '我姓杨，所以你会在这里遇到一只小绵羊。',
    'My surname, Yang, sounds like the Mandarin word for sheep. That’s why a little lamb follows my name.'
   );
   const story=t(
-   '我在利兹拍过一家把照片印在饼干上的小店，也做过一台把灵感变成扭蛋的网页小机器。',
-   'In Leeds, I filmed a bakery that prints photographs on biscuits. I also built a little web app that turns stray ideas into capsules you can draw at random.'
+   '我在利兹大学读国际市场营销管理，关注 AI 产品运营和品牌内容。在无忧传媒，我把编导和设计师的反馈做成了可以追踪的需求。在利兹，我给一家能把照片印上饼干的小店拍了一支关于想家的广告。',
+   'I study International Marketing Management at the University of Leeds. My work spans AI product operations and brand storytelling. At Wuyou Media, I built a way to track creator feedback. In Leeds, I made a film about missing home for a bakery that prints photographs on biscuits.'
   );
-  article.innerHTML='<small>'+t('关于我','ABOUT ME')+'</small><h2 class="bio-name" id="heading" aria-label="Lily Yang"></h2><p>'+intro+'</p><p>'+story+'</p>'+
+  article.innerHTML=folioNav()+'<small>'+t('关于我','ABOUT ME')+'</small><h2 class="bio-name" id="heading" aria-label="Lily Yang"></h2><p>'+intro+'</p><p>'+story+'</p>'+
    education.map((e,i)=>{
     const course=t(e,english.education[i]);
     return '<p>'+course.title+'<br>'+course.role+'<br><small>'+e.time+'</small></p>';
    }).join('');
+  article.insertAdjacentHTML('beforeend',skillMap(false));
   $('.bio-name').append($('#replay svg').cloneNode(true),$('#lamb svg').cloneNode(true));
  } else if(page==='resume'){
   const shown=['didi','zeekr','wuyou','xingyao','rush'].map(id=>localise(works.find(w=>w.id===id)));
   article.dataset.view='resume';
-  article.innerHTML='<small>LILY YANG / CV</small><h1 id="heading">'+t('简历','Curriculum vitae')+'</h1><p>'+t('杨莉 · 产品运营 / 市场营销','Li Yang · Product Operations / Marketing')+'</p><button class="utility" id="print-cv">'+t('打印或另存 PDF','Print or save PDF')+'</button><div class="resume-list"><h2>'+t('教育','Education')+'</h2>'+education.map((e,i)=>{
+  article.innerHTML=folioNav()+'<small>LILY YANG / CV</small><h1 id="heading">'+t('简历','Curriculum vitae')+'</h1><p>'+t('杨莉 · AI 产品运营 / 内容运营 / 品牌营销','Lily Yang · AI Product Operations / Content / Brand Marketing')+'</p><button class="utility" id="print-cv">'+t('打印或另存 PDF','Print or save PDF')+'</button><div class="resume-list"><h2>'+t('教育','Education')+'</h2>'+education.map((e,i)=>{
    const item=t(e,english.education[i]);return '<div><h3>'+item.title+'</h3><small>'+e.time+'</small><p>'+item.role+'</p></div>';
   }).join('')+'<h2>'+t('实习经历','Internships')+'</h2>'+shown.map(w=>'<div><h3><a href="'+routePath(w.id)+'">'+w.title+'</a></h3><small>'+w.time+'</small><p>'+w.role+' · '+w.tagline+'</p></div>').join('')+'</div>';
   $('#print-cv').onclick=()=>window.print();
  } else if(page==='contact'){
   article.dataset.view='contact';
-  article.innerHTML='<small>LILY YANG</small><h1 id="heading">'+t('联系','Contact')+'</h1><p>'+t('欢迎就产品运营、内容运营和市场营销机会交流。','Open to conversations about product operations, content operations and marketing.')+'</p><a class="primary-live" href="https://github.com/yllld8848Lilyang" target="_blank" rel="noopener noreferrer">'+t('在 GitHub 查看项目和个人资料','View projects and profile on GitHub')+' ↗</a><p><a href="#/resume">'+t('查看简历','View CV')+' →</a></p>';
+  article.innerHTML=folioNav()+'<small>LILY YANG</small><h1 id="heading">'+t('联系','Contact')+'</h1><p>'+t('欢迎就产品运营、内容运营和市场营销机会交流。','Open to conversations about product operations, content operations and marketing.')+'</p><a class="primary-live" href="https://github.com/yllld8848Lilyang" target="_blank" rel="noopener noreferrer">'+t('在 GitHub 查看项目和个人资料','View projects and profile on GitHub')+' ↗</a><p><a href="#/resume">'+t('查看简历','View CV')+' →</a></p>';
  } else {
   const w=localise(works.find(item=>item.id===page));
-  article.innerHTML='<small>'+[w.role,w.time].filter(Boolean).join('　/　')+'</small>'+(w.honour?'<span class="case-honour">'+w.honour+'</span>':'')+'<h1 id="heading" lang="'+(/[\u3400-\u9fff]/.test(w.title)?document.documentElement.lang:'en')+'">'+w.title+'</h1><p>'+w.tagline+'</p>'+companyContext(w.id)+(w.id==='fusion'?renderFusionWebsite(w):w.id==='wuyou'?'<a class="primary-live" href="'+routePath('insightloop')+'">'+t('查看 Insight Loop 项目','View the Insight Loop case study')+' →</a>':liveLink(w,'primary-live'))+
+  article.innerHTML='<small>'+[w.role,w.time].filter(Boolean).join('　/　')+'</small>'+(w.honour?'<span class="case-honour">'+w.honour+'</span>':'')+'<h1 id="heading" lang="'+(/[\u3400-\u9fff]/.test(w.title)?document.documentElement.lang:'en')+'">'+w.title+'</h1><p>'+w.tagline+'</p>'+companyContext(w.id)+(w.id==='insightloop'?loopOpening():'')+(w.id==='fusion'?renderFusionWebsite(w):w.id==='wuyou'?'<a class="primary-live" href="'+routePath('insightloop')+'">'+t('查看 InsightLoop 项目','View the InsightLoop case study')+' →</a>':liveLink(w,'primary-live'))+
    (hasLeadFilm(w.id)?(w.id==='xingyao'?renderXingyaoCover():'')+renderEvidence(w.id):w.id==='fusion'?'':'<figure class="album"><button class="photo" aria-label="'+t('放大图片','Enlarge image')+'"><img alt=""></button><figcaption class="image-controls">'+controls(false)+'</figcaption>'+'</figure>')+
-   (w.id==='insightloop'?renderLoopTrial()+renderCaseStar(t(loopCase.zh,loopCase.en)):w.story?.length?renderStoryOverview(w.story):w.star?.length?renderCaseStar(w.star):w.body.map(line=>'<p>'+line+'</p>').join(''))+(w.id==='house'?renderHouseInstall():w.id==='didi'?renderDidiReview():'')+(hasLeadFilm(w.id)?'':renderEvidence(w.id))+renderCaseSteps(w.id)+
+   (w.id==='insightloop'?renderLoopTrial()+renderCaseStar(t(loopCase.zh,loopCase.en))+loopWorkflow():w.story?.length?renderStoryOverview(w.story):w.star?.length?renderCaseStar(w.star):w.body.map(line=>'<p>'+line+'</p>').join(''))+(w.id==='house'?renderHouseInstall():w.id==='didi'?renderDidiReview():'')+(hasLeadFilm(w.id)?'':renderEvidence(w.id))+renderCaseSteps(w.id)+(w.id==='insightloop'?loopChecks():'')+reflection(w.id)+
    w.links.filter(link=>link.url!==demoFor(w.id)?.url&&!/\/(?:lily-portfolio|new_profile-v2)(?:\/|$)/i.test(new URL(link.url).pathname)).map(link=>'<a href="'+link.url+'" rel="noopener noreferrer" target="_blank">'+link.name+'　↗</a>').join('')+renderNextCase(w.id);
   if(w.id!=='fusion'&&!hasLeadFilm(w.id))refreshPhotos();
  }
@@ -1088,18 +1096,18 @@ const loopCase={
  zh:[
   ['背景','问题收得到，改完却难追踪','在无忧传媒，编导、剪辑和设计师用小U同学拆视频、写脚本和做海报。早期由问卷星收集、运营人工整理，历史提报、需求顺序和上线回访没有连起来。'],
   ['任务','把「收集意见」变成「验证改动」','我想让运营能回看原始问题、判断先改什么，并追到原提报人，确认改动是否真的解决了卡点。'],
-  ['行动','独立设计 Insight Loop，保留人工判断','我开发了从出题、分发、反馈复核到排序与回访的流程。AI 辅助归纳，运营可看原文并改排序；回访没解决，就让同一条需求回池重排。'],
+  ['行动','独立设计 InsightLoop，保留人工判断','我开发了从出题、分发、反馈复核到排序与回访的流程。AI 辅助归纳，运营可看原文并改排序；回访没解决，就让同一条需求回池重排。'],
   ['结果','内部跑了约一个月，至少三轮','实习期间，我和带教用它做了至少三轮问卷与回访。上方是决策微体验，也可打开独立原型体验完整流程。']
  ],
  en:[
   ['Situation','Feedback was collected, but fixes were hard to verify','At Joy Media, teams used Small U for video analysis, scripting and posters. Surveys collected responses and operations sorted them manually, but earlier reports, priorities and post-release follow-ups were disconnected.'],
   ['Task','Move from collecting feedback to validating changes','I wanted operators to find the original issue, decide what to address first and go back to the person who reported it to see if the fix worked.'],
-  ['Action','Build Insight Loop and keep operators in control','I designed and built the workflow from survey creation and distribution to review, prioritisation and follow-up. AI assisted synthesis; operators could review and reorder results. Unresolved requests returned to the same backlog.'],
+  ['Action','Build InsightLoop and keep operators in control','I designed and built the workflow from survey creation and distribution to review, prioritisation and follow-up. AI assisted synthesis; operators could review and reorder results. Unresolved requests returned to the same backlog.'],
   ['Result','About a month in use, across at least three rounds','During my internship, my mentor and I ran at least three rounds of surveys and follow-up. Try the decision exercise above or open the independent prototype for the complete workflow.']
  ]
 };
 const loopTape=[
- ['看反馈','Read feedback','两类需求都有人提，先看它们卡住了谁。','Both requests came up in research. Start with who was blocked.'],
+ ['看反馈','Read feedback','先展开两条反馈，再决定这一周做什么。','Open both reports before setting this week’s priorities.'],
  ['排优先级','Make the call','这一周，你先排哪一条？','What would you prioritise this week?'],
  ['验收与回访','Follow up','新版已发给原提报人。她的答复会怎么改变需求状态？','The update was shared with the original reporter. What happens to the request next?']
 ];
@@ -1119,14 +1127,14 @@ const loopFollow=[
 ];
 let loopSession={step:0,read:[false,false],choice:null,follow:null};
 function renderLoopTrial(){
- return '<section class="loop-trial" aria-labelledby="loop-title"><div class="loop-head"><div><small>INSIGHT LOOP / '+t('交互试阅','INTERACTIVE CASE')+'</small><h2 id="loop-title">'+t('做一次需求排序','Make a prioritisation call')+'</h2></div><a href="#case-star-heading" data-loop-read>'+t('跳到 STAR 案例','Skip to the STAR case')+' ↓</a></div><p class="loop-intro">'+t('试着排一次优先级，再看看回访怎么改变同一条需求的状态。','Set priorities, then see how follow-up changes the status of the same request.')+'</p><div data-loop-host></div></section>';
+ return '<section class="loop-trial" id="trial" aria-labelledby="loop-title"><div class="loop-head"><div><small>INSIGHT LOOP / '+t('交互试阅','INTERACTIVE CASE')+'</small><h2 id="loop-title">'+t('做一次需求排序','Make a prioritisation call')+'</h2></div><a href="#case-star-heading" data-loop-read>'+t('跳到 STAR 案例','Skip to the STAR case')+' ↓</a></div><p class="loop-intro">'+t('试着排一次优先级，再看看回访怎么改变同一条需求的状态。','Set priorities, then see how follow-up changes the status of the same request.')+'</p><div data-loop-host></div></section>';
 }
 function bindLoopTrial(article){
  const host=article.querySelector('[data-loop-host]');
  if(!host)return;
  function draw(focus){
   const {step,read,choice,follow}=loopSession;
-  const allowed=step===0?read.some(Boolean):step===1?choice!==null:follow!==null;
+  const allowed=step===0?read.every(Boolean):step===1?choice!==null:follow!==null;
   const opts=(items,kind,sel)=>'<div class="loop-options">'+items.map((v,i)=>'<button type="button" data-loop="'+kind+'" data-number="'+i+'" aria-pressed="'+(sel===i)+'">'+t(v[0],v[1])+'</button>').join('')+'</div>';
   let panel='';
   if(step===0){
@@ -1134,15 +1142,19 @@ function bindLoopTrial(article){
   }else if(step===1){
    panel=opts(loopPriority,'pick',choice)+(choice===null?'':'<div class="loop-result"><p>'+t(loopPriority[choice][2],loopPriority[choice][3])+'</p><small>'+t('LILY 的实际做法','WHAT LILY DID')+'</small><p>'+t('我建议海报优先交付；团队最后定了双线推进，继续迭代核心的爆款拆解。','I proposed prioritising posters. The team kept two tracks open so core video analysis still improved.')+'</p></div>');
   }else{
-   panel=opts(loopFollow,'follow',follow)+(follow===null?'':'<div class="loop-result"><small>'+t('同一条需求 · 回访后','SAME REQUEST · AFTER FOLLOW-UP')+'</small><h4>'+t(loopFollow[follow][2],loopFollow[follow][3])+'</h4><p>'+t(loopFollow[follow][4],loopFollow[follow][5])+'</p></div>');
+   panel='<p class="follow-context">'+followPrompt(choice)+'</p>'+opts(loopFollow,'follow',follow)+(follow===null?'':'<div class="loop-result"><small>'+t('同一条需求 · 回访后','SAME REQUEST · AFTER FOLLOW-UP')+'</small><h4>'+t(loopFollow[follow][2],loopFollow[follow][3])+'</h4><p>'+t(loopFollow[follow][4],loopFollow[follow][5])+'</p></div>');
   }
   host.innerHTML='<ol class="loop-tape" aria-label="'+t('体验步骤','Experience steps')+'">'+loopTape.map(([a,b],i)=>'<li'+(i===step?' aria-current="step"':'')+'><b>0'+(i+1)+'</b><span>'+t(a,b)+'</span></li>').join('')+'</ol><div class="loop-stage" data-loop-stage tabindex="-1"><h3>'+t(loopTape[step][2],loopTape[step][3])+'</h3><div aria-live="polite">'+panel+'</div><div class="loop-actions">'+(step?'<button type="button" data-loop="back">'+t('上一步','Back')+'</button>':'')+(step<2?'<button type="button" data-loop="next"'+(allowed?'':' disabled')+'>'+t(step===0?'去排序':'去回访',step===0?'Set priorities':'Start follow-up')+' →</button>':'<button type="button" data-loop="reset">'+t('重新体验','Restart')+' ↻</button>')+'</div></div>';
   for(const detail of host.querySelectorAll('[data-signal]'))detail.addEventListener('toggle',()=>{
-   loopSession.read[Number(detail.dataset.signal)]=detail.open;
+   if(!detail.open||!detail.isConnected||step!==0)return;
+   loopSession.read[Number(detail.dataset.signal)]=true;
    const next=host.querySelector('[data-loop="next"]');
-   if(next)next.disabled=!loopSession.read.some(Boolean);
+   if(next)next.disabled=!loopSession.read.every(Boolean);
   });
-  if(focus==='stage')host.querySelector('[data-loop-stage]').focus({preventScroll:true});
+  if(focus==='stage'){
+   host.querySelector('[data-loop-stage]').focus({preventScroll:true});
+   host.querySelector('.loop-tape').scrollIntoView({block:'nearest'});
+  }
   else if(focus)host.querySelector(focus)?.focus({preventScroll:true});
  }
  host.onclick=e=>{
@@ -1152,7 +1164,9 @@ function bindLoopTrial(article){
   else if(b.dataset.loop==='back')loopSession.step=Math.max(0,loopSession.step-1);
   else if(b.dataset.loop==='reset')loopSession={step:0,read:[false,false],choice:null,follow:null};
   else if(b.dataset.loop==='pick'||b.dataset.loop==='follow'){
-   const k=b.dataset.loop;loopSession[k==='pick'?'choice':'follow']=n;draw('[data-loop="'+k+'"][data-number="'+n+'"]');return;
+   const k=b.dataset.loop;
+   if(k==='pick'&&loopSession.choice!==n)loopSession.follow=null;
+   loopSession[k==='pick'?'choice':'follow']=n;draw('[data-loop="'+k+'"][data-number="'+n+'"]');return;
   }
   draw('stage');
  };
@@ -1232,7 +1246,7 @@ function renderCaseSteps(id){
  const steps=stepsByCase[id];
  if(!steps?.length)return '';
  return '<section class="case-process" aria-labelledby="steps-heading"><small>'+t('制作过程','BEHIND THE WORK')+'</small>'+
- '<h3 id="steps-heading">'+t('我是怎么做的','How I made it')+'</h3>'+
+ '<h3 id="steps-heading">'+t('策划与执行','Planning and delivery')+'</h3>'+
  steps.map(([zh,en,detailZh,detailEn,picture],i)=>'<details class="process-step"'+(i===0?' open':'')+'><summary>'+
  '<small>'+String(i+1).padStart(2,'0')+'</small><strong>'+t(zh,en)+'</strong><span class="step-toggle" aria-hidden="true"></span></summary>'+
  '<div class="process-detail'+(picture?' has-proof':'')+'"><p>'+t(detailZh,detailEn)+'</p>'+
@@ -1249,20 +1263,32 @@ function renderNextCase(id){
 $('article').onclick=e=>{
  const mediaLink=e.target.closest('[data-film-export]');
  if(mediaLink){mediaLink.href=filmURL(mediaLink.dataset.filmExport);mediaLink.download=mediaLink.dataset.filmExport+'.mp4';mediaLink.removeAttribute('target');return;}
+ const jump=e.target.closest('[data-jump]');
+ if(jump){
+  e.preventDefault();
+  const target=document.getElementById(jump.dataset.jump);
+  if(target){target.tabIndex=-1;target.focus({preventScroll:true});target.scrollIntoView({block:'start',behavior:quiet()?'instant':'smooth'});}
+  return;
+ }
  const anchor=e.target.closest('a[href^="#/"]');
  if(anchor&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){
   e.preventDefault();const suffix=anchor.hash.split('/').at(-1);
   const view=Object.keys(routes).find(k=>routes[k]===suffix)||suffix;
-  if(validCases.has(view))caseOrigin={view:page,top:dialog.scrollTop,id:view,ids:[]};
+  if(view===page)return;
+  if(validCases.has(view))caseOrigin={view:page,top:dialog.scrollTop,id:view,ids:anchor.hasAttribute('data-feature')?selections:[],expanded:!!$('.skill-map')?.open,link:1+[...panelArticle.querySelectorAll('a')].indexOf(anchor)};
   go(view);return;
  }
  const next=e.target.closest('[data-next]');if(next){detail(next.dataset.next);return;}
  const filter=e.target.closest('[data-filter]');
  if(filter){
   const filterId=filter.dataset.filter;
+  const oldOffset=$('#catalogue').getBoundingClientRect().top;
+  const expanded=$('.skill-map').open;
   activeFilter=activeFilter===filterId?'all':filterId;
   writeRoute('index',true,history.state?.from||'space');
   renderPage();
+  $('.skill-map').open=expanded;
+  dialog.scrollTop+=$('#catalogue').getBoundingClientRect().top-oldOffset;
   const nextFocus=$('button[data-filter="'+(filterId==='all'?'product':filterId)+'"]');
   nextFocus?.focus({preventScroll:true});
   return;
@@ -1273,7 +1299,7 @@ $('article').onclick=e=>{
  if(row){beginCase('index',row);detail(row.dataset.id,row.querySelector('.index-thumb img'));return;}
  if(e.target.closest('.photo,.expand'))enlarge();
 };
-for(const [id,view] of Object.entries({directory:'index',work:'index','try-work':'demos',bio:'bio',resume:'resume',contact:'contact',lamb:'bio'})){
+for(const [id,view] of Object.entries({browse:'index',directory:'index',work:'index','try-work':'demos',bio:'bio',resume:'resume',contact:'contact',lamb:'bio'})){
  $('#'+id).onclick=e=>{if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;e.preventDefault();go(view);};
 }
 $('#back').onclick=returnFromCase;
@@ -1318,9 +1344,11 @@ function renderLanguage(){
  $('#orbit-right').setAttribute('aria-label',t('向右看','Look right'));
  refreshInputMode();
  $('#mobile-case').removeAttribute('data-id');
- $('#entry-kicker').textContent=t('杨莉 · 精选作品','LILY YANG · SELECTED WORK');
+ $('#entry-kicker').textContent=t('杨莉　/　AI 产品运营 · 品牌营销','AI PRODUCT OPERATIONS  /  BRAND MARKETING');
+ $('#entry-focus').textContent=t('从创作者的反馈，到能用的工具。\n从一家小店的故事，到一支广告。','I turn creator feedback into tools and local stories into films.');
+ $('#browse').textContent=t('直接浏览作品　↗','Browse work　↗');
  $('#arrival-work').textContent=t('走进杨莉的作品空间','LILY YANG · SELECTED WORK');
- $('#arrival-role').textContent=t('产品运营 / 市场营销','PRODUCT OPERATIONS / MARKETING');
+ $('#arrival-role').textContent=t('AI 产品运营 / 品牌营销','AI PRODUCT OPERATIONS / BRAND MARKETING');
  $('#close').textContent=t('关闭　×','Close　×');
  updateSoundLabel();
  for(const frame of document.querySelectorAll('.frame')){
@@ -1330,12 +1358,14 @@ function renderLanguage(){
   const plate=frame.querySelector('.campus-titleplate');
   if(plate){
    plate.querySelector('small').textContent=t('校园经历','CAMPUS EXPERIENCE');
-   plate.querySelector('b').textContent=t('学生会主席','Student Union President');
+   plate.querySelector('b').textContent=t('校园栏目运营','Campus editorial projects');
   }else frame.querySelector('.media-recovery').textContent=title;
  }
  if(dialog.open){
-  const top=dialog.scrollTop;
+  const top=dialog.scrollTop, expanded=$('.skill-map')?.open;
   renderPage();
+  if(expanded&&$('.skill-map'))$('.skill-map').open=true;
+  document.title=($('#heading')?.textContent||t('关于我','About'))+' · Lily Yang';
   dialog.scrollTop=top;
  }
 }

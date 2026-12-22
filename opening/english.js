@@ -5,7 +5,7 @@ window.portfolioEnglish = {
     {title:'University of Leeds', role:'MSc in International Marketing Management'},
     {title:'Zhejiang University of Water Resources and Electric Power', role:'Bachelor’s degree in Human Resource Management'}
   ],
-  companyContext: {"insightloop":["Wuyou Media","A Chinese creator-management and digital media company. Xiao U is its in-house AI tool for content teams; Insight Loop is the separate feedback tool I built to help improve it."],"wuyou":["Wuyou Media","A Chinese creator-management and digital media company that works with online creators and brands on content production and commercial partnerships."],"didi":["DiDi / Xiaoju Charging","DiDi is a Chinese mobility platform best known for ride-hailing. Xiaoju Charging is its electric-vehicle charging business in China."],"zeekr":["Zeekr / Lynk & Co","Zeekr is a Chinese premium electric car brand in the Geely group. This event was for Lynk & Co, another automotive brand in the group."],"xingyao":["Xingyao Group","A Chinese fire-safety products business. My e-commerce team promoted portable fire extinguishers for home and car use."],"rush":["Rush","A Chinese travel and outdoor activities platform that organises group trips. My work combined trip promotion, community coordination and leading groups."],"biskery":["The Biskery","A bakery in Leeds, UK, that makes personalised biscuits, including biscuits printed with customers’ photographs."],"fusion":["FUSION UGC Studio","A four-person student team at the University of Leeds, not a commercial agency. We made social videos about everyday products and for a local business."]},
+  companyContext: {"insightloop":["Wuyou Media","A Chinese creator-management and digital media company. Xiao U is its in-house AI tool for content teams; InsightLoop is the separate feedback tool I built to help improve it."],"wuyou":["Wuyou Media","A Chinese creator-management and digital media company that works with online creators and brands on content production and commercial partnerships."],"didi":["DiDi / Xiaoju Charging","DiDi is a Chinese mobility platform best known for ride-hailing. Xiaoju Charging is its electric-vehicle charging business in China."],"zeekr":["Zeekr / Lynk & Co","Zeekr is a Chinese premium electric car brand in the Geely group. This event was for Lynk & Co, another automotive brand in the group."],"xingyao":["Xingyao Group","A Chinese fire-safety products business. My e-commerce team promoted portable fire extinguishers for home and car use."],"rush":["Rush","A Chinese travel and outdoor activities platform that organises group trips. My work combined trip promotion, community coordination and leading groups."],"biskery":["The Biskery","A bakery in Leeds, UK, that makes personalised biscuits, including biscuits printed with customers’ photographs."],"fusion":["FUSION UGC Studio","A four-person student team at the University of Leeds, not a commercial agency. We made social videos about everyday products and for a local business."]},
   works: {
     insightloop: {
       title: "InsightLoop",
@@ -83,7 +83,7 @@ window.portfolioEnglish = {
     },
     zeekr: {
       title:'ZEEKR', role:'Community events intern',
-      tagline:"Autumn New Owner Night: from service-channel outreach to a live owner Q&A",
+      tagline:"Lynk & Co Autumn New Owner Night · From outreach to a live owner Q&A",
       body:["During my ZEEKR internship, I worked on owner events, including the Autumn New Owner Night for sister brand Lynk & Co."],
       star: [
         ["Situation", "Give owners a reason to return and prospects a way in", "Buying a car is a high-consideration decision. The Autumn New Owner Night gave existing owners space to share real experiences and prospects a low-pressure way to learn. An immediate sale was not the right measure of the event."],
@@ -94,13 +94,13 @@ window.portfolioEnglish = {
     },
     wuyou: {
       title:'Wuyou Media', role:'AI product operations intern',
-      tagline:"From interviews to iteration: I built Insight Loop for Xiao U",
-      body:["I ran surveys and one-to-one interviews with video producers and designers. I asked what they were trying to do, where they got stuck and who needed the output next. My role was to bring that evidence into prioritisation and help validate changes.", "I grouped more than 50 requests into seven areas for the Xiao U team to review and helped with pre-release testing. Insight Loop was used in internal research for about a month during my internship, across at least three rounds of surveys and follow-ups."],
+      tagline:"From interviews to iteration: I built InsightLoop for Xiao U",
+      body:["I ran surveys and one-to-one interviews with video producers and designers. I asked what they were trying to do, where they got stuck and who needed the output next. My role was to bring that evidence into prioritisation and help validate changes.", "I grouped more than 50 requests into seven areas for the Xiao U team to review and helped with pre-release testing. InsightLoop was used in internal research for about a month during my internship, across at least three rounds of surveys and follow-ups."],
       star: [
         ["Situation", "One AI tool, different friction across creative workflows", "Xiao U was Wuyou Media’s existing internal AI tool for scriptwriting, analysing high-performing videos and making posters. The team initially used Wenjuanxing to collect feedback and sorted it by hand, which made it hard to track fixes and learn if they worked."],
         ["Task", "Give the team feedback it could act on", "I ran surveys and one-to-one interviews with video producers and designers. I asked what they were trying to do, where they got stuck and who needed the output next. My role was to bring that evidence into prioritisation and help validate changes."],
-        ["Action", "Investigate real workflows and build a way to act on feedback", "I grouped feedback and helped test script coherence and whether poster templates suited the creators’ public personas. I built Insight Loop independently to connect surveys, original feedback, prioritisation and follow-ups so the team could check the underlying responses and adjust the ranking."],
-        ["Result", "Turned 50+ requests into seven areas for improvement", "I grouped more than 50 requests into seven areas for the Xiao U team to review and helped with pre-release testing. Insight Loop was used in internal research for about a month during my internship, across at least three rounds of surveys and follow-ups."]
+        ["Action", "Investigate real workflows and build a way to act on feedback", "I grouped feedback and helped test script coherence and whether poster templates suited the creators’ public personas. I built InsightLoop independently to connect surveys, original feedback, prioritisation and follow-ups so the team could check the underlying responses and adjust the ranking."],
+        ["Result", "Turned 50+ requests into seven areas for improvement", "I grouped more than 50 requests into seven areas for the Xiao U team to review and helped with pre-release testing. InsightLoop was used in internal research for about a month during my internship, across at least three rounds of surveys and follow-ups."]
       ]
     },
     xingyao: {
@@ -167,7 +167,7 @@ window.portfolioEnglish = {
       ]
     },
     media: {
-      title:'Student Union President', role:'Campus experience · Head of Communications and Planning, Youth Media Centre',
+      title:'Campus editorial projects', role:'Campus experience · Head of Communications and Planning, Youth Media Centre',
       tagline:'From editorial planning and interviews to recurring campus coverage',
       star:[
         ['Situation','Campus events needed more than one-off coverage','At Zhejiang University of Water Resources and Electric Power, four teams in the Youth Media Centre worked together to cover campus events and produce articles and films.'],
