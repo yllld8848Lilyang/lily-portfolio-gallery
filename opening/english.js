@@ -15,7 +15,7 @@ window.portfolioEnglish = {
         ["Action", "Show the evidence and let operators change the ranking", "I connected survey drafting, Feishu distribution, source review, backlog ranking and targeted follow-ups. Operators could inspect reports and change the order. For example, slow analysis and the inability to process videos in parallel were tracked separately. If the original reporter still had a problem, the same item went back into the backlog."],
         ["Result", "At least three rounds in about a month", "During my internship, my mentor and I ran at least three rounds of surveys and follow-ups over about a month. The workflow linked earlier reports to their follow-up outcomes so the team could see what still needed work. The public walkthrough does not connect to company systems."]
       ], role: "Independent product design and development · AI product operations",
-      tagline: "Turn feedback into product decisions, then check the fix with the people who reported it",
+      tagline: "I cut the time to organise one round of survey responses from about a day to around 20 minutes.",
       body: [
         "At Wuyou Media, writers, editors and designers used an existing internal AI tool, Xiao U, to break down videos, write scripts and create posters. To report a problem, they had to take a screenshot and submit it through Wenjuanxing or a Feishu spreadsheet. The operations team then reviewed entries and drafted follow-up questions by hand. We could collect feedback, but it was hard to get back to the people who had encountered the problem and check whether a release fixed it.",
         "I designed and built InsightLoop independently. It brings survey creation, distribution, feedback review, prioritisation and follow-up into one workflow. A targeted question goes back to the original reporter, and an unresolved issue returns to the backlog for reprioritisation. Operators can review the source feedback and adjust the ranking instead of relying on mention counts alone.",
@@ -83,18 +83,18 @@ window.portfolioEnglish = {
     },
     zeekr: {
       title:'ZEEKR', role:'Community events intern',
-      tagline:"Lynk & Co Autumn New Owner Night · From outreach to a live owner Q&A",
+      tagline:"Lynk & Co Autumn New Owner Night · 266 registrations, 78 check-ins",
       body:["During my ZEEKR internship, I worked on owner events, including the Autumn New Owner Night for sister brand Lynk & Co."],
       star: [
         ["Situation", "Give owners a reason to return and prospects a way in", "Buying a car is a high-consideration decision. The Autumn New Owner Night gave existing owners space to share real experiences and prospects a low-pressure way to learn. An immediate sale was not the right measure of the event."],
         ["Task", "Connect invitations, attendance and on-site content", "I coordinated promotion and invitations through more than 20 official customer-service accounts and liaised with owners on site. I wanted attendees to leave with answers to practical questions, not just a product presentation."],
         ["Action", "Keep the owner stories and bring in someone who can answer questions", "I proposed turning a one-way owner talk into a live conversation with a sales trainer. Owners could describe real driving situations, while a trainer who knew the vehicles could explain what a specification meant in daily use and take follow-up questions."],
-        ["Result", "70+ attendees and a two-way conversation", "More than 70 people attended. I coordinated invitations through the official service channels and helped introduce a live discussion with a sales trainer. Owners shared how they used their cars, and interested visitors could get answers in person."]
+        ["Result", "78 of 266 registrants checked in", "The check-in rate was 29.3%. Owners described real driving situations and the trainer answered technical questions. I would assess the discussion separately, as attendance alone tells us little about the quality of the conversation."]
       ]
     },
     wuyou: {
       title:'Wuyou Media', role:'AI product operations intern',
-      tagline:"From interviews to iteration: I built InsightLoop for Xiao U",
+      tagline:"Xiao U · Interviews with producers and editors, 50+ requests and seven themes",
       body:["I ran surveys and one-to-one interviews with video producers and designers. I asked what they were trying to do, where they got stuck and who needed the output next. My role was to bring that evidence into prioritisation and help validate changes.", "I grouped more than 50 requests into seven areas for the Xiao U team to review and helped with pre-release testing. InsightLoop was used in internal research for about a month during my internship, across at least three rounds of surveys and follow-ups."],
       star: [
         ["Situation", "One AI tool, different friction across creative workflows", "Xiao U was Wuyou Media’s existing internal AI tool for scriptwriting, analysing high-performing videos and making posters. The team initially used Wenjuanxing to collect feedback and sorted it by hand, which made it hard to track fixes and learn if they worked."],
@@ -167,13 +167,13 @@ window.portfolioEnglish = {
       ]
     },
     media: {
-      title:'Campus editorial projects', role:'Campus experience · Head of Communications and Planning, Youth Media Centre',
-      tagline:'From editorial planning and interviews to recurring campus coverage',
+      title:'Director of the University Youth Media Centre', role:'Zhejiang University of Water Resources and Electric Power · Campus involvement',
+      tagline:'Coordinating four teams to bring a student interview series to a live audience',
       star:[
-        ['Situation','Campus events needed more than one-off coverage','At Zhejiang University of Water Resources and Electric Power, four teams in the Youth Media Centre worked together to cover campus events and produce articles and films.'],
-        ['Task','Keep two recurring content strands on schedule','As head of Communications and Planning, I moved from reporting and editing into series planning, cross-team coordination and member training. My team worked on a senior-student interview series and a recurring youth-learning bulletin.'],
-        ['Action','Connect planning, filming and publishing','For the interview series, we planned topics, prepared interviews and scripts, and coordinated filming and live events with the video team. For the bulletin, we turned participation data into illustrated recaps and used a template to hand off the next issue.'],
-        ['Result','12 recorded editions and 22 bulletin articles','In my annual report, our planning team recorded 12 editions of the interview series, including two in-person sessions, and published 22 bulletin articles. Separately, the operations team published 397 WeChat articles that year, including 42 originals.']
+        ["Situation", "Give students a chance to ask a follow-up question", "Our interview series invited senior students to share what they had learnt about university life. Recorded interviews reached a wider audience. We brought two editions to campus so students could ask questions in person."],
+        ["Task", "Coordinate four teams and train new contributors", "As Director of the University Youth Media Centre, I coordinated editorial planning, reporting, video production and channel operations. I also coached members in scriptwriting and data analysis."],
+        ["Action", "Match the format to the audience’s question", "For the interview series, I worked with contributors to turn student questions into interview outlines and coordinated filming and live sessions. For our youth learning bulletin, I collected participation figures and turned them into illustrated summaries for staff and students."],
+        ["Result", "Twelve editions, including two live events", "In 2023–24 the planning team produced 12 editions, including two live sessions, and published 22 youth learning articles. In the same academic year the operations team published 397 posts on the university’s youth WeChat account, including 42 original pieces."]
       ]
     },
     visual: {

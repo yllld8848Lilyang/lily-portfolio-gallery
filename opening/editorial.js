@@ -10,9 +10,9 @@ function folioNav(){
 }
 function featuredWork(){
  const picks=[
-  [t('AI 产品运营','AI product operations'),t('50 多条需求，哪些值得先做？','50+ requests. What gets built first?')],
+  [t('AI 产品运营','AI product operations'),t('整理一轮问卷，从约 1 天到约 20 分钟。','A day of survey work reduced to about 20 minutes.')],
   [t('品牌营销','Brand marketing'),t('用 38 秒讲清一块饼干为什么值得寄回家。','A 38-second film about a biscuit worth sending home.')],
-  [t('用户运营','Community operations'),t('让一场新车主分享会变成双向对谈。','Turning an owners’ talk into a conversation.')]
+  [t('用户运营','Community operations'),t('车主与培训师现场对谈，266 人报名，78 人签到。','266 registrations and 78 check-ins for an owner Q&A.')]
  ];
  return folioNav()+'<div class="edition"><h1 id="heading">'+t('精选作品','Featured Work')+'</h1><a href="#catalogue" data-jump="catalogue">'+t('全部作品','All work')+' ↓</a></div>'+
  '<div class="picks">'+selections.map((id,i)=>{
@@ -25,6 +25,7 @@ function skillMap(fold){
   ['AI 产品运营','AI product operations','从访谈中拆出需求，按交付压力和使用频率排序，再找原提报人验证。','I turn interviews into requests, weigh urgency against frequency and check fixes with the people who reported them.',['wuyou','insightloop']],
   ['用户增长','User growth','把活动参与、功能使用和后续复访分开看，找到用户在哪一步离开。','I separate participation, feature adoption and return visits to see where people drop out.',['didi','zeekr','rush']],
   ['品牌与内容','Brand & content','从商户最想让顾客记住的细节出发，选择实拍或 AI 叙事。','I choose live action or AI storytelling around what customers should remember.',['biskery','fusion']],
+  ['团队管理','Team leadership','统筹四个部门的内容协作，带成员练习脚本写作和数据分析。','I coordinated four teams and coached contributors in scriptwriting and data analysis.',['media']],
   ['独立开发','Independent builds','从自己的使用习惯出发，做出可以直接在浏览器里试用的工具。','I turn everyday habits into working browser tools.',['house','piano']],
   ['影像创作','Visual storytelling','用角色参考、镜头衔接和剪辑节奏保持故事连贯。','I use character references, matching shots and pacing to keep a story coherent.',['luozi','visual']]
  ];
@@ -61,8 +62,8 @@ function factStrip(rows){
  return '<dl class="facts">'+rows.map(([n,a,b])=>'<div><dt>'+t(a,b)+'</dt><dd>'+n+'</dd></div>').join('')+'</dl>';
 }
 function loopOpening(){
- return '<p>'+t('在无忧传媒，我把编导和设计师对「小U同学」的反馈归为七个方向。我独立开发了 InsightLoop，让团队改完功能后还能找到最初提问题的人。','At Wuyou Media I grouped feedback on Xiao U from producers and designers into seven themes. I built InsightLoop so the team could go back to the original reporter after a release.')+'</p>'+
- factStrip([['50+','调研收集的需求','Requests in the research'],['7','提交团队评审的方向','Themes for team review'],['3+','约一个月内的问卷与回访轮次','Survey and follow-up rounds in about a month']])+
+ return '<p>'+t('无忧传媒内容策划部有 30 多位编导和剪辑用过我开发的 InsightLoop。每轮反馈量随创作中遇到的问题而变化，整理用时来自实际工作估算，范围仅包括归纳和整理答卷。','More than 30 producers and editors in Wuyou Media’s content planning department used InsightLoop, a tool I built. The number of responses varied with the issues people encountered. My time estimate covers sorting and summarising responses only.')+'</p>'+
+ factStrip([['30+','使用工具的编导与剪辑','Producers and editors using the tool'],['50+','调研累计梳理的需求','Requests across the research'],['7','提交团队评审的方向','Themes for team review']])+
  '<div class="trial-links"><a href="#trial" data-jump="trial">'+t('试一次需求排序','Try prioritising')+' ↓</a><a href="#checks" data-jump="checks">'+t('看验收方案','See the test plan')+' ↓</a></div>';
 }
 function loopWorkflow(){
@@ -72,6 +73,7 @@ function loopWorkflow(){
  ];
  return '<div class="field"><small>'+t('工作流程','WORKFLOW')+'</small><h2>'+t('改完以后，谁来确认？','Who can confirm a fix?')+'</h2>'+
  lanes.map(([name,...steps])=>'<div class="lane"><strong>'+name+'</strong><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol></div>').join('')+
+ '<p>'+t('内部版接入过 Kimi、DeepSeek 和通义千问。模型帮助归纳相似反馈，运营对照原文判断两个问题能不能合并，再结合交付日期调整优先级。','The internal version used Kimi, DeepSeek and Qwen. The models helped group similar feedback. Operators checked the source text before merging requests and adjusted priorities around deadlines.')+'</p>'+
  '<p>'+t('我负责访谈、整理需求、设计和开发工具，也参与上线前验证。小U团队决定排期并推进功能迭代。我和带教一起做问卷与回访。公开原型不连接企业系统。','I interviewed users, organised requests, built the tool and helped with pre-release checks. The Xiao U team owned scheduling and product changes. My mentor and I ran the surveys and follow-ups. The public prototype is separate from company systems.')+'</p></div>';
 }
 function loopChecks(){
@@ -110,5 +112,45 @@ function followPrompt(choice){
   ['两条线并行 · 先核对视频这条线。单条提速后，编导能同时启动两条解析吗？海报另行回访。','Parallel work · Check the video track first. A single video is faster, but can the producer start two at once? Check posters separately.']
  ];
  return t(...options[choice]);
+}
+
+
+function caseHighlights(id){
+ if(id==='insightloop')return loopOpening();
+ if(id==='zeekr')return factStrip([['266','同场报名人数','Registrations'],['78','现场签到人数','Event check-ins'],['29.3%','签到率 · 78 ÷ 266','Check-in rate · 78 ÷ 266']]);
+ if(id==='media')return '<small class="team-year">'+t('2023–2024 学年 · 宣传策划部团队成果','2023–24 · Planning team output')+'</small>'+
+  factStrip([['12','《学长浙漾说》总期数','Student interview editions'],['2','其中的线下宣讲场次','Live sessions included in the 12'],['22','「青年大学习」图文','Youth learning articles']]);
+ return '';
+}
+function scriptReview(){
+ const copy=[
+  [t('通用写法','Generic opening'),t('今天给大家推荐一款旅行必备的转换插头。','Today I’m recommending a must-have travel adapter.')],
+  [t('生活记录型博主','For a personal travel vlog'),t('我到了酒店才发现，充电器带了，插头却插不进去。','I got to the hotel with my charger and realised it wouldn’t fit the socket.')]
+ ];
+ return '<div class="field voice-review"><small>'+t('小U同学 · 脚本生成','XIAO U · SCRIPT GENERATION')+'</small><h2>'+t('脚本读得通，为什么编导还要重写？','Why rewrite a script that reads well?')+'</h2><p>'+
+ t('编导反馈，AI 生成的脚本有时不像达人平时说的话。即使卖点都写到了，一句过于正式的产品推荐，也可能让习惯讲亲身经历的博主很难开口。','Producers found that some generated scripts sounded unlike the creators. A formal recommendation can include every selling point and still feel awkward for a creator who usually starts with a personal story.')+
+ '</p><p class="voice-caption">'+t('用同一个旅行选题演示两种开场。两句均为说明性改写。','Two illustrative openings I wrote for the same travel brief.')+'</p><div class="voice-pair">'+copy.map(([name,line])=>'<div><small>'+name+'</small><p>'+line+'</p></div>').join('')+'</div><h3>'+
+ t('我会怎样验收下一版','How I would check the next version')+'</h3><p>'+
+ t('我会固定产品和卖点，增加达人以往的开场、常用词和不常用的表达作为参考。请原编导分别标出能直接用、需要小改和必须重写的句子，再追问改动集中在语气、节奏还是信息准确性。','I would keep the product and selling points fixed and add examples of the creator’s openings, familiar phrases and expressions they avoid. I would ask the original producer to mark each sentence as usable, needing an edit or needing a rewrite, then identify whether the issue was tone, pacing or factual accuracy.')+'</p></div>';
+}
+function inDevelopment(){
+ const projects=[
+  ['Yuti',t('从收藏的拍法，到自己的分镜','From saved references to an original shot list'),
+   t('把参考视频的拆解和原创脚本分开。前者保存开头、镜头与节奏，后者从自己的主题、口播和素材出发。','I separated reference analysis from original writing. The library captures hooks, shots and pacing. A new script starts with my own subject, narration and footage.'),
+   t('我用乌兰布统攻略整理了 4 个版本、6 段口播和 16 镜主稿。下一步要验证只给类别和主题时，选出的参考片段是否真能用来拍。','My winter travel case includes four versions, six spoken sections and a 16-shot master script. Next I want to test whether a category and a topic are enough to retrieve useful filming references.')],
+  ['Inspiration AI',t('先明确营销目标，再写活动方案','Choosing a campaign objective before writing the plan'),
+   t('我把简报中笼统的目标人群拆成年龄、身份和用户阶段。使用者可以修改推荐组合，主目标决定后续复盘指标。','I split the audience brief into age, role and customer stage. Planners can edit the suggested audience, and the main objective determines the metric to review.'),
+   t('原型把策略草稿拆成可分别检查的步骤。下一步用同一场活动切换新客和已有用户，检查渠道、内容和衡量方式是否随之改变。','The prototype breaks a strategy into reviewable steps. Next I would switch the same event brief between new and existing customers and compare the channels, messaging and measures.')]
+ ];
+ return '<div class="field studio" id="studio"><small>'+t('开发中 · 设计记录','IN DEVELOPMENT · DESIGN NOTES')+'</small><h2>'+t('正在打磨的 AI 工具','AI tools in progress')+'</h2>'+projects.map(([name,heading,detail,next])=>'<div class="studio-row"><strong>'+name+'</strong><div><h3>'+heading+'</h3><p>'+detail+'</p><p>'+next+'</p></div></div>').join('')+'<a href="'+routePath('notes')+'">'+t('阅读项目之外','Read Beyond Projects')+' →</a></div>';
+}
+function renderContacts(){
+ const links=[
+  ['LinkedIn','Lily Yang','https://www.linkedin.com/in/lily-yang-98312b439/'],
+  ['GitHub','yllld8848Lilyang','https://github.com/yllld8848Lilyang']
+ ];
+ return folioNav()+'<small>LILY YANG</small><h1 id="heading">'+t('联系','Contact')+'</h1><p>'+t('欢迎联系我，聊聊 AI 产品运营、内容运营和品牌营销的工作机会。','I’d love to hear about opportunities in AI product operations, content and brand marketing.')+'</p>'+
+ '<div class="contact-list">'+links.map(([name,label,url])=>'<a href="'+url+'"'+(url.startsWith('https:')?' target="_blank" rel="noopener noreferrer"':'')+'><small>'+name+'</small><span>'+label+'</span><i aria-hidden="true">↗</i></a>').join('')+
+ '<div><small>'+t('微信','WeChat')+'</small><span>yllld8848</span><button type="button" id="copy-wechat">'+t('复制微信号','Copy ID')+'</button></div></div><p id="copy-status" role="status"></p><a class="primary-live" href="#/resume">'+t('查看简历','View CV')+' →</a>';
 }
 

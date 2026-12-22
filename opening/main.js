@@ -50,12 +50,12 @@ function liveLink(w,cls){
  return '<a class="'+cls+'" href="'+link.url+'" target="_blank" rel="noopener noreferrer" aria-label="'+w.title+'：'+t(zh,en)+'">'+t(zh,en)+' <span aria-hidden="true">↗</span></a>';
 }
 function renderDemoShelf(){
- return folioNav()+'<h2 id="heading">'+t('在线体验','Playground')+'</h2><p class="demo-intro">'+t('选一张封面，或直接打开项目。','Pick a cover to read the story, or open the live project.')+'</p><div class="demo-shelf">'+
+ return folioNav()+'<h2 id="heading">'+t('在线体验','Playground')+'</h2><div class="trial-links"><a href="#studio" data-jump="studio">'+t('开发中的 AI 项目','AI projects in development')+' ↓</a></div><p class="demo-intro">'+t('点击封面读案例，或通过下方链接直接体验。','Pick a cover to read the story, or open the live project.')+'</p><div class="demo-shelf">'+
  Object.keys(demoPosters).map(id=>{
   const w=localise(works.find(x=>x.id===id));
   const [num,zh,en]=demoPosters[id];
   return '<div class="demo-tile"><button type="button" class="demo-cover" data-case="'+id+'"><span class="demo-art" data-demo="'+id+'">'+demoArt(id)+'</span><small>'+num+' / '+t('项目预览','PROJECT PREVIEW')+'</small><strong>'+w.title+'</strong><span class="demo-hook">'+t(zh,en)+'</span></button>'+liveLink(w,'demo-link')+'</div>';
- }).join('')+'</div>';
+ }).join('')+'</div>'+inDevelopment();
 }
 const graphemes=text=>typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(lang,{granularity:'grapheme'}).segment(text)].map(x=>x.segment):Array.from(text);
 function newGlyph(text,index,count){
@@ -963,7 +963,7 @@ function renderIndex(){
     counter++;
     const mark=companyMarks[w.id], thumb=mark||(!textOnly(w.id)&&cover(w.id));
     return '<button class="row'+(mark?' company-row':'')+'" data-id="'+w.id+'"><small>'+String(counter).padStart(2,'0')+'</small>'+(thumb?'<span class="index-thumb"><img loading="lazy" alt="" src="'+src(thumb)+'"></span>':'')+'<span class="index-copy"><strong lang="'+(/[\u3400-\u9fff]/.test(w.title)?document.documentElement.lang:'en')+'">'+w.title+'</strong><span>'+w.tagline+'</span></span><small class="index-role">'+w.role+'　→</small></button>';
-   }).join('')+'</section>';
+   }).join('')+(group==='lab'?'<a class="studio-path" href="'+routePath('demos')+'">'+t('开发中 · Yuti 和 Inspiration AI 的设计与迭代','In development · Design notes on Yuti and Inspiration AI')+' →</a>':'')+'</section>';
  }).join('');
  return featuredWork()+'<div id="catalogue"><h2>'+t('作品目录','Work Index')+'</h2><div class="index-filters" role="group" aria-label="'+t('按方向筛选','Filter by career track')+'">'+
   filters.map(([id,zh,en])=>'<button type="button" data-filter="'+id+'" aria-pressed="'+(activeFilter===id)+'">'+t(zh,en)+'</button>').join('')+
@@ -1072,18 +1072,29 @@ function renderPage(){
   article.insertAdjacentHTML('beforeend',skillMap(false));
   $('.bio-name').append($('#replay svg').cloneNode(true),$('#lamb svg').cloneNode(true));
  } else if(page==='resume'){
+  const campus=localise(works.find(w=>w.id==='media'));
   const shown=['didi','zeekr','wuyou','xingyao','rush'].map(id=>localise(works.find(w=>w.id===id)));
   article.dataset.view='resume';
   article.innerHTML=folioNav()+'<small>LILY YANG / CV</small><h1 id="heading">'+t('简历','Curriculum vitae')+'</h1><p>'+t('杨莉 · AI 产品运营 / 内容运营 / 品牌营销','Lily Yang · AI Product Operations / Content / Brand Marketing')+'</p><button class="utility" id="print-cv">'+t('打印或另存 PDF','Print or save PDF')+'</button><div class="resume-list"><h2>'+t('教育','Education')+'</h2>'+education.map((e,i)=>{
    const item=t(e,english.education[i]);return '<div><h3>'+item.title+'</h3><small>'+e.time+'</small><p>'+item.role+'</p></div>';
   }).join('')+'<h2>'+t('实习经历','Internships')+'</h2>'+shown.map(w=>'<div><h3><a href="'+routePath(w.id)+'">'+w.title+'</a></h3><small>'+w.time+'</small><p>'+w.role+' · '+w.tagline+'</p></div>').join('')+'</div>';
+  article.querySelector('.resume-list').insertAdjacentHTML('beforeend','<h2>'+t('校园经历','Campus leadership')+'</h2><div><h3><a href="'+routePath('media')+'">'+campus.title+'</a></h3><small>'+campus.time+'</small><p>'+campus.tagline+'</p></div>');
   $('#print-cv').onclick=()=>window.print();
  } else if(page==='contact'){
   article.dataset.view='contact';
-  article.innerHTML=folioNav()+'<small>LILY YANG</small><h1 id="heading">'+t('联系','Contact')+'</h1><p>'+t('欢迎就产品运营、内容运营和市场营销机会交流。','Open to conversations about product operations, content operations and marketing.')+'</p><a class="primary-live" href="https://github.com/yllld8848Lilyang" target="_blank" rel="noopener noreferrer">'+t('在 GitHub 查看项目和个人资料','View projects and profile on GitHub')+' ↗</a><p><a href="#/resume">'+t('查看简历','View CV')+' →</a></p>';
+  article.innerHTML=renderContacts();
+  const status=$('#copy-status');
+  $('#copy-wechat').onclick=async()=>{
+   try{
+    await navigator.clipboard.writeText('yllld8848');
+    status.textContent=t('微信号已复制','WeChat ID copied');
+   }catch{
+    status.textContent=t('请长按或选中微信号复制','Select the WeChat ID to copy it manually.');
+   }
+  };
  } else {
   const w=localise(works.find(item=>item.id===page));
-  article.innerHTML='<small>'+[w.role,w.time].filter(Boolean).join('　/　')+'</small>'+(w.honour?'<span class="case-honour">'+w.honour+'</span>':'')+'<h1 id="heading" lang="'+(/[\u3400-\u9fff]/.test(w.title)?document.documentElement.lang:'en')+'">'+w.title+'</h1><p>'+w.tagline+'</p>'+companyContext(w.id)+(w.id==='insightloop'?loopOpening():'')+(w.id==='fusion'?renderFusionWebsite(w):w.id==='wuyou'?'<a class="primary-live" href="'+routePath('insightloop')+'">'+t('查看 InsightLoop 项目','View the InsightLoop case study')+' →</a>':liveLink(w,'primary-live'))+
+  article.innerHTML='<small>'+[w.role,w.time].filter(Boolean).join('　/　')+'</small>'+(w.honour?'<span class="case-honour">'+w.honour+'</span>':'')+'<h1 id="heading" lang="'+(/[\u3400-\u9fff]/.test(w.title)?document.documentElement.lang:'en')+'">'+w.title+'</h1><p>'+w.tagline+'</p>'+companyContext(w.id)+caseHighlights(w.id)+(w.id==='fusion'?renderFusionWebsite(w):w.id==='wuyou'?'<a class="primary-live" href="'+routePath('insightloop')+'">'+t('查看 InsightLoop 项目','View the InsightLoop case study')+' →</a>':liveLink(w,'primary-live'))+
    (hasLeadFilm(w.id)?(w.id==='xingyao'?renderXingyaoCover():'')+renderEvidence(w.id):w.id==='fusion'?'':'<figure class="album"><button class="photo" aria-label="'+t('放大图片','Enlarge image')+'"><img alt=""></button><figcaption class="image-controls">'+controls(false)+'</figcaption>'+'</figure>')+
    (w.id==='insightloop'?renderLoopTrial()+renderCaseStar(t(loopCase.zh,loopCase.en))+loopWorkflow():w.story?.length?renderStoryOverview(w.story):w.star?.length?renderCaseStar(w.star):w.body.map(line=>'<p>'+line+'</p>').join(''))+(w.id==='house'?renderHouseInstall():w.id==='didi'?renderDidiReview():'')+(hasLeadFilm(w.id)?'':renderEvidence(w.id))+renderCaseSteps(w.id)+(w.id==='insightloop'?loopChecks():'')+reflection(w.id)+
    w.links.filter(link=>link.url!==demoFor(w.id)?.url&&!/\/(?:lily-portfolio|new_profile-v2)(?:\/|$)/i.test(new URL(link.url).pathname)).map(link=>'<a href="'+link.url+'" rel="noopener noreferrer" target="_blank">'+link.name+'　↗</a>').join('')+renderNextCase(w.id);
@@ -1097,13 +1108,13 @@ const loopCase={
   ['背景','问题收得到，改完却难追踪','在无忧传媒，编导、剪辑和设计师用小U同学拆视频、写脚本和做海报。早期由问卷星收集、运营人工整理，历史提报、需求顺序和上线回访没有连起来。'],
   ['任务','把「收集意见」变成「验证改动」','我想让运营能回看原始问题、判断先改什么，并追到原提报人，确认改动是否真的解决了卡点。'],
   ['行动','独立设计 InsightLoop，保留人工判断','我开发了从出题、分发、反馈复核到排序与回访的流程。AI 辅助归纳，运营可看原文并改排序；回访没解决，就让同一条需求回池重排。'],
-  ['结果','内部跑了约一个月，至少三轮','实习期间，我和带教用它做了至少三轮问卷与回访。上方是决策微体验，也可打开独立原型体验完整流程。']
+  ['结果','内部跑了约一个月，至少三轮','实习期间，我和带教用它做了至少三轮问卷与回访。以前整理一次答卷要花约一天，使用工具后约 20 分钟就能完成，之后可以把时间用在核实问题和回访上。']
  ],
  en:[
-  ['Situation','Feedback was collected, but fixes were hard to verify','At Joy Media, teams used Small U for video analysis, scripting and posters. Surveys collected responses and operations sorted them manually, but earlier reports, priorities and post-release follow-ups were disconnected.'],
+  ['Situation','Feedback was collected, but fixes were hard to verify','At Wuyou Media, teams used Xiao U for video analysis, scripting and posters. Surveys collected responses and operations sorted them manually, but earlier reports, priorities and post-release follow-ups were disconnected.'],
   ['Task','Move from collecting feedback to validating changes','I wanted operators to find the original issue, decide what to address first and go back to the person who reported it to see if the fix worked.'],
   ['Action','Build InsightLoop and keep operators in control','I designed and built the workflow from survey creation and distribution to review, prioritisation and follow-up. AI assisted synthesis; operators could review and reorder results. Unresolved requests returned to the same backlog.'],
-  ['Result','About a month in use, across at least three rounds','During my internship, my mentor and I ran at least three rounds of surveys and follow-up. Try the decision exercise above or open the independent prototype for the complete workflow.']
+  ['Result','About a month in use, across at least three rounds','During my internship, my mentor and I ran at least three rounds of surveys and follow-up. Organising the responses took about 20 minutes per round, down from roughly a day. That left more time to verify issues and speak with the people who reported them.']
  ]
 };
 const loopTape=[
@@ -1235,7 +1246,7 @@ function renderCaseSteps(id){
  if(id==='rush')return renderProductDecisions(window.rushMarketingSOP,t('户外活动营销 SOP','Outdoor campaign playbook'),t('从线路招募到内容回流','FROM TRIP DISCOVERY TO TRAVELLER CONTENT'),window.rushSOPEvidence);
  if(id==='didi')return renderProductDecisions(window.didiDecisions);
  if(id==='zeekr')return renderProductDecisions(window.zeekrDecisions);
- if(id==='wuyou')return renderProductDecisions(window.wuyouDecisions);
+ if(id==='wuyou')return scriptReview()+renderProductDecisions(window.wuyouDecisions);
  if(id==='xingyao')return renderProductDecisions(window.xingyaoDecisions,t('电商内容策划与制作','E-commerce content strategy & production'),t('制作流程','PRODUCTION WORKFLOW'));
  if(id==='luozi')return renderLuoziProduction();
  if(id==='piano')return renderProductDecisions(window.pianoDecisions);
@@ -1276,7 +1287,12 @@ $('article').onclick=e=>{
   const view=Object.keys(routes).find(k=>routes[k]===suffix)||suffix;
   if(view===page)return;
   if(validCases.has(view))caseOrigin={view:page,top:dialog.scrollTop,id:view,ids:anchor.hasAttribute('data-feature')?selections:[],expanded:!!$('.skill-map')?.open,link:1+[...panelArticle.querySelectorAll('a')].indexOf(anchor)};
-  go(view);return;
+  go(view);
+  if(anchor.classList.contains('studio-path')){
+   const studio=$('#studio');
+   if(studio){studio.tabIndex=-1;studio.focus({preventScroll:true});studio.scrollIntoView({block:'start'});}
+  }
+  return;
  }
  const next=e.target.closest('[data-next]');if(next){detail(next.dataset.next);return;}
  const filter=e.target.closest('[data-filter]');
@@ -1358,7 +1374,7 @@ function renderLanguage(){
   const plate=frame.querySelector('.campus-titleplate');
   if(plate){
    plate.querySelector('small').textContent=t('校园经历','CAMPUS EXPERIENCE');
-   plate.querySelector('b').textContent=t('校园栏目运营','Campus editorial projects');
+   plate.querySelector('b').textContent=title;
   }else frame.querySelector('.media-recovery').textContent=title;
  }
  if(dialog.open){
