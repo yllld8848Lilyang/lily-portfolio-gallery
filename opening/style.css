@@ -1239,15 +1239,17 @@ article .loop-options button,article .loop-actions button{letter-spacing:.04em;t
 article[data-active-case=media] h1{max-width:22ch;text-wrap:balance;line-height:1.23}
 article .team-year{display:block;margin-top:30px;color:var(--stroke-focus)}
 article .team-year+.facts{margin-top:12px}
-article .voice-caption{color:#c2bdb5;font-size:14px}
-.voice-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:22px 0 30px}
-.voice-pair>div{border-top:1px solid var(--divider);padding:20px 0}
-.voice-pair>div:last-child{border-color:var(--stroke-focus)}
-.voice-pair>div:last-child small{color:var(--stroke-focus)}
-.voice-pair p{font-size:clamp(18px,1.8vw,24px);line-height:1.65;margin:12px 0 0}
+article .scope-note{color:#c2bdb5;font-size:14px}
+.issue-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:22px 0 30px}
+.issue-pair>div{border-top:1px solid var(--divider);padding:20px 0}
+.issue-pair>div:last-child{border-color:var(--stroke-focus)}
+.issue-pair>div:last-child small{color:var(--stroke-focus)}
+.issue-pair p{font-size:clamp(18px,1.8vw,24px);line-height:1.65;margin:12px 0 0}
 .studio-row{display:grid;grid-template-columns:30% minmax(0,1fr);gap:18px;border-top:1px solid var(--divider);padding:28px 0}
 .studio-row strong{font:400 clamp(22px,2.3vw,32px)/1.28 var(--font-latin);color:var(--stroke-focus)}
-.voice-review h3,.studio-row h3{font-weight:400;line-height:1.5;font-size:clamp(18px,1.6vw,24px);margin:0}
+.handover .issue-pair h3{font:inherit;color:var(--stroke-focus);margin:18px 0 0}
+.handover .issue-pair p:last-child{font-size:16px;color:#c2bdb5;margin-top:4px}
+.studio-row h3{font-weight:400;line-height:1.5;font-size:clamp(18px,1.6vw,24px);margin:0}
 .studio-row p{margin:14px 0 0}
 #studio{scroll-margin-top:16px}
 article .contact-list{margin-top:40px;max-width:880px;border-bottom:1px solid var(--divider)}
@@ -1258,8 +1260,8 @@ article .contact-list>a,article .contact-list>div{display:grid;grid-template-col
 .contact-list button{font-size:14px;letter-spacing:.02em;text-transform:none;text-decoration:underline}
 article #copy-status{margin:4px 0 0;min-height:26px;color:var(--stroke-focus);font-size:14px}
 @media(max-width:680px){
- .voice-pair,.studio-row{grid-template-columns:1fr;gap:12px}
- .voice-pair>div{padding:12px 0}
+ .issue-pair,.studio-row{grid-template-columns:1fr;gap:12px}
+ .issue-pair>div{padding:12px 0}
  article .contact-list>a,article .contact-list>div{grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:14px 0}
  .contact-list small{grid-column:1/-1}
  article[data-active-case=media] h1{font-size:clamp(25px,7vw,36px)}

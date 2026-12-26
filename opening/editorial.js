@@ -1,3 +1,68 @@
+// Chinese case copy follows the same project IDs as the English version.
+const feedbackCopyZh = {
+  "insightloop": {
+    "role": "问卷反馈工具 · 独立设计与开发",
+    "tagline": "为「小U同学」收集和分析反馈，把一轮答卷的整理时间从约 1 天缩短到约 20 分钟",
+    "body": [
+      "我开发了问卷反馈工具 InsightLoop，收集编导和剪辑使用「小U同学」时遇到的问题。AI 辅助归类后，我核对原文、分析影响，把需求和优先级建议交给产品同学。",
+      "小U产品团队负责评审、排期和功能迭代。我和带教在约一个月内进行了至少三轮问卷与回访。"
+    ],
+    "star": [
+      [
+        "背景",
+        "问卷和后续进度分散在不同地方",
+        "编导和剪辑在使用「小U同学」时遇到问题，会填问卷星或把截图发到飞书。每轮反馈量不固定，靠人工翻表，很难看出哪些是重复反馈、哪些问题还在影响工作。"
+      ],
+      [
+        "任务",
+        "让产品同学能追溯每条需求",
+        "我需要把零散的描述整理成具体需求，保留使用场景和原始答卷。产品同学能据此评审，改版后我也能找到最初提问的人。"
+      ],
+      [
+        "行动",
+        "开发问卷工具，串起分析、交接和回访",
+        "我独立设计并开发了 InsightLoop。AI 辅助归类，我核对原文，区分不同问题，把需求和优先级建议交给小U产品团队。产品同学决定排期和功能改动，我跟进回访。"
+      ],
+      [
+        "结果",
+        "约一个月，至少三轮问卷与回访",
+        "我和带教用 InsightLoop 追踪同一条反馈从提交到回访的进展。整理一轮答卷从约 1 天缩短到约 20 分钟，未解决的问题可以带着原记录重新评估。"
+      ]
+    ]
+  },
+  "wuyou": {
+    "tagline": "搭建问卷反馈工具 InsightLoop，将 50 多条需求归纳为 7 个方向，交给小U产品团队评审",
+    "body": [
+      "我独立开发 InsightLoop，收集和分析编导、剪辑在使用「小U同学」时遇到的问题。整理后的需求交给产品团队评审，改版后我再回访原提报人。"
+    ],
+    "star": [
+      [
+        "背景",
+        "同一句「不好用」，可能指向不同问题",
+        "「小U同学」是无忧传媒内部的 AI 创作工具。编导、剪辑和设计师用它拆视频、写脚本、做海报，每个人遇到的问题都和手头的任务有关。"
+      ],
+      [
+        "任务",
+        "弄清谁在哪一步遇到了什么问题",
+        "我通过问卷和一对一访谈，追问当时在做什么、哪一步做不下去、会不会耽误交付，把答案整理给负责小U的产品同学。"
+      ],
+      [
+        "行动",
+        "用 InsightLoop 整理和交接需求",
+        "我独立设计并开发了这套问卷反馈工具。收集答卷后，我复核 AI 的归类建议，附上原始描述、影响和建议优先级，交给产品团队评审。"
+      ],
+      [
+        "结果",
+        "累计 50 多条需求，整理为 7 个方向",
+        "小U产品团队据此讨论排期和功能改动。我参与上线前验证，并在改版后回访原提报人，记录哪些问题已经解决、哪些还需要跟进。"
+      ]
+    ]
+  }
+};
+for (const entry of window.portfolio.works) {
+ if (Object.hasOwn(feedbackCopyZh,entry.id)) Object.assign(entry,feedbackCopyZh[entry.id]);
+}
+
 // Bilingual editorial sections. All routes reuse the gallery's existing project IDs.
 const selections = ['insightloop','biskery','zeekr'];
 function folioNav(){
@@ -10,7 +75,7 @@ function folioNav(){
 }
 function featuredWork(){
  const picks=[
-  [t('AI 产品运营','AI product operations'),t('整理一轮问卷，从约 1 天到约 20 分钟。','A day of survey work reduced to about 20 minutes.')],
+  [t('AI 产品运营','AI product operations'),t('小U问卷反馈工具 · 整理答卷从约 1 天到 20 分钟。','Xiao U survey feedback · A day of sorting reduced to about 20 minutes.')],
   [t('品牌营销','Brand marketing'),t('用 38 秒讲清一块饼干为什么值得寄回家。','A 38-second film about a biscuit worth sending home.')],
   [t('用户运营','Community operations'),t('车主与培训师现场对谈，266 人报名，78 人签到。','266 registrations and 78 check-ins for an owner Q&A.')]
  ];
@@ -22,7 +87,7 @@ function featuredWork(){
 }
 function skillMap(fold){
  const skills=[
-  ['AI 产品运营','AI product operations','从访谈中拆出需求，按交付压力和使用频率排序，再找原提报人验证。','I turn interviews into requests, weigh urgency against frequency and check fixes with the people who reported them.',['wuyou','insightloop']],
+  ['AI 产品运营','AI product operations','用问卷和访谈收集反馈，拆分需求交给产品团队，改版后再回访。','I analyse surveys and interviews, pass requests to the product team and follow up after releases.',['wuyou','insightloop']],
   ['用户增长','User growth','把活动参与、功能使用和后续复访分开看，找到用户在哪一步离开。','I separate participation, feature adoption and return visits to see where people drop out.',['didi','zeekr','rush']],
   ['品牌与内容','Brand & content','从商户最想让顾客记住的细节出发，选择实拍或 AI 叙事。','I choose live action or AI storytelling around what customers should remember.',['biskery','fusion']],
   ['团队管理','Team leadership','统筹四个部门的内容协作，带成员练习脚本写作和数据分析。','I coordinated four teams and coached contributors in scriptwriting and data analysis.',['media']],
@@ -62,19 +127,20 @@ function factStrip(rows){
  return '<dl class="facts">'+rows.map(([n,a,b])=>'<div><dt>'+t(a,b)+'</dt><dd>'+n+'</dd></div>').join('')+'</dl>';
 }
 function loopOpening(){
- return '<p>'+t('无忧传媒内容策划部有 30 多位编导和剪辑用过我开发的 InsightLoop。每轮反馈量随创作中遇到的问题而变化，整理用时来自实际工作估算，范围仅包括归纳和整理答卷。','More than 30 producers and editors in Wuyou Media’s content planning department used InsightLoop, a tool I built. The number of responses varied with the issues people encountered. My time estimate covers sorting and summarising responses only.')+'</p>'+
- factStrip([['30+','使用工具的编导与剪辑','Producers and editors using the tool'],['50+','调研累计梳理的需求','Requests across the research'],['7','提交团队评审的方向','Themes for team review']])+
- '<div class="trial-links"><a href="#trial" data-jump="trial">'+t('试一次需求排序','Try prioritising')+' ↓</a><a href="#checks" data-jump="checks">'+t('看验收方案','See the test plan')+' ↓</a></div>';
+ return '<p>'+t('我独立开发了问卷反馈工具 InsightLoop。无忧传媒内容策划部的 30 多位编导和剪辑用它反馈「小U同学」的使用问题。我分析答卷，整理需求和优先级建议，交给小U产品团队评审。','I designed and built InsightLoop. Over 30 producers and editors in Wuyou Media’s content planning department used it to report issues with Xiao U. I analysed their responses and sent requests and suggested priorities to the product team.')+'</p>'+
+ factStrip([['30+','使用工具的编导与剪辑','Producers and editors using the tool'],['50+','调研累计梳理的需求','Requests across the research'],['7','交给产品团队评审的方向','Themes for product review']])+
+ '<p class="scope-note">'+t('每轮反馈量随工作中遇到的问题而变化。耗时为实际工作估算，只计算答卷整理时间。','The number of reports varied by round. The time estimate covers sorting and summarising responses only.')+'</p>'+
+ '<div class="trial-links"><a href="#trial" data-jump="trial">'+t('体验需求交接','Try a handover')+' ↓</a><a href="#checks" data-jump="checks">'+t('看验收方案','See the test plan')+' ↓</a></div>';
 }
 function loopWorkflow(){
  const lanes=[
   [t('过去','Before'),t('问卷星收集','Survey'),t('飞书人工整理','Manual sorting'),t('团队评审','Team review'),t('难追溯原反馈','Hard to trace back')],
-  ['InsightLoop',t('问卷保留原文','Keep source text'),t('AI 归类建议','AI grouping'),t('运营复核与排序','Human review'),t('定向回访或重排','Follow up or reopen')]
+  ['InsightLoop',t('问卷收集','Survey'),t('AI 归类与人工复核','AI + human review'),t('交给产品团队评审','Product review'),t('定向回访','Follow-up')]
  ];
- return '<div class="field"><small>'+t('工作流程','WORKFLOW')+'</small><h2>'+t('改完以后，谁来确认？','Who can confirm a fix?')+'</h2>'+
+ return '<div class="field"><small>'+t('工作流程','WORKFLOW')+'</small><h2>'+t('问卷收上来后，产品团队能看到什么？','What reaches the product team?')+'</h2>'+
  lanes.map(([name,...steps])=>'<div class="lane"><strong>'+name+'</strong><ol>'+steps.map(s=>'<li>'+s+'</li>').join('')+'</ol></div>').join('')+
  '<p>'+t('内部版接入过 Kimi、DeepSeek 和通义千问。模型帮助归纳相似反馈，运营对照原文判断两个问题能不能合并，再结合交付日期调整优先级。','The internal version used Kimi, DeepSeek and Qwen. The models helped group similar feedback. Operators checked the source text before merging requests and adjusted priorities around deadlines.')+'</p>'+
- '<p>'+t('我负责访谈、整理需求、设计和开发工具，也参与上线前验证。小U团队决定排期并推进功能迭代。我和带教一起做问卷与回访。公开原型不连接企业系统。','I interviewed users, organised requests, built the tool and helped with pre-release checks. The Xiao U team owned scheduling and product changes. My mentor and I ran the surveys and follow-ups. The public prototype is separate from company systems.')+'</p></div>';
+ '<p>'+t('我交给产品同学的是一组带有原始反馈、使用场景和建议优先级的需求。小U团队决定排期和功能改动。我再向最初提问的人核实改动是否有效。公开原型不连接企业系统。','I passed the product team a list of requests with the original reports, use cases and suggested priorities. The Xiao U team decided what to change and when. I checked the outcome with the people who had raised the issues. The public prototype is separate from company systems.')+'</p></div>';
 }
 function loopChecks(){
  const rows=[
@@ -122,16 +188,14 @@ function caseHighlights(id){
   factStrip([['12','《学长浙漾说》总期数','Student interview editions'],['2','其中的线下宣讲场次','Live sessions included in the 12'],['22','「青年大学习」图文','Youth learning articles']]);
  return '';
 }
-function scriptReview(){
- const copy=[
-  [t('通用写法','Generic opening'),t('今天给大家推荐一款旅行必备的转换插头。','Today I’m recommending a must-have travel adapter.')],
-  [t('生活记录型博主','For a personal travel vlog'),t('我到了酒店才发现，充电器带了，插头却插不进去。','I got to the hotel with my charger and realised it wouldn’t fit the socket.')]
+function feedbackHandover(){
+ const cases=[
+  [t('单条解析慢','A long wait for one video'),t('单条视频解析要等很久。','Analysing one video takes too long.'),t('记录单条解析从提交到出结果的耗时。','Measure the time from submitting one video to receiving the result.')],
+  [t('多条无法并行','Videos have to run in sequence'),t('比对多条视频时，要等上一条结束才能提交下一条。','When comparing videos, I have to wait for one to finish before starting the next.'),t('确认第一条仍在解析时，能否启动第二条。','Check whether a second video can start while the first is still running.')]
  ];
- return '<div class="field voice-review"><small>'+t('小U同学 · 脚本生成','XIAO U · SCRIPT GENERATION')+'</small><h2>'+t('脚本读得通，为什么编导还要重写？','Why rewrite a script that reads well?')+'</h2><p>'+
- t('编导反馈，AI 生成的脚本有时不像达人平时说的话。即使卖点都写到了，一句过于正式的产品推荐，也可能让习惯讲亲身经历的博主很难开口。','Producers found that some generated scripts sounded unlike the creators. A formal recommendation can include every selling point and still feel awkward for a creator who usually starts with a personal story.')+
- '</p><p class="voice-caption">'+t('用同一个旅行选题演示两种开场。两句均为说明性改写。','Two illustrative openings I wrote for the same travel brief.')+'</p><div class="voice-pair">'+copy.map(([name,line])=>'<div><small>'+name+'</small><p>'+line+'</p></div>').join('')+'</div><h3>'+
- t('我会怎样验收下一版','How I would check the next version')+'</h3><p>'+
- t('我会固定产品和卖点，增加达人以往的开场、常用词和不常用的表达作为参考。请原编导分别标出能直接用、需要小改和必须重写的句子，再追问改动集中在语气、节奏还是信息准确性。','I would keep the product and selling points fixed and add examples of the creator’s openings, familiar phrases and expressions they avoid. I would ask the original producer to mark each sentence as usable, needing an edit or needing a rewrite, then identify whether the issue was tone, pacing or factual accuracy.')+'</p></div>';
+ return '<div class="field handover"><small>'+t('InsightLoop · 需求交接示例','INSIGHTLOOP · SAMPLE HANDOVER')+'</small><h2>'+t('同样是「等太久」，为什么拆成两条需求？','Why split two reports about waiting?')+'</h2>'+
+ '<div class="issue-pair">'+cases.map(([name,report,check])=>'<div><small>'+name+'</small><p>'+report+'</p><h3>'+t('建议核实','Check')+'</h3><p>'+check+'</p></div>').join('')+'</div><p>'+
+ t('如果把两条合成「提升解析速度」，第一条即使变快，编导仍得排队提交。我把等待时间和并行能力分开整理，交给产品同学分别评估。','A faster result for one video can still leave an editor queuing to submit the next. I separated processing time from parallel use so the product team could assess them independently.')+'</p></div>';
 }
 function inDevelopment(){
  const projects=[
@@ -146,6 +210,7 @@ function inDevelopment(){
 }
 function renderContacts(){
  const links=[
+  [t('求职邮箱','Email'),'yllld8848@gmail.com','mailto:yllld8848@gmail.com'],
   ['LinkedIn','Lily Yang','https://www.linkedin.com/in/lily-yang-98312b439/'],
   ['GitHub','yllld8848Lilyang','https://github.com/yllld8848Lilyang']
  ];

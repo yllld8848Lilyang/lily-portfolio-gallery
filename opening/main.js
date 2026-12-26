@@ -1061,8 +1061,8 @@ function renderPage(){
    'My surname, Yang, sounds like the Mandarin word for sheep. That’s why a little lamb follows my name.'
   );
   const story=t(
-   '我在利兹大学读国际市场营销管理，关注 AI 产品运营和品牌内容。在无忧传媒，我把编导和设计师的反馈做成了可以追踪的需求。在利兹，我给一家能把照片印上饼干的小店拍了一支关于想家的广告。',
-   'I study International Marketing Management at the University of Leeds. My work spans AI product operations and brand storytelling. At Wuyou Media, I built a way to track creator feedback. In Leeds, I made a film about missing home for a bakery that prints photographs on biscuits.'
+   '我在利兹大学读国际市场营销管理，关注 AI 产品运营和品牌内容。在无忧传媒，我开发了问卷反馈工具 InsightLoop，把编导和剪辑使用「小U同学」时遇到的问题整理给产品团队。在利兹，我给一家能把照片印上饼干的小店拍了一支关于想家的广告。',
+   'I study International Marketing Management at the University of Leeds. My work spans AI product operations and brand storytelling. At Wuyou Media, I built InsightLoop to collect and analyse feedback on Xiao U for the product team. In Leeds, I made a film about missing home for a bakery that prints photographs on biscuits.'
   );
   article.innerHTML=folioNav()+'<small>'+t('关于我','ABOUT ME')+'</small><h2 class="bio-name" id="heading" aria-label="Lily Yang"></h2><p>'+intro+'</p><p>'+story+'</p>'+
    education.map((e,i)=>{
@@ -1079,6 +1079,7 @@ function renderPage(){
    const item=t(e,english.education[i]);return '<div><h3>'+item.title+'</h3><small>'+e.time+'</small><p>'+item.role+'</p></div>';
   }).join('')+'<h2>'+t('实习经历','Internships')+'</h2>'+shown.map(w=>'<div><h3><a href="'+routePath(w.id)+'">'+w.title+'</a></h3><small>'+w.time+'</small><p>'+w.role+' · '+w.tagline+'</p></div>').join('')+'</div>';
   article.querySelector('.resume-list').insertAdjacentHTML('beforeend','<h2>'+t('校园经历','Campus leadership')+'</h2><div><h3><a href="'+routePath('media')+'">'+campus.title+'</a></h3><small>'+campus.time+'</small><p>'+campus.tagline+'</p></div>');
+  article.querySelector('.resume-list').insertAdjacentHTML('beforeend','<h2>'+t('计算机软件著作权','Software copyright')+'</h2><div><h3>'+t('乡韵集锦——特色乡村一站式综合服务平台 V1.0','Xiangyun Jijin · One-stop rural services platform V1.0')+'</h3><small>'+t('2025.02 · 共同著作权人','Feb 2025 · Joint copyright holder')+'</small></div>');
   $('#print-cv').onclick=()=>window.print();
  } else if(page==='contact'){
   article.dataset.view='contact';
@@ -1094,42 +1095,28 @@ function renderPage(){
   };
  } else {
   const w=localise(works.find(item=>item.id===page));
-  article.innerHTML='<small>'+[w.role,w.time].filter(Boolean).join('　/　')+'</small>'+(w.honour?'<span class="case-honour">'+w.honour+'</span>':'')+'<h1 id="heading" lang="'+(/[\u3400-\u9fff]/.test(w.title)?document.documentElement.lang:'en')+'">'+w.title+'</h1><p>'+w.tagline+'</p>'+companyContext(w.id)+caseHighlights(w.id)+(w.id==='fusion'?renderFusionWebsite(w):w.id==='wuyou'?'<a class="primary-live" href="'+routePath('insightloop')+'">'+t('查看 InsightLoop 项目','View the InsightLoop case study')+' →</a>':liveLink(w,'primary-live'))+
+  article.innerHTML='<small>'+[w.role,w.time].filter(Boolean).join('　/　')+'</small>'+(w.honour?'<span class="case-honour">'+w.honour+'</span>':'')+'<h1 id="heading" lang="'+(/[\u3400-\u9fff]/.test(w.title)?document.documentElement.lang:'en')+'">'+w.title+'</h1><p>'+w.tagline+'</p>'+companyContext(w.id)+caseHighlights(w.id)+(w.id==='fusion'?renderFusionWebsite(w):w.id==='wuyou'?'<a class="primary-live" href="'+routePath('insightloop')+'">'+t('查看我开发的反馈工具 InsightLoop','Explore InsightLoop, the feedback tool I built')+' →</a>':liveLink(w,'primary-live'))+
    (hasLeadFilm(w.id)?(w.id==='xingyao'?renderXingyaoCover():'')+renderEvidence(w.id):w.id==='fusion'?'':'<figure class="album"><button class="photo" aria-label="'+t('放大图片','Enlarge image')+'"><img alt=""></button><figcaption class="image-controls">'+controls(false)+'</figcaption>'+'</figure>')+
-   (w.id==='insightloop'?renderLoopTrial()+renderCaseStar(t(loopCase.zh,loopCase.en))+loopWorkflow():w.story?.length?renderStoryOverview(w.story):w.star?.length?renderCaseStar(w.star):w.body.map(line=>'<p>'+line+'</p>').join(''))+(w.id==='house'?renderHouseInstall():w.id==='didi'?renderDidiReview():'')+(hasLeadFilm(w.id)?'':renderEvidence(w.id))+renderCaseSteps(w.id)+(w.id==='insightloop'?loopChecks():'')+reflection(w.id)+
+   (w.id==='insightloop'?renderLoopTrial()+renderCaseStar(w.star)+loopWorkflow():w.story?.length?renderStoryOverview(w.story):w.star?.length?renderCaseStar(w.star):w.body.map(line=>'<p>'+line+'</p>').join(''))+(w.id==='house'?renderHouseInstall():w.id==='didi'?renderDidiReview():'')+(hasLeadFilm(w.id)?'':renderEvidence(w.id))+renderCaseSteps(w.id)+(w.id==='insightloop'?loopChecks():'')+reflection(w.id)+
    w.links.filter(link=>link.url!==demoFor(w.id)?.url&&!/\/(?:lily-portfolio|new_profile-v2)(?:\/|$)/i.test(new URL(link.url).pathname)).map(link=>'<a href="'+link.url+'" rel="noopener noreferrer" target="_blank">'+link.name+'　↗</a>').join('')+renderNextCase(w.id);
   if(w.id!=='fusion'&&!hasLeadFilm(w.id))refreshPhotos();
  }
  activateEvidence(article);
  if(page==='insightloop')bindLoopTrial(article);
 }
-const loopCase={
- zh:[
-  ['背景','问题收得到，改完却难追踪','在无忧传媒，编导、剪辑和设计师用小U同学拆视频、写脚本和做海报。早期由问卷星收集、运营人工整理，历史提报、需求顺序和上线回访没有连起来。'],
-  ['任务','把「收集意见」变成「验证改动」','我想让运营能回看原始问题、判断先改什么，并追到原提报人，确认改动是否真的解决了卡点。'],
-  ['行动','独立设计 InsightLoop，保留人工判断','我开发了从出题、分发、反馈复核到排序与回访的流程。AI 辅助归纳，运营可看原文并改排序；回访没解决，就让同一条需求回池重排。'],
-  ['结果','内部跑了约一个月，至少三轮','实习期间，我和带教用它做了至少三轮问卷与回访。以前整理一次答卷要花约一天，使用工具后约 20 分钟就能完成，之后可以把时间用在核实问题和回访上。']
- ],
- en:[
-  ['Situation','Feedback was collected, but fixes were hard to verify','At Wuyou Media, teams used Xiao U for video analysis, scripting and posters. Surveys collected responses and operations sorted them manually, but earlier reports, priorities and post-release follow-ups were disconnected.'],
-  ['Task','Move from collecting feedback to validating changes','I wanted operators to find the original issue, decide what to address first and go back to the person who reported it to see if the fix worked.'],
-  ['Action','Build InsightLoop and keep operators in control','I designed and built the workflow from survey creation and distribution to review, prioritisation and follow-up. AI assisted synthesis; operators could review and reorder results. Unresolved requests returned to the same backlog.'],
-  ['Result','About a month in use, across at least three rounds','During my internship, my mentor and I ran at least three rounds of surveys and follow-up. Organising the responses took about 20 minutes per round, down from roughly a day. That left more time to verify issues and speak with the people who reported them.']
- ]
-};
 const loopTape=[
- ['看反馈','Read feedback','先展开两条反馈，再决定这一周做什么。','Open both reports before setting this week’s priorities.'],
- ['排优先级','Make the call','这一周，你先排哪一条？','What would you prioritise this week?'],
- ['验收与回访','Follow up','新版已发给原提报人。她的答复会怎么改变需求状态？','The update was shared with the original reporter. What happens to the request next?']
+ ['读反馈','Read reports','展开两组反馈，比较使用频率和交付时限。','Open both reports and compare frequency with deadlines.'],
+ ['提建议','Recommend','你会向小U产品团队建议先评估什么？','Which issue would you recommend the Xiao U product team review first?'],
+ ['看回访','Follow up','假设小U团队已发布改动，你会如何记录提报人的答复？','Suppose the Xiao U team has released an update. How would you record the response?']
 ];
 const loopSignals=[
  ['生日海报','Birthday posters','档期固定，有时同一周要给两三位达人做海报，还得贴合各自人设。','Birthdays do not move. Some weeks needed two or three different posters, each matching a creator’s persona.'],
  ['爆款视频拆解','Video breakdown','单条解析要等；比对多条脚本时，又不能同时开始。这是两个不同的卡点。','One analysis takes too long; comparing several scripts is harder because they cannot run in parallel. These are two separate bottlenecks.']
 ];
 const loopPriority=[
- ['先做生日海报','Posters first','先解固定档期的交付压力；爆款拆解的等待和并行问题仍需保留在需求池。','Protect the fixed birthday deadline; latency and concurrency still need separate backlog entries.'],
- ['先修爆款拆解','Video breakdown first','先解高频核心工作，但需要为临近生日的海报留一条人工交付方案。','Tackle a frequent core task, but plan a manual fallback for near-term birthdays.'],
- ['两条线并行','Run two workstreams','海报按固定档期交付，拆解的速度和并行能力独立验收；前提是团队能分出人手。','Deliver posters against their deadlines while validating latency and concurrency separately, if the team has capacity.']
+ ['海报优先','Posters first','海报有固定交期，建议先评估模板需求。视频解析等待时间和并行能力分开保留，下一轮继续跟进。','Review poster templates first because the dates are fixed. Keep single-video speed and parallel processing as separate requests for the next review.'],
+ ['视频解析优先','Video analysis first','编导经常需要比对多条视频。建议分别评估单条耗时和并行处理，再确认近期海报能否用现有方式按时交付。','Producers often compare videos. Review single-video speed and parallel processing separately, and check whether the existing poster workflow can meet the next deadline.'],
+ ['两类同时评估','Review both','海报受交付日限制，视频解析影响高频工作。建议产品团队同时评估资源，分别跟进两类问题。','Posters carry fixed deadlines and video analysis affects frequent tasks. Assess capacity for both and track their outcomes separately.']
 ];
 const loopFollow=[
  ['还没解决','Still unresolved','回到需求池 · 重新排序','Reopened · Back to prioritisation','保留原提报与本次回访，不另建重复需求，也不标记完成。','Keep the original report and follow-up together without opening a duplicate or marking it done.'],
@@ -1138,7 +1125,7 @@ const loopFollow=[
 ];
 let loopSession={step:0,read:[false,false],choice:null,follow:null};
 function renderLoopTrial(){
- return '<section class="loop-trial" id="trial" aria-labelledby="loop-title"><div class="loop-head"><div><small>INSIGHT LOOP / '+t('交互试阅','INTERACTIVE CASE')+'</small><h2 id="loop-title">'+t('做一次需求排序','Make a prioritisation call')+'</h2></div><a href="#case-star-heading" data-loop-read>'+t('跳到 STAR 案例','Skip to the STAR case')+' ↓</a></div><p class="loop-intro">'+t('试着排一次优先级，再看看回访怎么改变同一条需求的状态。','Set priorities, then see how follow-up changes the status of the same request.')+'</p><div data-loop-host></div></section>';
+ return '<section class="loop-trial" id="trial" aria-labelledby="loop-title"><div class="loop-head"><div><small>INSIGHT LOOP / '+t('交互试阅','INTERACTIVE CASE')+'</small><h2 id="loop-title">'+t('从问卷到产品评审','From survey to product review')+'</h2></div><a href="#case-star-heading" data-loop-read>'+t('跳到 STAR 案例','Skip to the STAR case')+' ↓</a></div><p class="loop-intro">'+t('站在运营的角度读反馈，给产品同学一份建议，再根据回访更新需求状态。','Read the reports, recommend priorities to the product team and update the request after a follow-up.')+'</p><div data-loop-host></div></section>';
 }
 function bindLoopTrial(article){
  const host=article.querySelector('[data-loop-host]');
@@ -1151,11 +1138,11 @@ function bindLoopTrial(article){
   if(step===0){
    panel='<div class="loop-signals">'+loopSignals.map(([a,b,c,d],i)=>'<details data-signal="'+i+'"'+(read[i]?' open':'')+'><summary><small>0'+(i+1)+'</small>'+t(a,b)+'</summary><p>'+t(c,d)+'</p></details>').join('')+'</div>';
   }else if(step===1){
-   panel=opts(loopPriority,'pick',choice)+(choice===null?'':'<div class="loop-result"><p>'+t(loopPriority[choice][2],loopPriority[choice][3])+'</p><small>'+t('LILY 的实际做法','WHAT LILY DID')+'</small><p>'+t('我建议海报优先交付；团队最后定了双线推进，继续迭代核心的爆款拆解。','I proposed prioritising posters. The team kept two tracks open so core video analysis still improved.')+'</p></div>');
+   panel=opts(loopPriority,'pick',choice)+(choice===null?'':'<div class="loop-result"><small>'+t('给产品团队的建议 · 交接预览','HANDOVER PREVIEW · FOR PRODUCT REVIEW')+'</small><p>'+t(loopPriority[choice][2],loopPriority[choice][3])+'</p><small>'+t('我的建议与产品团队的决定','MY RECOMMENDATION AND THE TEAM’S DECISION')+'</small><p>'+t('我建议优先评估有固定交期的海报需求。小U产品团队评审后决定，海报和视频解析两条线并行推进。','I recommended prioritising the time-sensitive posters. The Xiao U product team decided to work on posters and video analysis in parallel.')+'</p></div>');
   }else{
    panel='<p class="follow-context">'+followPrompt(choice)+'</p>'+opts(loopFollow,'follow',follow)+(follow===null?'':'<div class="loop-result"><small>'+t('同一条需求 · 回访后','SAME REQUEST · AFTER FOLLOW-UP')+'</small><h4>'+t(loopFollow[follow][2],loopFollow[follow][3])+'</h4><p>'+t(loopFollow[follow][4],loopFollow[follow][5])+'</p></div>');
   }
-  host.innerHTML='<ol class="loop-tape" aria-label="'+t('体验步骤','Experience steps')+'">'+loopTape.map(([a,b],i)=>'<li'+(i===step?' aria-current="step"':'')+'><b>0'+(i+1)+'</b><span>'+t(a,b)+'</span></li>').join('')+'</ol><div class="loop-stage" data-loop-stage tabindex="-1"><h3>'+t(loopTape[step][2],loopTape[step][3])+'</h3><div aria-live="polite">'+panel+'</div><div class="loop-actions">'+(step?'<button type="button" data-loop="back">'+t('上一步','Back')+'</button>':'')+(step<2?'<button type="button" data-loop="next"'+(allowed?'':' disabled')+'>'+t(step===0?'去排序':'去回访',step===0?'Set priorities':'Start follow-up')+' →</button>':'<button type="button" data-loop="reset">'+t('重新体验','Restart')+' ↻</button>')+'</div></div>';
+  host.innerHTML='<ol class="loop-tape" aria-label="'+t('体验步骤','Experience steps')+'">'+loopTape.map(([a,b],i)=>'<li'+(i===step?' aria-current="step"':'')+'><b>0'+(i+1)+'</b><span>'+t(a,b)+'</span></li>').join('')+'</ol><div class="loop-stage" data-loop-stage tabindex="-1"><h3>'+t(loopTape[step][2],loopTape[step][3])+'</h3><div aria-live="polite">'+panel+'</div><div class="loop-actions">'+(step?'<button type="button" data-loop="back">'+t('上一步','Back')+'</button>':'')+(step<2?'<button type="button" data-loop="next"'+(allowed?'':' disabled')+'>'+t(step===0?'给出建议':'去回访',step===0?'Recommend priorities':'Start follow-up')+' →</button>':'<button type="button" data-loop="reset">'+t('重新体验','Restart')+' ↻</button>')+'</div></div>';
   for(const detail of host.querySelectorAll('[data-signal]'))detail.addEventListener('toggle',()=>{
    if(!detail.open||!detail.isConnected||step!==0)return;
    loopSession.read[Number(detail.dataset.signal)]=true;
@@ -1246,7 +1233,7 @@ function renderCaseSteps(id){
  if(id==='rush')return renderProductDecisions(window.rushMarketingSOP,t('户外活动营销 SOP','Outdoor campaign playbook'),t('从线路招募到内容回流','FROM TRIP DISCOVERY TO TRAVELLER CONTENT'),window.rushSOPEvidence);
  if(id==='didi')return renderProductDecisions(window.didiDecisions);
  if(id==='zeekr')return renderProductDecisions(window.zeekrDecisions);
- if(id==='wuyou')return scriptReview()+renderProductDecisions(window.wuyouDecisions);
+ if(id==='wuyou')return feedbackHandover()+renderProductDecisions(window.wuyouDecisions,t('我交给产品团队的内容','What I shared with the product team'),t('调研与反馈','RESEARCH AND FEEDBACK'));
  if(id==='xingyao')return renderProductDecisions(window.xingyaoDecisions,t('电商内容策划与制作','E-commerce content strategy & production'),t('制作流程','PRODUCTION WORKFLOW'));
  if(id==='luozi')return renderLuoziProduction();
  if(id==='piano')return renderProductDecisions(window.pianoDecisions);

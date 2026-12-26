@@ -28,7 +28,7 @@ window.projectImages = {
     ['fusion-char-girl.jpg','角色设定 · 女孩','Character design · The girl'],
     ['fusion-char-gran.jpg','角色设定 · 奶奶','Character design · Grandma']
   ],
-  insightloop: [['insightloop.png','问卷助手 · 创建问卷','Survey assistant · Setting up a survey']],
+  insightloop: [['insightloop.png','InsightLoop · 创建问卷','Survey assistant · Setting up a survey']],
   piano: [
     ['tree-16.jpg','手势互动 · 点亮圣诞树','Gesture controls · Lighting the tree'],
     ['tree-25.jpg','完成互动 · 圣诞贺卡','Finale · Christmas card']
@@ -86,6 +86,7 @@ window.projectImages = {
     ['didi-member-reference.jpg','历史权益素材 · 会员权益','Historical offer reference · Membership benefits'],
     ['didi-lottery-reference.jpg','历史权益素材 · 会员抽奖','Historical offer reference · Member prize draw']
   ],
-  wuyou: [['wuyou.jpg','小 U 同学 · 已脱敏的首页示例','Xiao U · Redacted home screen']],
+  wuyou: [['insightloop.png','我开发的 InsightLoop · 问卷创建页','InsightLoop · The survey tool I built'],
+    ['wuyou.jpg','调研对象 · 公司内部工具「小U同学」（已脱敏）','Research context · Wuyou’s Xiao U home screen (redacted)']],
   xingyao: [['xingyao-fire-poster.jpg','星耀集团 · 灭火器科普成片','Xingyao Group · Fire extinguisher film']]
 };
