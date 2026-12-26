@@ -336,8 +336,9 @@ function cvDocuments(){
   const download='<a href="'+url+'" download="'+file+'" aria-label="'+t('下载','Download ')+label+'">'+t('下载 PDF','Download PDF')+' ↓</a>';
   return '<section class="cv-sheet"><div><h2 lang="'+code.toLowerCase()+'">'+label+'</h2><small>PDF · '+t('1 页','1 page')+'</small></div><div><a target="_blank" rel="noopener" href="'+url+'" aria-label="'+t('打开','Open ')+label+'">'+t('打开','Open')+' ↗</a>'+download+'</div></section>';
  }).join('')+'</div><div class="cv-preview">'+docs.map(([file,label])=>{
-  const url=cvFiles[file]||'cv/'+file;
-  return '<details name="pdf-preview"><summary>'+t('预览','Preview')+' · '+label+'</summary><object data="'+url+'#view=FitH" type="application/pdf" aria-label="'+label+'"><a href="'+url+'" target="_blank" rel="noopener">'+t('打开 PDF','Open PDF')+' ↗</a></object></details>';
+  const preview=file.replace('.pdf','.webp');
+  const src=cvFiles[preview]||'cv/'+preview;
+  return '<details name="pdf-preview"><summary>'+t('预览','Preview')+' · '+label+'</summary><div class="cv-paper"><button class="cv-zoom" type="button" aria-pressed="false" aria-label="'+t('放大或还原','Toggle zoom on ')+label+'"><img loading="lazy" src="'+src+'" alt="'+label+'"></button></div></details>';
  }).join('')+'</div>';
 }
 function projectShelf(studio=false){

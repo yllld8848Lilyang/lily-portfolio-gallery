@@ -14,14 +14,14 @@ async function pack() {
   })));
   const compact = Object.fromEntries(await Promise.all(files.map(async file=>[file,'data:image/jpeg;base64,'+await read('art/preview/'+file.replace(/\.(jpg|png)$/i,'')+'.jpg','base64')])));
   const videos = Object.fromEntries(await Promise.all(['yuti-tour','spark-tour','lamb-tour','lily-motion','biskery-ai','piano-gameplay','xingyao-fire','xingyao-hammer','xingyao-seat'].map(async name=>[name,'data:video/mp4;base64,'+await read('art/video/'+name+'.mp4','base64')])));
-  const cvs = Object.fromEntries(await Promise.all(['Yang-Li-CV-CN.pdf','Li_Yang_CV_UK_Marketing.pdf'].map(async name=>[name,'data:application/pdf;base64,'+await read('cv/'+name,'base64')])));
+  const cvs = Object.fromEntries(await Promise.all(['Yang-Li-CV-CN.pdf','Li_Yang_CV_UK_Marketing.pdf'].flatMap(file=>[file,file.replace('.pdf','.webp')]).map(async name=>[name,'data:'+(name.endsWith('.webp')?'image/webp':'application/pdf')+';base64,'+await read('cv/'+name,'base64')])));
   const script = [data, english, photos, processData, editorial.replace('const cvFiles={};',()=> 'const cvFiles='+JSON.stringify(cvs)+';'), js.replace('const images = {};', () => 'const images = ' + JSON.stringify(images) + ';').replace('const thumbs = {};',()=> 'const thumbs = ' + JSON.stringify(compact) + ';').replace('let sourceVideo={};',()=> 'let sourceVideo = ' + JSON.stringify(videos) + ';')].join('\n');
   const tags = ['../前期参考/素材核对/data.js','english.js','photos.js','process.js','editorial.js','main.js']
-    .map(src => '<script src="' + src + '?v=20261226b"></script>').join('\n');
+    .map(src => '<script src="' + src + '?v=20261226c"></script>').join('\n');
   if (!doc.includes(tags)) throw new Error('Check script loading order in opening/index.html');
   const zhFace = await read('art/fonts/portfolio-noto-serif-sc.woff2', 'base64');
   const fontCSS = css.replace('art/fonts/portfolio-noto-serif-sc.woff2', 'data:font/woff2;base64,' + zhFace);
-  const html = doc.replace('<link rel="stylesheet" href="style.css?v=20261226b">', () => '<style>' + fontCSS + '</style>')
+  const html = doc.replace('<link rel="stylesheet" href="style.css?v=20261226c">', () => '<style>' + fontCSS + '</style>')
     .replace(tags, () => '<script>\n' + script + '\n</script>');
   await fs.mkdir(path.resolve(__dirname,'../离线版'),{recursive:true});
   await fs.writeFile(path.resolve(__dirname,'../离线版/Lily · 开场试镜.html'),html);

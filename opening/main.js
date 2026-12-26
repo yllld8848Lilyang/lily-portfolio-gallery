@@ -1267,6 +1267,13 @@ function renderNextCase(id){
  return '<button type="button" class="next-case" data-next="'+next.id+'"><span><small>'+t('下一项目','NEXT PROJECT')+'</small><strong>'+localise(next).title+'</strong></span><span aria-hidden="true">→</span></button>';
 }
 $('article').onclick=e=>{
+ const zoom=e.target.closest('.cv-zoom');
+ if(zoom){
+  const large=zoom.getAttribute('aria-pressed')!=='true';
+  zoom.setAttribute('aria-pressed',String(large));
+  if(!large)zoom.parentElement.scrollTo(0,0);
+  return;
+ }
  const mediaLink=e.target.closest('[data-film-export]');
  if(mediaLink){mediaLink.href=filmURL(mediaLink.dataset.filmExport);mediaLink.download=mediaLink.dataset.filmExport+'.mp4';mediaLink.removeAttribute('target');return;}
  const jump=e.target.closest('[data-jump]');
