@@ -79,7 +79,7 @@ function featuredWork(){
   [t('品牌营销','Brand marketing'),t('用 38 秒讲清一块饼干为什么值得寄回家。','A 38-second film about a biscuit worth sending home.')],
   [t('用户运营','Community operations'),t('车主与培训师现场对谈，266 人报名，78 人签到。','266 registrations and 78 check-ins for an owner Q&A.')]
  ];
- return folioNav()+'<div class="edition"><h1 id="heading">'+t('精选作品','Featured Work')+'</h1><a href="#catalogue" data-jump="catalogue">'+t('全部作品','All work')+' ↓</a></div>'+
+ return folioNav()+'<div class="edition"><h1 id="heading">'+t('精选作品','Featured Work')+'</h1><div class="index-shortcuts"><a href="#recent" data-jump="recent">'+t('近期作品','Recent work')+' ↓</a><a href="#catalogue" data-jump="catalogue">'+t('全部作品','All work')+' ↓</a></div></div>'+
  '<div class="picks">'+selections.map((id,i)=>{
   const w=localise(works.find(x=>x.id===id));
   return '<a class="pick" href="'+routePath(id)+'" data-feature="'+id+'"><picture class="still">'+(id==='zeekr'?'<source media="(max-width:780px)" srcset="'+src('lynk.jpg')+'">':'')+'<img src="'+src(cover(id))+'" alt=""></picture><small>0'+(i+1)+'　/　'+picks[i][0]+'</small><strong>'+w.title+' <i aria-hidden="true">↗</i></strong><span>'+picks[i][1]+'</span></a>';
@@ -100,16 +100,16 @@ function skillMap(fold){
 }
 function readNotes(){
  const essays=[
-  ['01　/　Yuti','拆解一条视频，应该留下什么？','What should survive a video breakdown?',
+  ['01　/　UTi · Yuti','拆解一条视频，应该留下什么？','What should survive a video breakdown?',
    '我在做 Yuti 时，把「拆解爆款」和「写原创」分开。拆解阶段需要保存的是开头提出了什么问题、哪个画面给出证据，以及观众为什么愿意继续看。到了创作阶段，再从自己的素材里选一个能回答问题的场景。',
    'While designing Yuti, I separated analysing an existing video from writing a new one. I want to capture the opening question, the shot that supplies evidence and the reason to keep watching. Only then do I look for a scene in my own footage that can answer the question.',
    '我想用同一个旅行选题试两次。一次只提供标题，一次再加入我收藏的开头和手头素材。逐镜检查哪些建议能拍、哪些要补录、哪些只是重复了参考视频。',
-   'I would test one travel brief twice, first with a title alone and then with saved openings and available footage. For each shot I would check what I could film, what needed a new recording and what merely copied the reference.','wuyou'],
+   'I would test one travel brief twice, first with a title alone and then with saved openings and available footage. For each shot I would check what I could film, what needed a new recording and what merely copied the reference.','yuti'],
   ['02　/　Inspiration AI','「车主」这个标签，能指导一场活动吗？','Is “car owner” a useful audience brief?',
    '设计营销简报时，我发现年龄和身份能描述一个人，却很难直接决定现场该讲什么。第一次接触车型的人想问补能需要多久，已经在用车的人有自己的长途经历。两类人坐在一起，对谈就比单向介绍更有价值。',
    'Age and occupation describe a person, yet they tell me little about the programme for an event. A prospective buyer may wonder about charging stops. A current owner has a road trip to talk about. Pairing the two gives the event a reason to be a conversation.',
    '我会给同一份活动简报换两次目标人群。如果渠道、内容和后续动作都没有变化，就要回头检查简报里有没有写清楚用户要做的决定。',
-   'I would switch audiences in the same brief. If channels, content and follow-up stay identical, I would revisit the decision each audience needs to make.','zeekr'],
+   'I would switch audiences in the same brief. If channels, content and follow-up stay identical, I would revisit the decision each audience needs to make.','inspiration'],
   ['03　/　The Biskery','一个镜头怎么证明这是定制礼物？','Which shot makes a gift feel personal?',
    '如果只拍奶奶拆开盒子时的反应，这段故事也适用于鲜花或巧克力。我让同一张祖孙合照先出现在手机上，再印到糖霜上。观众看到第二次，就能认出这是她们自己的记忆。',
    'A grandmother opening a box could advertise flowers or chocolate. I brought the same family photograph back, first on a phone and then on the icing. The second appearance makes the gift specific to these two people.',
@@ -197,20 +197,11 @@ function feedbackHandover(){
  '<div class="issue-pair">'+cases.map(([name,report,check])=>'<div><small>'+name+'</small><p>'+report+'</p><h3>'+t('建议核实','Check')+'</h3><p>'+check+'</p></div>').join('')+'</div><p>'+
  t('如果把两条合成「提升解析速度」，第一条即使变快，编导仍得排队提交。我把等待时间和并行能力分开整理，交给产品同学分别评估。','A faster result for one video can still leave an editor queuing to submit the next. I separated processing time from parallel use so the product team could assess them independently.')+'</p></div>';
 }
-function inDevelopment(){
- const projects=[
-  ['Yuti',t('从收藏的拍法，到自己的分镜','From saved references to an original shot list'),
-   t('把参考视频的拆解和原创脚本分开。前者保存开头、镜头与节奏，后者从自己的主题、口播和素材出发。','I separated reference analysis from original writing. The library captures hooks, shots and pacing. A new script starts with my own subject, narration and footage.'),
-   t('我用乌兰布统攻略整理了 4 个版本、6 段口播和 16 镜主稿。下一步要验证只给类别和主题时，选出的参考片段是否真能用来拍。','My winter travel case includes four versions, six spoken sections and a 16-shot master script. Next I want to test whether a category and a topic are enough to retrieve useful filming references.')],
-  ['Inspiration AI',t('先明确营销目标，再写活动方案','Choosing a campaign objective before writing the plan'),
-   t('我把简报中笼统的目标人群拆成年龄、身份和用户阶段。使用者可以修改推荐组合，主目标决定后续复盘指标。','I split the audience brief into age, role and customer stage. Planners can edit the suggested audience, and the main objective determines the metric to review.'),
-   t('原型把策略草稿拆成可分别检查的步骤。下一步用同一场活动切换新客和已有用户，检查渠道、内容和衡量方式是否随之改变。','The prototype breaks a strategy into reviewable steps. Next I would switch the same event brief between new and existing customers and compare the channels, messaging and measures.')]
- ];
- return '<div class="field studio" id="studio"><small>'+t('开发中 · 设计记录','IN DEVELOPMENT · DESIGN NOTES')+'</small><h2>'+t('正在打磨的 AI 工具','AI tools in progress')+'</h2>'+projects.map(([name,heading,detail,next])=>'<div class="studio-row"><strong>'+name+'</strong><div><h3>'+heading+'</h3><p>'+detail+'</p><p>'+next+'</p></div></div>').join('')+'<a href="'+routePath('notes')+'">'+t('阅读项目之外','Read Beyond Projects')+' →</a></div>';
-}
 function renderContacts(){
  const links=[
   [t('求职邮箱','Email'),'yllld8848@gmail.com','mailto:yllld8848@gmail.com'],
+  [t('中国手机','China mobile'),'+86 195 5810 7086','tel:+8619558107086'],
+  [t('英国手机','UK mobile'),'+44 7349 282270','tel:+447349282270'],
   ['LinkedIn','Lily Yang','https://www.linkedin.com/in/lily-yang-98312b439/'],
   ['GitHub','yllld8848Lilyang','https://github.com/yllld8848Lilyang']
  ];
@@ -219,3 +210,147 @@ function renderContacts(){
  '<div><small>'+t('微信','WeChat')+'</small><span>yllld8848</span><button type="button" id="copy-wechat">'+t('复制微信号','Copy ID')+'</button></div></div><p id="copy-status" role="status"></p><a class="primary-live" href="#/resume">'+t('查看简历','View CV')+' →</a>';
 }
 
+
+// Recent independent work. Keep source files and personal drafts out of the gallery.
+const recentProjects = [
+ {
+  id:'yuti',title:['UTi · Yuti 短视频工作台','UTi · Yuti Video Studio'],role:['内容产品设计','Content product design'],
+  teaser:['从参考片到 16 镜原稿','From references to a 16-shot script'],
+  tagline:['拆一条约克旅行视频，再为乌兰布统写脚本。我想留下的是拍法，换个目的地也能用。','I broke down a York travel clip and wrote a new script for a winter trip to Ulan Butong. What could I reuse when the destination changed?'],
+  photos:[
+   ['yuti-home.jpg','工作台把对标研究、原创创作和分镜整理分开。','Yuti separates video research, original writing and shot planning.'],
+   ['yuti-clips.jpg','约克回程攻略 · 12 秒、288 帧，拆成 6 段。','A 12-second York return-trip clip split into six shots across 288 frames.'],
+   ['yuti-technique.jpg','第 3 镜 · 给关键画面标记拍摄手法，留下复用线索。','Shot 3 · Saving a technique for future reference.'],
+   ['yuti-library.jpg','乌兰布统攻略 · 回到案例库，对照不同版本。','Winter travel guide · Comparing versions in the case library.'],
+   ['yuti-edit.jpg','原稿 · 逐镜对照口播、画面与素材。','Checking narration, visuals and source material shot by shot.'],
+   ['yuti-options.jpg','保留 16 镜主稿，另存 3 个短版方案。','The 16-shot master stays alongside three shorter versions.']
+  ],
+  story:[
+   ['收藏之后，怎么找回好拍法？','重看旅行攻略时，我常记得某个镜头很好用，却忘了它出现在第几秒。','Finding the moment again','I could remember a useful shot in a travel guide long after I had forgotten its timecode.'],
+   ['给每一镜一个出处','我希望能从时间轴回到原片，也能把一条拍摄技巧带进新选题。','Keep the evidence close','I wanted a way back to the source clip and a way to carry a filming technique into another brief.'],
+   ['拆镜和写稿分开','我在约克回程视频里选中第 3 镜，查看关键帧和节奏，再到乌兰布统案例里逐条检查口播和画面。','Separate research from writing','I checked the keyframes and timing of shot three in the York clip, then reviewed the narration and visuals in the winter guide.'],
+   ['给原稿留一份底','乌兰布统案例保留 16 镜主稿，旁边能切换 3 个短版。试新开头时，随时可以回头核对素材。','Protect the original','I can try three shorter variants alongside the 16-shot master and return to the footage whenever I change the opening.']
+  ]
+ },
+ {
+  id:'inspiration',title:['灵光 · Inspiration AI','Inspiration AI'],role:['AI 营销工具设计','AI marketing tool design'],
+  teaser:['一份简报，走到预算和复盘','A brief, a budget and a review'],
+  tagline:['用 The Biskery 做一次模拟策划，从「想吸引谁」一路推到「如何判断这次活动有效」。','A planning exercise for The Biskery, from choosing an audience to deciding how to measure the campaign.'],
+  photos:[
+   ['spark-plan.jpg','策略草稿 · 把受众、创意和衡量方式放在同一张图里。','A strategy map connects the audience, the idea and the measure of success.'],
+   ['spark-home.jpg','灵光工作室 · 从一份新简报开始，也能继续修改已有方案。','Start a brief or revisit a saved project.'],
+   ['spark-brief.jpg','模拟简报 · 为「把想念寄回家」选择学生客群。','Sample brief · Choosing a student audience for a gift campaign.'],
+   ['spark-budget.jpg','模拟预算 · £480 制作、£200 推广、£120 测试。','Example budget · £480 for production, £200 for promotion and £120 for testing.'],
+   ['spark-review.jpg','功能测试 · 输入 670 和 1000，检查达成率是否为 67%。','Prototype test · 670 out of 1000 should return 67%.']
+  ],
+  story:[
+   ['「年轻人」这个范围太大','同样是定制饼干，送给同学和寄给远方家人，需要的购买理由不一样。','A broad audience hides intent','A student buying biscuits for a friend needs a different reason to buy from someone sending a gift home.'],
+   ['先约定目标','我把年龄、身份和用户阶段拆成可调整的选项，再让策划者选出一个主要目标。','Set the objective first','I split the audience into age, role and customer stage, then asked the planner to choose one primary objective.'],
+   ['把策略画出来','在「把想念寄回家」这份模拟简报里，我先看策略图，再把 £800 分到制作、推广和素材测试。','Make the plan visible','I reviewed the strategy map before dividing an illustrative £800 budget between production, promotion and creative testing.'],
+   ['复盘页能否算对？','我填入目标 1000、完成 670，页面返回 67%。这些数字仅用于测试计算，与品牌实际投放表现无关。','Check the calculation','A target of 1000 and a result of 670 returned 67%. The budget and results are test inputs. They do not describe a live campaign.']
+  ]
+ },
+ {
+  id:'coverlab',title:['小羊封面机','Lily Cover Studio'],role:['创作者工具','Creator tool'],
+  teaser:['排标题、调颜色、选贴纸','Type, colour and stickers'],
+  tagline:['一张「我用 AI 手搓游戏」封面，演示我怎样给人物、标题和小羊贴纸各留一个位置。','One gaming cover shows how I arrange a portrait, a two-line headline and a character sticker.'],
+  photos:[
+   ['lamb-stickers.jpg','贴纸库 · 从小羊的不同动作中选一个呼应标题的表情。','The sticker tray lets me choose a pose that fits the headline.'],
+   ['lamb-edit.jpg','构图 · 人物放在下半部，标题留在上方。','Position the portrait below the headline.'],
+   ['lamb-colours.jpg','文字 · 两行标题分开调色，突出「手搓游戏」。','Colour each line separately to emphasise the game.']
+  ],
+  story:[
+   ['每期都要重排一次','换了一张人像，上期的标题就可能遮住脸，角落的贴纸也得跟着挪。','Every portrait changes the layout','A new portrait might sit under the old headline or crowd the corner sticker.'],
+   ['留住账号的辨识度','我想保留常用字色和角色素材，同时让每期的主角都有足够空间。','Keep a familiar look','I wanted consistent colours and character art with space to adapt each composition.'],
+   ['让预览一直可见','我把构图、文字、小羊贴纸放在画布旁，改动后直接检查手机竖图的阅读顺序。','Keep the preview in sight','Framing, type and stickers sit beside the canvas so I can check the reading order as I edit.'],
+   ['用游戏选题试排','这张封面把重点词放在粉色第二行，人物在左下，小羊在右下。下一期可以单独替换其中一层。','Try a gaming cover','The pink second line carries the main idea. The portrait and sticker have their own corners, so I can change one layer at a time.']
+  ]
+ },
+ {
+  id:'places',title:['我们与世界 · Our Places','Our Places'],role:['旅行拼图工具','Travel collage tool'],
+  teaser:['把一起走过的城市排成一张图','One print for a shared journey'],
+  tagline:['上海、杭州、约克。把两个人一起走过的地方，做成一张能保存的旅行长图。','Shanghai, Hangzhou and York, brought together in a single keepsake for two travellers.'],
+  photos:[
+   ['places-studio.jpg','工作台 · 用内置示例插画预览三座城市。','The workspace uses sample illustrations for three cities.'],
+   ['places-story.jpg','海报 · 调整城市顺序、风格和中英文字体，预览竖版排版。','Reorder the cities, choose a style and check bilingual type in portrait format.']
+  ],
+  body:[
+   ['我希望一张长图能讲完一段同行经历。先选照片，再给每一站标上中英文地名，调整顺序时就能对照预览。','I wanted one image to tell a shared travel story. Each stop pairs a photo with a bilingual place name, and I can check the composition as I reorder the trip.'],
+   ['我把故事风格和地名排版放在同一页。先看三座城市连起来的效果，再决定保存草稿还是导出高清长图。这里使用工具自带的示例插画。','The style and caption controls sit beside the preview. Once the sequence feels right I can save a draft or export the full image. These examples use the built-in illustrations.']
+  ]
+ },
+ {
+  id:'courier',title:['星星邮差','The Star Courier'],role:['手机解谜游戏','Mobile puzzle game'],
+  teaser:['五关寻宝，最后和影子反着走','Five puzzles and a mirror shadow'],
+  tagline:['平安夜，怪风吹散了礼盒。帮小邮差 Pip 在天亮前找回它们。','A gust scatters the gifts on Christmas Eve. Help Pip find them before dawn.'],
+  photos:[
+   ['star-journey.jpg','从启程到最后一关 · 标题、地图和影子谜题。','The title screen, route map and final shadow puzzle.'],
+   ['star-title.jpg','启程 · 从夜色里的第一份委托开始。','The first delivery begins at night.'],
+   ['star-map.jpg','地图 · 沿星光路线查看五关。','Follow the five stops on the star map.'],
+   ['star-level.jpg','最后一关 · 一次操作，同时改变两个角色的位置。','The last puzzle moves two characters with one tap.']
+  ],
+  body:[
+   ['我把第一步做成点地块移动，点机关互动。每关的目标相同，先拿钥匙，再开礼盒，让玩家把注意力放在路线变化上。','I kept the controls to taps on tiles and mechanisms. The goal stays the same in each level, so players can concentrate on the changing route to the key and the gift.'],
+   ['到第五关，影子会朝反方向移动。走之前得同时想好两个落点。集齐五个隐藏金礼盒，还能解锁隐藏结局。','In the fifth level the shadow walks the opposite way. Players have to plan both landing spots before moving. Five hidden golden boxes unlock the hidden ending.']
+  ]
+ },
+ {
+  id:'treegift',title:['圣诞树礼物','A Christmas Tree for You'],role:['互动礼物设计','Interactive gift'],
+  teaser:['点亮回忆，拆开一封信','Light a memory, open a letter'],
+  tagline:['把回忆、照片和一封信装进一棵 3D 圣诞树。收礼人要亲手点亮它。','Memories, photographs and a letter hidden inside a 3D tree that the recipient lights up.'],
+  photos:[['tree-gift.jpg','星星亮起后，就能打开树下的礼物。','Light the star to unwrap the presents.']],
+  body:[
+   ['我把制作和收礼拆成两段。制作人最多放入 6 段回忆、3 张照片、1 封信和 2 张兑换券。收礼人逐一点亮回忆，再开礼物，最后存一张纪念卡。','The maker can add six memories, three photos, a letter and two vouchers. The recipient lights the memories, opens the gifts and saves a keepsake card.'],
+   ['内容保存在完整的分享链接里。拿到链接的人都能打开，所以请只发给想送礼的那个人。','The full sharing link carries the contents. Anyone with that link can open the gift, so share it only with the intended recipient.']
+  ]
+ },
+ {
+  id:'lily',title:['Lily 小羊角色','Lily the Lamb'],role:['角色与动作设计','Character and motion'],
+  teaser:['同一组动作，两种材质','Two styles, one set of gestures'],
+  tagline:['同一只小羊，做成像素和毛毡两个版本。缩到封面一角，还能认出她的动作吗？','Pixel art and soft felt versions of the same character. Can you still read the gesture at sticker size?'],
+  photos:[
+   ['lily-felt.jpg','毛毡版 · 用绒毛质感和轮廓表现动作。','Felt study · Texture and silhouette.'],
+   ['lily-pixel.jpg','像素版 · 比较小尺寸下的表情和手势。','Pixel study · Expressions and gestures at small sizes.']
+  ],
+  body:[
+   ['我把同一组表情和动作排成两张对照表，观察哪些动作靠轮廓就能看明白，哪些要放大才能辨认。','I arranged the same gestures in two sheets to see which poses read in silhouette and which need a closer look.'],
+   ['在小羊封面机里，角色可以作为贴纸放进真实选题。把贴纸缩小后再看一遍，是我检查动作是否清楚的最后一步。','I can place the character on a real cover in Lily Cover Studio. My last check is to shrink the sticker and see whether the pose still reads.']
+  ]
+ }
+];
+for(const c of recentProjects){
+ const copy=i=>({
+  title:c.title[i],role:c.role[i],tagline:c.tagline[i],
+  body:(c.body||[]).map(a=>a[i]),
+  star:c.story?.map((a,n)=>[[['背景','任务','行动','结果'],['Situation','Task','Action','Result']][i][n],a[i*2],a[i*2+1]])
+ });
+ window.portfolio.works.push({id:c.id,group:c.id==='lily'?'creative':'lab',time:'2026',links:[],...copy(0)});
+ window.portfolioEnglish.works[c.id]=copy(1);
+ window.projectImages[c.id]=c.photos;
+}
+const cvFiles={};
+function cvDocuments(){
+ const docs=[['Yang-Li-CV-CN.pdf','中文简历','ZH'],['Li_Yang_CV_UK_Marketing.pdf','UK Marketing CV','EN']];
+ return '<div class="cv-documents">'+(lang==='en'?docs.reverse():docs).map(([file,label,code])=>{
+  const url=cvFiles[file]||'cv/'+file;
+  const download='<a href="'+url+'" download="'+file+'" aria-label="'+t('下载','Download ')+label+'">'+t('下载 PDF','Download PDF')+' ↓</a>';
+  return '<section class="cv-sheet"><div><h2 lang="'+code.toLowerCase()+'">'+label+'</h2><small>PDF · '+t('1 页','1 page')+'</small></div><div><a target="_blank" rel="noopener" href="'+url+'" aria-label="'+t('打开','Open ')+label+'">'+t('打开','Open')+' ↗</a>'+download+'</div></section>';
+ }).join('')+'</div><div class="cv-preview">'+docs.map(([file,label])=>{
+  const url=cvFiles[file]||'cv/'+file;
+  return '<details name="pdf-preview"><summary>'+t('预览','Preview')+' · '+label+'</summary><object data="'+url+'#view=FitH" type="application/pdf" aria-label="'+label+'"><a href="'+url+'" target="_blank" rel="noopener">'+t('打开 PDF','Open PDF')+' ↗</a></object></details>';
+ }).join('')+'</div>';
+}
+function projectShelf(studio=false){
+ const cards=recentProjects.filter(c=>!studio||!demoFor(c.id));
+ const shelf=studio?'studio':'recent';
+ return '<section class="project-shelf" id="'+shelf+'" aria-labelledby="'+shelf+'-title"><div class="shelf-head"><h2 id="'+shelf+'-title">'+
+ (studio?t('工具与角色演示','Studio demos'):t('近期作品','Recent work'))+'</h2><small>0'+cards.length+'　/　2026</small></div><div class="shelf-grid">'+
+ cards.map(c=>{
+  const title=t(...c.title),file=cover(c.id);
+  const film=evidenceFilms[c.id]?.[0][0];
+  const duration={'yuti-tour':24,'spark-tour':20,'lamb-tour':12,'lily-motion':18}[film];
+  const label=duration?'▶　0:'+duration:demoFor(c.id)?t('可体验','LIVE'):t('界面预览','PREVIEW');
+  const img=thumbs[file]||'art/preview/'+file;
+  return '<a href="'+routePath(c.id)+'" class="shelf-card" data-shelf="'+shelf+'"><div class="shelf-art"><img alt="" loading="lazy" width="512" height="325" src="'+img+'"><small>'+label+'</small></div><strong>'+title+'</strong><span>'+t(...c.teaser)+'</span></a>';
+ }).join('')+'</div></section>';
+}

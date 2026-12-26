@@ -1267,3 +1267,54 @@ article #copy-status{margin:4px 0 0;min-height:26px;color:var(--stroke-focus);fo
  article[data-active-case=media] h1{font-size:clamp(25px,7vw,36px)}
 }
 
+
+/* Recent work and the two original CV formats */
+.project-shelf{margin:48px 0 68px;scroll-margin-top:90px}
+.shelf-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 22px}
+article .shelf-head h2{font:400 clamp(28px,3.5vw,46px)/1.22 var(--font-case);letter-spacing:0;margin:0}
+article .shelf-head>small{color:var(--stroke-focus);letter-spacing:.08em;white-space:nowrap;font-size:12px}
+.shelf-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:34px clamp(16px,2vw,30px)}
+article a.shelf-card{grid-column:span 3;min-width:0;display:block;margin:0;text-decoration:none}
+#recent .shelf-card:nth-child(-n+3),#studio .shelf-card:nth-child(n+3){grid-column:span 4}
+#studio .shelf-card:nth-child(-n+2){grid-column:span 6}
+.shelf-art{position:relative;isolation:isolate;overflow:hidden;aspect-ratio:1.575;background:#141519}
+article .shelf-art img{display:block;width:100%;height:100%;max-height:none;margin:0;object-fit:cover;transition:transform .46s var(--ease-cinema)}
+.shelf-card:is(:hover,:focus-visible) img{transform:scale(1.045)}
+article .shelf-art small{position:absolute;inset:auto 9px 9px auto;display:block;background:#131416e8;color:#fff;font:500 11px/1.45 var(--font-ui);font-variant-numeric:tabular-nums;letter-spacing:.04em;border-radius:3px;padding:4px 8px}
+article .shelf-card strong{display:block;font:400 clamp(19px,1.7vw,25px)/1.38 var(--font-case);letter-spacing:0;margin:14px 0 5px}
+article .shelf-card>span{display:block;color:#c8c6c2;font:400 14px/1.55 var(--font-ui)}
+article .shelf-card:focus-visible{outline:2px solid var(--stroke-focus);outline-offset:5px}
+article .cv-documents{margin:34px 0 12px;border-top:1px solid var(--divider)}
+article .cv-sheet{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid var(--divider)}
+article .cv-sheet>div{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+article .cv-sheet h2{font:400 clamp(21px,2vw,29px)/1.4 var(--font-case);letter-spacing:0;margin:0}
+article .cv-sheet small{font-size:12px;color:#bbb}
+article .cv-sheet a,article .cv-preview a{display:inline-flex;align-items:center;min-height:44px;font:400 15px/1.35 var(--font-ui);color:var(--stroke-focus);margin:0;text-decoration:none}
+article .cv-sheet a[download]{background:#f3ebdc;color:#171713;border-radius:3px;padding:0 16px}
+article .cv-sheet a:is(:hover,:focus-visible){text-decoration:underline}
+.cv-preview{margin:0 0 16px}
+.cv-preview summary{padding:14px 0;cursor:pointer;color:#ddd;font:400 16px/1.4 var(--font-ui)}
+.cv-preview object{display:block;width:100%;height:clamp(360px,76vh,1000px);border:0}
+@media(max-width:820px){
+ .shelf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}
+ :is(#recent,#studio) a.shelf-card:nth-child(n){grid-column:span 1}
+ :is(#recent,#studio) a.shelf-card:first-child{grid-column:span 2}
+ article .shelf-card strong{font-size:19px;margin:10px 0 4px}
+ article .shelf-card>span{font-size:13px}
+ .project-shelf{margin:36px 0 50px}
+}
+@media(max-width:520px){
+ article .cv-sheet{display:grid;gap:10px}
+ article .cv-sheet>div{gap:14px}
+ article .shelf-art small{font-size:10px;padding:3px 5px;bottom:5px;right:5px}
+ article .shelf-card strong{font-size:17px}
+ .shelf-grid{gap:22px 12px}
+}
+@media(prefers-reduced-motion:reduce){.shelf-card:is(:hover,:focus-visible) img{transform:none}}
+@media print{.cv-documents,.cv-preview{display:none!important}}
+
+.edition{flex-wrap:wrap}
+.index-shortcuts{display:flex;flex-wrap:wrap;gap:0 22px}
+article .index-shortcuts a{margin:0}
+article .index-shortcuts a:first-child{color:#fff}
+@media(max-width:580px){article .edition{margin-bottom:20px;gap:0 24px}}

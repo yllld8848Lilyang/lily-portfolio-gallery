@@ -25,12 +25,16 @@ const photos=window.projectImages;
 const stepsByCase=window.caseProcess||{};
 const cover=id=>photos[id][0][0];
 const demoPosters={
- fusion:['01','一次看全团队作品与分工','Explore the team’s work and contributions','打开 FUSION 小组网站','Open the FUSION team website'],
- insightloop:['02','一次反馈，怎样走到下一轮迭代？','How does feedback lead to the next iteration?','体验反馈闭环','Try the feedback loop'],
- piano:['03','弹开一份装着回忆的圣诞礼物','Unwrap a Christmas gift filled with memories','在线试玩圣诞钢琴树','Play the Christmas Piano Tree'],
- house:['04','转一下，抽回一个旧点子','Turn the dial and rediscover an idea','打开灵感小屋','Open Inspiration House']
+ courier:['01','帮 Pip 找回礼盒，解开影子谜题','Collect the gifts and solve the shadow puzzle','试玩星星邮差','Play The Star Courier'],
+ treegift:['02','给一个人做一棵会亮的树','Turn your memories into a gift','制作圣诞树礼物','Make a Christmas tree'],
+ fusion:['03','一次看全团队作品与分工','Explore the team’s work and contributions','打开 FUSION 小组网站','Open the FUSION team website'],
+ insightloop:['04','一次反馈，怎样走到下一轮迭代？','How does feedback lead to the next iteration?','体验反馈闭环','Try the feedback loop'],
+ piano:['05','弹开一份装着回忆的圣诞礼物','Unwrap a Christmas gift filled with memories','在线试玩圣诞钢琴树','Play the Christmas Piano Tree'],
+ house:['06','转一下，抽回一个旧点子','Turn the dial and rediscover an idea','打开灵感小屋','Open Inspiration House']
 };
 const publicDemos=Object.freeze({
+ courier:'https://yllld8848lilyang.github.io/star-courier/',
+ treegift:'https://yllld8848lilyang.github.io/newchrismastree/',
  fusion:'https://yllld8848lilyang.github.io/UGC-PROFILE/',
  insightloop:'https://yllld8848lilyang.github.io/Small-U-Feedback-Assistant/#loop',
  piano:'https://yllld8848lilyang.github.io/xmas-piano-tree/',
@@ -50,12 +54,12 @@ function liveLink(w,cls){
  return '<a class="'+cls+'" href="'+link.url+'" target="_blank" rel="noopener noreferrer" aria-label="'+w.title+'：'+t(zh,en)+'">'+t(zh,en)+' <span aria-hidden="true">↗</span></a>';
 }
 function renderDemoShelf(){
- return folioNav()+'<h2 id="heading">'+t('在线体验','Playground')+'</h2><div class="trial-links"><a href="#studio" data-jump="studio">'+t('开发中的 AI 项目','AI projects in development')+' ↓</a></div><p class="demo-intro">'+t('点击封面读案例，或通过下方链接直接体验。','Pick a cover to read the story, or open the live project.')+'</p><div class="demo-shelf">'+
+ return folioNav()+'<h2 id="heading">'+t('在线体验','Playground')+'</h2><div class="trial-links"><a href="#studio" data-jump="studio">'+t('工具与角色演示','Studio demos')+' ↓</a></div><p class="demo-intro">'+t('点击封面读案例，或通过下方链接直接体验。','Pick a cover to read the story, or open the live project.')+'</p><div class="demo-shelf">'+
  Object.keys(demoPosters).map(id=>{
   const w=localise(works.find(x=>x.id===id));
   const [num,zh,en]=demoPosters[id];
   return '<div class="demo-tile"><button type="button" class="demo-cover" data-case="'+id+'"><span class="demo-art" data-demo="'+id+'">'+demoArt(id)+'</span><small>'+num+' / '+t('项目预览','PROJECT PREVIEW')+'</small><strong>'+w.title+'</strong><span class="demo-hook">'+t(zh,en)+'</span></button>'+liveLink(w,'demo-link')+'</div>';
- }).join('')+'</div>'+inDevelopment();
+ }).join('')+'</div>'+projectShelf(true);
 }
 const graphemes=text=>typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(lang,{granularity:'grapheme'}).segment(text)].map(x=>x.segment):Array.from(text);
 function newGlyph(text,index,count){
@@ -119,16 +123,16 @@ scene.classList.add('arc');
 const frames=[
  ['xingyao',-114,44,16,.86,0], ['rush',-107,75,24,1.65,2],
  ['media',-86,13,13,.73,0], ['visual',-83,58,19,1.58,1],
- ['zeekr',-59,43,24,1.62,2], [null,-48,19,10,1.65,-1,'banquet.jpg'],
+ ['zeekr',-59,43,24,1.62,2], ['coverlab',-61,14,18,1.575,1],
  ['piano',-21,49,25.5,1.76,2], ['house',-30,73,18,1.72,0],
- [null,-25,18,15,1.7,-1,'fusion-char-gran.jpg'],
+ ['courier',-35,16,20,1.59,1],
  ['luozi',-11,15,20.5,1.5,0,'luozi.png'], ['insightloop',1,76,24,1.67,1],
- [null,7,28,10,1.56,-1,'fusion-char-memory.jpg'],
+ ['yuti',3,43,21,1.575,2],
  ['fusion',23,20,21,2048/1325,1,'fusion-hero-selected.png'], ['biskery',29,51,23,1.71,2],
- [null,27,73,15,1.65,-1,'biskery-boxes-hd.jpg'],
- ['didi',58,68,21,1.34,1], [null,59,26,13,1.72,-1,'study.jpg'],
- ['wuyou',84,42,22,1.74,2], [null,80,10,17,1.69,-1,'sichuan.png'],
- ['yunshiji',110,65,19,.82,1], [null,98,82,12,1.7,-1,'lynk.jpg']
+ ['inspiration',30,81,21,1.575,1],
+ ['didi',58,68,21,1.34,1], ['places',57,25,21,1.575,1],
+ ['wuyou',84,42,22,1.74,2], ['lily',84,12,17,1.54,1],
+ ['yunshiji',110,65,19,.82,1], ['treegift',84,74,19,1.69,1]
 ];
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const trail=$('#cursor-trail'), letters=trail.firstElementChild;
@@ -930,14 +934,14 @@ document.addEventListener('click',e=>{
 const indexGroups=[
  ['product','产品运营案例','Product Operations Cases',['insightloop','yunshiji']],
  ['marketing','市场营销案例','Marketing Cases',['biskery','fusion']],
- ['lab','AI 项目与互动实验','AI Playground',['house','piano','luozi']],
+ ['lab','AI 项目与互动实验','AI Playground',['yuti','inspiration','coverlab','places','courier','treegift','house','piano','luozi']],
  ['internships','实习经历','Internships',['didi','zeekr','wuyou','xingyao','rush']],
- ['creative','校园与独立创作','Campus & Independent Work',['media','visual']]
+ ['creative','校园与独立创作','Campus & Independent Work',['media','lily','visual']]
 ];
 const roleViews={
- product:new Set(['insightloop','yunshiji','didi','wuyou','rush','house']),
+ product:new Set(['yuti','inspiration','coverlab','places','insightloop','yunshiji','didi','wuyou','rush','house']),
  lab:new Set(['insightloop','biskery','house','piano','luozi','wuyou']),
- marketing:new Set(['biskery','fusion','didi','zeekr','xingyao','rush','luozi','media','visual']),
+ marketing:new Set(['inspiration','coverlab','lily','yuti','biskery','fusion','didi','zeekr','xingyao','rush','luozi','media','visual']),
 };
 const companyMarks={didi:'logo-didi.png',zeekr:'logo-zeekr.png',wuyou:'logo-joymedia.png',xingyao:'logo-jewel.png',rush:'logo-rush.png'};
 const fillIndexGroups=()=>{
@@ -963,15 +967,19 @@ function renderIndex(){
     counter++;
     const mark=companyMarks[w.id], thumb=mark||(!textOnly(w.id)&&cover(w.id));
     return '<button class="row'+(mark?' company-row':'')+'" data-id="'+w.id+'"><small>'+String(counter).padStart(2,'0')+'</small>'+(thumb?'<span class="index-thumb"><img loading="lazy" alt="" src="'+src(thumb)+'"></span>':'')+'<span class="index-copy"><strong lang="'+(/[\u3400-\u9fff]/.test(w.title)?document.documentElement.lang:'en')+'">'+w.title+'</strong><span>'+w.tagline+'</span></span><small class="index-role">'+w.role+'　→</small></button>';
-   }).join('')+(group==='lab'?'<a class="studio-path" href="'+routePath('demos')+'">'+t('开发中 · Yuti 和 Inspiration AI 的设计与迭代','In development · Design notes on Yuti and Inspiration AI')+' →</a>':'')+'</section>';
+   }).join('')+(group==='lab'?'<a class="studio-path" href="'+routePath('demos')+'">'+t('查看工具与角色演示','View studio demos')+' →</a>':'')+'</section>';
  }).join('');
- return featuredWork()+'<div id="catalogue"><h2>'+t('作品目录','Work Index')+'</h2><div class="index-filters" role="group" aria-label="'+t('按方向筛选','Filter by career track')+'">'+
+ return featuredWork()+projectShelf()+'<div id="catalogue"><h2>'+t('作品目录','Work Index')+'</h2><div class="index-filters" role="group" aria-label="'+t('按方向筛选','Filter by career track')+'">'+
   filters.map(([id,zh,en])=>'<button type="button" data-filter="'+id+'" aria-pressed="'+(activeFilter===id)+'">'+t(zh,en)+'</button>').join('')+
   '</div><div class="index-meta"><p class="index-count" role="status">'+counter+' '+t('项','entries')+'</p>'+
   (activeFilter==='all'?'':'<button type="button" class="index-reset" data-filter="all">'+t('查看全部','Show all')+'</button>')+'</div><div class="index-layout"><div class="index-list">'+body+'</div><aside class="index-peek" aria-hidden="true"><img alt=""><small></small><strong></strong></aside></div></div>'+folioNav();
 }
 
 const evidenceFilms={
+ yuti:[['yuti-tour','yuti-clips.jpg','UTi · 24 秒操作演示，拆镜、标记拍法、比较脚本','UTi · 24s walkthrough of shot analysis, technique tags and scripts']],
+ inspiration:[['spark-tour','spark-budget.jpg','Inspiration AI · 20 秒模拟策划，预算和结果均为测试值','Inspiration AI · 20s walkthrough with a hypothetical budget and results']],
+ coverlab:[['lamb-tour','lamb-colours.jpg','小羊封面机 · 12 秒演示构图、文字和贴纸','Lily Cover Studio · 12s walkthrough of layout, type and stickers']],
+ lily:[['lily-motion','lily-pixel.jpg','小羊动作对照 · 前 9 秒为像素版，后 9 秒为毛毡版','Lily in motion · Nine seconds in pixels, then nine in felt']],
  piano:[['piano-gameplay','piano-gameplay-poster.jpg','圣诞钢琴树 · 15 秒试玩录像','Christmas Piano Tree · 15-second gameplay']],
  biskery:[['biskery-ai','biskery-store-snow.jpg','A Little Taste of Home · AI 叙事短片','A Little Taste of Home · AI narrative short']],
  xingyao:[
@@ -1006,8 +1014,8 @@ function renderXingyaoCover(){
 function renderEvidence(id){
  const films=evidenceFilms[id];
  if(!films)return '';
- return '<section class="evidence'+(hasLeadFilm(id)?' '+id+'-preview':'')+'" aria-labelledby="media-heading"><h2 id="media-heading">'+(id==='piano'?t('15 秒试玩','15-second gameplay'):id==='biskery'?t('AI 成片','AI film'):id==='xingyao'?t('电商短视频 · 成片选集','E-commerce films · Selected work'):t('成片','Films'))+'</h2>'+(id==='xingyao'?'<div class="xingyao-film-stack">':'')+films.map(([id,poster,zh,en],n)=>
- '<figure class="film" data-reveal data-film="'+id+'"><div class="film-player"><video controls playsinline preload="none" poster="'+src(poster)+'" '+(sourceVideo[id]?'':'src="'+filmURL(id)+'"')+' aria-label="'+t(zh,en)+'"></video><button type="button" class="film-play" aria-label="'+t('播放 ','Play ')+t(zh,en)+'"><span aria-hidden="true">▶</span>'+(id==='piano-gameplay'?t('播放试玩录像','Play gameplay'):t('播放成片','Play film'))+'</button></div><figcaption><small>0'+(n+1)+'</small><span>'+t(zh,en)+'</span><a href="'+(sourceVideo[id]?'#film-'+id:filmURL(id))+'" target="_blank" rel="noopener" '+(sourceVideo[id]?'data-film-export="'+id+'"':'')+'>'+t('单独打开','Open film')+' ↗</a><span class="film-status" role="status"></span></figcaption></figure>').join('')+(id==='xingyao'?'</div>':'')+'</section>';
+ return '<section class="evidence'+(hasLeadFilm(id)?' '+id+'-preview':'')+'" aria-labelledby="media-heading"><h2 id="media-heading">'+(id==='piano'?t('15 秒试玩','15-second gameplay'):id==='biskery'?t('AI 成片','AI film'):id==='xingyao'?t('电商短视频 · 成片选集','E-commerce films · Selected work'):id==='lily'?t('动作对照','Motion studies'):t('操作演示','Walkthrough'))+'</h2>'+(id==='xingyao'?'<div class="xingyao-film-stack">':'')+films.map(([id,poster,zh,en],n)=>
+ '<figure class="film" data-reveal data-film="'+id+'"><div class="film-player"><video controls playsinline preload="none" poster="'+src(poster)+'" '+(sourceVideo[id]?'':'src="'+filmURL(id)+'"')+' aria-label="'+t(zh,en)+'"></video><button type="button" class="film-play" aria-label="'+t('播放 ','Play ')+t(zh,en)+'"><span aria-hidden="true">▶</span>'+(id==='piano-gameplay'?t('播放试玩录像','Play gameplay'):id.endsWith('-tour')||id==='lily-motion'?t('播放演示','Play demo'):t('播放成片','Play film'))+'</button></div><figcaption><small>0'+(n+1)+'</small><span>'+t(zh,en)+'</span><a href="'+(sourceVideo[id]?'#film-'+id:filmURL(id))+'" target="_blank" rel="noopener" '+(sourceVideo[id]?'data-film-export="'+id+'"':'')+'>'+t('单独打开','Open film')+' ↗</a><span class="film-status" role="status"></span></figcaption></figure>').join('')+(id==='xingyao'?'</div>':'')+'</section>';
 }
 const reveals='IntersectionObserver' in window?new IntersectionObserver(entries=>{
  entries.forEach(({target,isIntersecting})=>{
@@ -1075,7 +1083,7 @@ function renderPage(){
   const campus=localise(works.find(w=>w.id==='media'));
   const shown=['didi','zeekr','wuyou','xingyao','rush'].map(id=>localise(works.find(w=>w.id===id)));
   article.dataset.view='resume';
-  article.innerHTML=folioNav()+'<small>LILY YANG / CV</small><h1 id="heading">'+t('简历','Curriculum vitae')+'</h1><p>'+t('杨莉 · AI 产品运营 / 内容运营 / 品牌营销','Lily Yang · AI Product Operations / Content / Brand Marketing')+'</p><button class="utility" id="print-cv">'+t('打印或另存 PDF','Print or save PDF')+'</button><div class="resume-list"><h2>'+t('教育','Education')+'</h2>'+education.map((e,i)=>{
+  article.innerHTML=folioNav()+'<small>LILY YANG / CV</small><h1 id="heading">'+t('简历','Curriculum vitae')+'</h1><p>'+t('杨莉 · AI 产品运营 / 内容运营 / 品牌营销','Lily Yang · AI Product Operations / Content / Brand Marketing')+'</p>'+cvDocuments()+'<button class="utility" id="print-cv">'+t('打印下方经历摘要','Print the summary below')+'</button><div class="resume-list"><h2>'+t('教育','Education')+'</h2>'+education.map((e,i)=>{
    const item=t(e,english.education[i]);return '<div><h3>'+item.title+'</h3><small>'+e.time+'</small><p>'+item.role+'</p></div>';
   }).join('')+'<h2>'+t('实习经历','Internships')+'</h2>'+shown.map(w=>'<div><h3><a href="'+routePath(w.id)+'">'+w.title+'</a></h3><small>'+w.time+'</small><p>'+w.role+' · '+w.tagline+'</p></div>').join('')+'</div>';
   article.querySelector('.resume-list').insertAdjacentHTML('beforeend','<h2>'+t('校园经历','Campus leadership')+'</h2><div><h3><a href="'+routePath('media')+'">'+campus.title+'</a></h3><small>'+campus.time+'</small><p>'+campus.tagline+'</p></div>');
@@ -1097,7 +1105,7 @@ function renderPage(){
   const w=localise(works.find(item=>item.id===page));
   article.innerHTML='<small>'+[w.role,w.time].filter(Boolean).join('　/　')+'</small>'+(w.honour?'<span class="case-honour">'+w.honour+'</span>':'')+'<h1 id="heading" lang="'+(/[\u3400-\u9fff]/.test(w.title)?document.documentElement.lang:'en')+'">'+w.title+'</h1><p>'+w.tagline+'</p>'+companyContext(w.id)+caseHighlights(w.id)+(w.id==='fusion'?renderFusionWebsite(w):w.id==='wuyou'?'<a class="primary-live" href="'+routePath('insightloop')+'">'+t('查看我开发的反馈工具 InsightLoop','Explore InsightLoop, the feedback tool I built')+' →</a>':liveLink(w,'primary-live'))+
    (hasLeadFilm(w.id)?(w.id==='xingyao'?renderXingyaoCover():'')+renderEvidence(w.id):w.id==='fusion'?'':'<figure class="album"><button class="photo" aria-label="'+t('放大图片','Enlarge image')+'"><img alt=""></button><figcaption class="image-controls">'+controls(false)+'</figcaption>'+'</figure>')+
-   (w.id==='insightloop'?renderLoopTrial()+renderCaseStar(w.star)+loopWorkflow():w.story?.length?renderStoryOverview(w.story):w.star?.length?renderCaseStar(w.star):w.body.map(line=>'<p>'+line+'</p>').join(''))+(w.id==='house'?renderHouseInstall():w.id==='didi'?renderDidiReview():'')+(hasLeadFilm(w.id)?'':renderEvidence(w.id))+renderCaseSteps(w.id)+(w.id==='insightloop'?loopChecks():'')+reflection(w.id)+
+   (hasLeadFilm(w.id)?'':renderEvidence(w.id))+(w.id==='insightloop'?renderLoopTrial()+renderCaseStar(w.star)+loopWorkflow():w.story?.length?renderStoryOverview(w.story):w.star?.length?renderCaseStar(w.star):w.body.map(line=>'<p>'+line+'</p>').join(''))+(w.id==='house'?renderHouseInstall():w.id==='didi'?renderDidiReview():'')+renderCaseSteps(w.id)+(w.id==='insightloop'?loopChecks():'')+reflection(w.id)+
    w.links.filter(link=>link.url!==demoFor(w.id)?.url&&!/\/(?:lily-portfolio|new_profile-v2)(?:\/|$)/i.test(new URL(link.url).pathname)).map(link=>'<a href="'+link.url+'" rel="noopener noreferrer" target="_blank">'+link.name+'　↗</a>').join('')+renderNextCase(w.id);
   if(w.id!=='fusion'&&!hasLeadFilm(w.id))refreshPhotos();
  }
@@ -1273,7 +1281,7 @@ $('article').onclick=e=>{
   e.preventDefault();const suffix=anchor.hash.split('/').at(-1);
   const view=Object.keys(routes).find(k=>routes[k]===suffix)||suffix;
   if(view===page)return;
-  if(validCases.has(view))caseOrigin={view:page,top:dialog.scrollTop,id:view,ids:anchor.hasAttribute('data-feature')?selections:[],expanded:!!$('.skill-map')?.open,link:1+[...panelArticle.querySelectorAll('a')].indexOf(anchor)};
+  if(validCases.has(view))caseOrigin={view:page,top:dialog.scrollTop,id:view,ids:anchor.hasAttribute('data-feature')?selections:anchor.dataset.shelf?recentProjects.filter(c=>anchor.dataset.shelf==='recent'||!demoFor(c.id)).map(c=>c.id):[],expanded:!!$('.skill-map')?.open,link:1+[...panelArticle.querySelectorAll('a')].indexOf(anchor)};
   go(view);
   if(anchor.classList.contains('studio-path')){
    const studio=$('#studio');
