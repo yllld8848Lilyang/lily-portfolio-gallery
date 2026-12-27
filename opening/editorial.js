@@ -349,8 +349,8 @@ function projectShelf(studio=false){
  cards.map(c=>{
   const title=t(...c.title),file=cover(c.id);
   const film=evidenceFilms[c.id]?.[0][0];
-  const duration={'yuti-tour':24,'spark-tour':20,'lamb-tour':12,'lily-motion':18}[film];
-  const label=duration?'▶　0:'+duration:demoFor(c.id)?t('可体验','LIVE'):t('界面预览','PREVIEW');
+  const duration=filmDurations[film];
+  const label=duration?'▶　'+Math.floor(duration/60)+':'+String(Math.round(duration%60)).padStart(2,'0'):demoFor(c.id)?t('可体验','LIVE'):t('界面预览','PREVIEW');
   const img=thumbs[file]||'art/preview/'+file;
   return '<a href="'+routePath(c.id)+'" class="shelf-card" data-shelf="'+shelf+'"><div class="shelf-art"><img alt="" loading="lazy" width="512" height="325" src="'+img+'"><small>'+label+'</small></div><strong>'+title+'</strong><span>'+t(...c.teaser)+'</span></a>';
  }).join('')+'</div></section>';

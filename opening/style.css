@@ -1322,3 +1322,41 @@ article .cv-paper img{display:block;width:100%;height:auto;max-height:none;margi
 article .index-shortcuts a{margin:0}
 article .index-shortcuts a:first-child{color:#fff}
 @media(max-width:580px){article .edition{margin-bottom:20px;gap:0 24px}}
+
+/* Museum hanging: two carefully staggered rows of individual frames.
+   The caption occupies the open central aisle rather than covering a work. */
+#frames.arc .frame{box-sizing:border-box;border:1px solid #ffffff22;background:#151412;box-shadow:0 10px 32px #0006;overflow:hidden}
+#frames.arc .frame:not(.text-project)>img{object-fit:contain;background:#141312}
+#frames.arc .frame:focus-visible{outline:1px solid var(--tone-eadbc8);outline-offset:2px}
+#frames.arc .frame:focus-visible>img{outline:none}
+#space-credit,.credit-exit{padding:5px 10px;max-height:90px}
+#space-credit strong,.credit-exit strong{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;font-size:clamp(17px,1.6vw,26px);line-height:1.16}
+#space-credit>span,.credit-exit>span{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;font-size:clamp(10px,.8vw,13px);line-height:1.25;margin:5px auto 0}
+#directory{padding:7px 10px}
+#directory::before{margin-bottom:12px}
+#directory::after{top:7px}
+#frames.arc .frame .frame-caption{display:none}
+#frames.arc .frame.text-project{background:#211e19}
+@media(max-width:680px),(pointer:coarse){
+ #directory{top:45%}
+ #mobile-case{top:54%;bottom:auto;transform:translate(-50%,-50%);font-size:12px}
+ #mobile-case b{font-size:clamp(13px,3.1vw,18px)}
+}
+@media(max-height:500px) and (max-width:680px){
+ #directory{top:50%;padding:4px 8px}
+ #mobile-case{display:none}
+}
+article .case-strategy{position:static;overflow:visible;margin:var(--space-6) 0 var(--space-7)}
+.case-strategy .strategy-heading{margin-bottom:var(--space-3)}
+.case-strategy .strategy-heading>h2{font:var(--weight-normal) var(--fs-section)/var(--lh-title) var(--folio);letter-spacing:var(--track-han);margin:var(--space-2) 0 var(--space-4)}
+.case-strategy .strategy-media{display:flex;flex-direction:column;border:1px solid var(--divider);background:#101010;padding:clamp(10px,2vw,24px);gap:var(--space-4);margin-bottom:var(--space-6)}
+.case-strategy .film{width:100%;max-width:none;margin:0}
+.case-strategy .film-player{border:1px solid var(--divider);background:var(--stage-dark);overflow:hidden}
+.case-strategy .film-player video{width:100%;aspect-ratio:16/9;object-fit:contain;max-height:70dvh}
+.case-strategy .strategy-stills{border-top:1px solid var(--divider);padding-top:var(--space-3)}
+.case-strategy .strategy-stills:first-child{border:0;padding-top:0}
+.case-strategy .strategy-stills>h3{font:var(--weight-normal) var(--fs-title)/var(--lh-title) var(--folio);margin:0 0 var(--space-2)}
+.case-strategy .strategy-stills .album{margin:0;max-width:none}
+.case-strategy .strategy-stills .album .photo{max-height:65dvh}
+.case-strategy .strategy-stills .album .photo img{object-fit:contain;max-height:62dvh}
+@media(max-width:680px){.case-strategy .strategy-media{padding:10px;gap:12px}.case-strategy .strategy-heading h2{font-size:clamp(21px,6vw,32px)}}

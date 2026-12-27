@@ -30,7 +30,8 @@ const demoPosters={
  fusion:['03','一次看全团队作品与分工','Explore the team’s work and contributions','打开 FUSION 小组网站','Open the FUSION team website'],
  insightloop:['04','一次反馈，怎样走到下一轮迭代？','How does feedback lead to the next iteration?','体验反馈闭环','Try the feedback loop'],
  piano:['05','弹开一份装着回忆的圣诞礼物','Unwrap a Christmas gift filled with memories','在线试玩圣诞钢琴树','Play the Christmas Piano Tree'],
- house:['06','转一下，抽回一个旧点子','Turn the dial and rediscover an idea','打开灵感小屋','Open Inspiration House']
+ house:['06','转一下，抽回一个旧点子','Turn the dial and rediscover an idea','打开灵感小屋','Open Inspiration House'],
+ places:['07','把一起走过的城市排成一张图','Make one print for a shared journey','打开我们与世界','Open Our Places']
 };
 const publicDemos=Object.freeze({
  courier:'https://yllld8848lilyang.github.io/star-courier/',
@@ -38,11 +39,13 @@ const publicDemos=Object.freeze({
  fusion:'https://yllld8848lilyang.github.io/UGC-PROFILE/',
  insightloop:'https://yllld8848lilyang.github.io/Small-U-Feedback-Assistant/#loop',
  piano:'https://yllld8848lilyang.github.io/xmas-piano-tree/',
- house:'https://yllld8848lilyang.github.io/inspiration-house/'
+ house:'https://yllld8848lilyang.github.io/inspiration-house/',
+ places:'https://our-places-lily.cappedbrownie32.chatgpt.site/'
 });
 const demoFor=id=>publicDemos[id]?{url:publicDemos[id]}:null;
 const textOnly=id=>id==='media'; // Title plate in the gallery and directory, not in case details.
-const hasLeadFilm=id=>id==='piano'||id==='biskery'||id==='xingyao';
+const hasLeadFilm=id=>id==='biskery'||id==='xingyao';
+const strategyCases=new Set(['insightloop','piano','house','courier','treegift','fusion','yuti','inspiration','coverlab','places','lily']);
 function demoArt(id){
  if(id!=='fusion')return '<img alt="" src="'+src(cover(id))+'">';
  return '<img alt="" src="'+src(cover(id))+'">';
@@ -119,20 +122,20 @@ function animateWords(text){
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const scene=$('#frames');
 scene.classList.add('arc');
-// [project, bearing, vertical %, width, aspect, depth]. Selected work and film stills use an irregular composition.
+// Gallery curation: two staggered, gently irregular hanging lines, each with its own
+// uninterrupted angular spacing. All frames occupy the same exhibition wall.
 const frames=[
- ['xingyao',-114,44,16,.86,0], ['rush',-107,75,24,1.65,2],
- ['media',-86,13,13,.73,0], ['visual',-83,58,19,1.58,1],
- ['zeekr',-59,43,24,1.62,2], ['coverlab',-61,14,18,1.575,1],
- ['piano',-21,49,25.5,1.76,2], ['house',-30,73,18,1.72,0],
- ['courier',-35,16,20,1.59,1],
- ['luozi',-11,15,20.5,1.5,0,'luozi.png'], ['insightloop',1,76,24,1.67,1],
- ['yuti',3,43,21,1.575,2],
- ['fusion',23,20,21,2048/1325,1,'fusion-hero-selected.png'], ['biskery',29,51,23,1.71,2],
- ['inspiration',30,81,21,1.575,1],
- ['didi',58,68,21,1.34,1], ['places',57,25,21,1.575,1],
- ['wuyou',84,42,22,1.74,2], ['lily',84,12,17,1.54,1],
- ['yunshiji',110,65,19,.82,1], ['treegift',84,74,19,1.69,1]
+ ['media',-110,28,15,.73,0], ['visual',-88,27,19,1.58,1],
+ ['xingyao',-66,30,17,.86,0], ['zeekr',-44,29,24,1.62,1],
+ ['piano',-22,27,24,1.76,2], ['insightloop',0,29,26,1.67,1],
+ ['yuti',22,27,24,1.575,2], ['inspiration',44,30,23,1.575,1],
+ ['didi',66,27,21,1.34,1], ['wuyou',88,30,22,1.74,2],
+ ['yunshiji',110,27,19,.82,1],
+ ['rush',-99,70,24,1.65,2], ['coverlab',-77,68,23,1.575,1],
+ ['courier',-55,71,24,1.59,1], ['house',-33,69,23,1.72,0],
+ ['luozi',-11,70,24,1.5,0,'luozi.png'], ['fusion',11,68,24,2048/1325,1,'fusion-hero-selected.png'],
+ ['biskery',33,71,24,1.71,2], ['places',55,69,24,1.575,1],
+ ['lily',77,71,22,1.54,1], ['treegift',99,68,23,1.69,1]
 ];
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const trail=$('#cursor-trail'), letters=trail.firstElementChild;
@@ -225,21 +228,20 @@ function drawEntryDust(ms){
  }
  ctx.globalAlpha=1;
 }
-// The viewpoint stays still. Each frame travels independently towards its final plane.
+// The viewpoint remains fixed while the room approaches it in a coherent group.
+// The shared perspective scale preserves the artwork spacing throughout the shot;
+// only the opacity of individual prints is staggered. No rebound at arrival.
 function arrivalFlight(item,narrow){
  if(arrivalMs===null)return null;
  const wing=clamp(Math.abs(item.bearing)/90,0,1);
- const delay=motion.hold+wing*390+(2-item.depth)*42;
- const u=clamp((arrivalMs-delay)/(motion.intro-delay),0,1);
+ const delay=motion.hold+wing*290+(2-item.depth)*32;
+ const u=clamp((arrivalMs-motion.hold)/(motion.intro-motion.hold),0,1);
  const k=.79, exponent=1.72, d=1/(k/exponent+(1-k)/2);
  const progress=u<k?d*k/exponent*(u/k)**exponent:1-d*(1-k)/2*((1-u)/(1-k))**2;
- const rest=1-progress;
+ const start=narrow?.23:.175;
  return {
-  xScale:1-rest*(.34+wing*.28),
-  yScale:1-rest*.28,
-  z:rest*(narrow?motion.arrivalDepthMobile:motion.arrivalDepth)*(.90+wing*.23+(2-item.depth)*.085),
-  wings:1-smooth(clamp((u-.70)/.30,0,1)),
-  alpha:smooth(clamp((arrivalMs-delay-145)/670,0,1))* (.76+progress*.24)
+  zoom:start+(1-start)*progress,
+  alpha:smooth(clamp((arrivalMs-delay-120)/650,0,1))*(.76+progress*.24)
  };
 }
 
@@ -270,7 +272,7 @@ for(const [id,bearing,lane,width,aspect,depth,file] of frames){
  const img=el.querySelector('img');
  el.dataset.art=fileName;
  el.dataset.fit=['fusion','insightloop','luozi','yunshiji','piano','house','didi'].includes(id)?'contain':'cover';
- el.style.setProperty('--card-light',depth<0?.36:['fusion','insightloop','didi','wuyou'].includes(id)?.56:.72+depth*.045);
+ el.style.setProperty('--card-light',depth<0?.36:['fusion','insightloop','didi','wuyou'].includes(id)?.77:.78+depth*.045);
  panels.push({id,el,img,file:fileName,bearing,lane,width,aspect,depth,loaded:false});
 
  scene.append(el);
@@ -339,21 +341,26 @@ function assignImage(part,visible){
 function paintOrbit(){
  const w=scene.clientWidth||innerWidth,h=scene.clientHeight||innerHeight;
  const narrow=mobileMode(), halfW=w/2, halfH=h/2;
- const f=halfW*(narrow?1.23:1.17), orbit=Math.cos(camera.level*deg), lift=Math.sin(camera.level*deg);
+ const f=halfW*(narrow?2.55:1.17), orbit=Math.cos(camera.level*deg), lift=Math.sin(camera.level*deg);
  const painted=[];
  for(const item of panels){
   const delta=item.bearing-camera.yaw;
   const flight=arrivalFlight(item,narrow);
   const theta=delta*deg, sn=Math.sin(theta), cs=Math.cos(theta);
-  const radius=[980,790,686,570][item.depth+1];
-  const x=radius*sn*(flight?.xScale??1), y=(item.lane/100-.5)*h*radius/f*(narrow?.70:1)*(flight?.yScale??1), z=radius*cs+(flight?.z??0);
+  const radius=790;
+  const projectionF=f*(flight?.zoom??1);
+  const x=radius*sn, y=(item.lane/100-.5)*h*radius/f*(narrow?.86:1), z=radius*cs;
   const cy=y*orbit-z*lift, cz=y*lift+z*orbit;
-  const clothW=clamp(item.width*w*(narrow?2.54:1)/100,narrow?96:118,narrow?296:489);
-  const worldW=clothW*(narrow?.97:1.02), worldH=worldW/item.aspect;
+  // Angular gutter is 3.4 degrees; height is capped so tall art has its
+  // own wall space, preserving its aspect ratio instead of cropping it.
+  const maxWidth=2*radius*Math.tan(9.3*deg);
+  const verticalCap=h*radius/f*(narrow?(h<500?.16:.26):.20)*item.aspect;
+  const worldW=Math.min(item.width*w*(narrow?2.54:1)/100,maxWidth,verticalCap);
+  const worldH=worldW/item.aspect;
   const ux=cs, uy=sn*lift, uz=-sn*orbit;
   const vx=0,vy=orbit,vz=lift;
   const left=x-ux*worldW/2, top=cy-uy*worldW/2-vy*worldH/2, depth=cz-uz*worldW/2-vz*worldH/2;
-  const arc=68+(flight?.wings??0)*45;
+  const arc=68;
   const vis=smooth(clamp((arc-Math.abs(delta))/16,0,1))*smooth(clamp((depth-radius*.18)/(radius*.1),0,1))*(flight?.alpha??1);
   const el=item.el;
   assignImage(item,vis>0||Math.abs(delta)<77||(!lightweight.matches&&Math.abs(delta)<94));
@@ -363,18 +370,16 @@ function paintOrbit(){
   if(!vis)continue;
   const d=1/depth;
   const cols=[
-   (f*ux+halfW*uz)*d,(f*uy+halfH*uz)*d,0,uz*d,
-   (f*vx+halfW*vz)*d,(f*vy+halfH*vz)*d,0,vz*d,
+   (projectionF*ux+halfW*uz)*d,(projectionF*uy+halfH*uz)*d,0,uz*d,
+   (projectionF*vx+halfW*vz)*d,(projectionF*vy+halfH*vz)*d,0,vz*d,
    0,0,1,0,
-   (f*left+halfW*depth)*d,(f*top+halfH*depth)*d,0,1
+   (projectionF*left+halfW*depth)*d,(projectionF*top+halfH*depth)*d,0,1
   ];
   el.style.setProperty('--plane-width',worldW+'px');el.style.setProperty('--plane-height',worldH+'px');
   el.style.setProperty('--projected','matrix3d('+cols.map(n=>n.toFixed(7)).join(',')+')');
-  painted.push({item,cz,x:halfW+f*x/cz,y:halfH+f*cy/cz,vis});
+  painted.push({item,cz,x:halfW+projectionF*x/cz,y:halfH+projectionF*cy/cz,vis});
  }
  painted.sort((a,b)=>b.cz-a.cz);
- const foreground=painted.findIndex(({item})=>item.id==='insightloop');
- if(foreground>=0)painted.push(...painted.splice(foreground,1));
  painted.forEach(({item},i)=>{item.el.style.setProperty('--plane-order',i+1);});
  scene.style.setProperty('--glow-x',(.5-camera.yaw/520)*100+'%');
  const degrees=Math.round(camera.yaw);
@@ -506,7 +511,7 @@ scene.addEventListener('pointermove',e=>{
  if(!document.body.classList.contains('open')||gallery.dataset.phase==='arrival'||marker.burst||e.pointerType!=='mouse'||mobileMode())return;
  const nx=clamp((e.clientX/w-.5)*2,-1,1),ny=e.clientY/h-.5;
  camera.absolute=!quiet();
- camera.hover=quiet()?0:Math.sign(nx)*Math.pow(Math.abs(nx),1.15)*motion.yaw;camera.pitch=quiet()?0:ny*7.4;
+ camera.hover=quiet()?0:Math.sign(nx)*Math.pow(Math.abs(nx),1.15)*motion.yaw;camera.pitch=quiet()?0:ny*3.6;
  marker.dx=marker.inside?e.clientX-marker.cx:0;marker.dy=marker.inside?e.clientY-marker.cy:0;
  marker.cx=e.clientX;marker.cy=e.clientY;marker.inside=true;
  const cueWidth=Math.max(54,letters.offsetWidth);
@@ -745,7 +750,7 @@ function syncRoute(from=null){
  if(next==='space'){if(viewer.open)viewer.close();closePortal();if(document.body.classList.contains('open'))finishIntro();return;}
  if(viewer.open&&!hash.endsWith('?image')){viewer.close();if(next===old)return;}
  if(!dialog.open||next!==old||historyClosing)openPage(next,from);
- if(hash.endsWith('?image')&&validCases.has(next)&&next!=='fusion'&&!hasLeadFilm(next)&&!viewer.open)enlarge(false);
+ if(hash.endsWith('?image')&&validCases.has(next)&&!hasLeadFilm(next)&&!viewer.open)enlarge(false);
  if(validCases.has(old)&&previousOrigin.view===next){
    if(previousOrigin.expanded&&$('.skill-map'))$('.skill-map').open=true;
   dialog.scrollTop=previousOrigin.top;
@@ -975,12 +980,14 @@ function renderIndex(){
   (activeFilter==='all'?'':'<button type="button" class="index-reset" data-filter="all">'+t('查看全部','Show all')+'</button>')+'</div><div class="index-layout"><div class="index-list">'+body+'</div><aside class="index-peek" aria-hidden="true"><img alt=""><small></small><strong></strong></aside></div></div>'+folioNav();
 }
 
+// Existing film assets. New interaction captures are merged by the recording
+// verifier, only after the actual MP4 is present on disk and has been inspected.
 const evidenceFilms={
- yuti:[['yuti-tour','yuti-clips.jpg','UTi · 24 秒操作演示，拆镜、标记拍法、比较脚本','UTi · 24s walkthrough of shot analysis, technique tags and scripts']],
- inspiration:[['spark-tour','spark-budget.jpg','Inspiration AI · 20 秒模拟策划，预算和结果均为测试值','Inspiration AI · 20s walkthrough with a hypothetical budget and results']],
- coverlab:[['lamb-tour','lamb-colours.jpg','小羊封面机 · 12 秒演示构图、文字和贴纸','Lily Cover Studio · 12s walkthrough of layout, type and stickers']],
- lily:[['lily-motion','lily-pixel.jpg','小羊动作对照 · 前 9 秒为像素版，后 9 秒为毛毡版','Lily in motion · Nine seconds in pixels, then nine in felt']],
- piano:[['piano-gameplay','piano-gameplay-poster.jpg','圣诞钢琴树 · 15 秒试玩录像','Christmas Piano Tree · 15-second gameplay']],
+ yuti:[['yuti-tour','yuti-clips.jpg','UTi · 界面步骤预览（截图剪辑）：拆镜、标记拍法、比较脚本','UTi · Screen previews edited into a walkthrough: shots, technique tags and scripts']],
+ inspiration:[['spark-tour','spark-budget.jpg','Inspiration AI · 界面步骤预览（截图剪辑），预算和结果均为测试值','Inspiration AI · Screen previews edited into a walkthrough; illustrative budget and results']],
+ coverlab:[['lamb-tour','lamb-colours.jpg','小羊封面机 · 界面步骤预览（截图剪辑）：构图、文字和贴纸','Lily Cover Studio · Screen previews edited into a walkthrough: layout, type and stickers']],
+ lily:[['lily-motion','lily-pixel.jpg','小羊动作对照 · 像素版和毛毡版','Lily in motion · Pixel and felt motion studies']],
+ piano:[['piano-gameplay','piano-gameplay-poster.jpg','圣诞钢琴树 · 试玩录像','Christmas Piano Tree · Gameplay recording']],
  biskery:[['biskery-ai','biskery-store-snow.jpg','A Little Taste of Home · AI 叙事短片','A Little Taste of Home · AI narrative short']],
  xingyao:[
   ['xingyao-hammer','xingyao-hammer-poster.jpg','种草短片 · 口红式破窗器','Discovery video · Lipstick-shaped window breaker'],
@@ -988,6 +995,9 @@ const evidenceFilms={
   ['xingyao-seat','xingyao-seat-poster.jpg','商品主图 · 车载坐垫','Listing video · Car seat cushion']
  ]
 };
+const filmDurations={'yuti-tour':24,'spark-tour':20,'lamb-tour':12,'lily-motion':18,'piano-gameplay':15};
+/* VERIFIED-TOUR-MANIFEST-BEGIN */
+/* VERIFIED-TOUR-MANIFEST-END */
 function filmURL(id){
  const embedded=sourceVideo[id];
  if(!embedded)return 'art/video/'+id+'.mp4';
@@ -1011,11 +1021,26 @@ function renderXingyaoCover(){
   '<div class="xingyao-cover-copy"><span class="xingyao-cover-brand"><i aria-hidden="true"></i>XINGYAO GROUP</span><p class="xingyao-cover-title">'+t('把安全用品<br>拍给日常','Safety in<br>everyday life')+'</p><span class="xingyao-cover-sub">'+t('电商短视频作品选','Selected e-commerce films')+'</span><span class="xingyao-cover-index" aria-hidden="true">VOL. 03　/　FILM SERIES</span></div>'+
   '<div class="xingyao-cover-cards" aria-hidden="true">'+cards.map(([poster,kind,num,zh,en])=>'<div class="xingyao-cover-card"><span class="xingyao-cover-card-meta"><b>'+num+'</b>'+kind+'</span><img src="'+src(poster)+'" alt=""><span class="xingyao-cover-card-title">'+t(zh,en)+'</span></div>').join('')+'</div></div>';
 }
-function renderEvidence(id){
+function renderFilmFigures(id){
  const films=evidenceFilms[id];
- if(!films)return '';
- return '<section class="evidence'+(hasLeadFilm(id)?' '+id+'-preview':'')+'" aria-labelledby="media-heading"><h2 id="media-heading">'+(id==='piano'?t('15 秒试玩','15-second gameplay'):id==='biskery'?t('AI 成片','AI film'):id==='xingyao'?t('电商短视频 · 成片选集','E-commerce films · Selected work'):id==='lily'?t('动作对照','Motion studies'):t('操作演示','Walkthrough'))+'</h2>'+(id==='xingyao'?'<div class="xingyao-film-stack">':'')+films.map(([id,poster,zh,en],n)=>
- '<figure class="film" data-reveal data-film="'+id+'"><div class="film-player"><video controls playsinline preload="none" poster="'+src(poster)+'" '+(sourceVideo[id]?'':'src="'+filmURL(id)+'"')+' aria-label="'+t(zh,en)+'"></video><button type="button" class="film-play" aria-label="'+t('播放 ','Play ')+t(zh,en)+'"><span aria-hidden="true">▶</span>'+(id==='piano-gameplay'?t('播放试玩录像','Play gameplay'):id.endsWith('-tour')||id==='lily-motion'?t('播放演示','Play demo'):t('播放成片','Play film'))+'</button></div><figcaption><small>0'+(n+1)+'</small><span>'+t(zh,en)+'</span><a href="'+(sourceVideo[id]?'#film-'+id:filmURL(id))+'" target="_blank" rel="noopener" '+(sourceVideo[id]?'data-film-export="'+id+'"':'')+'>'+t('单独打开','Open film')+' ↗</a><span class="film-status" role="status"></span></figcaption></figure>').join('')+(id==='xingyao'?'</div>':'')+'</section>';
+ if(!films?.length)return '';
+ return films.map(([id,poster,zh,en],n)=>
+ '<figure class="film" data-reveal data-film="'+id+'"><div class="film-player"><video controls playsinline preload="none" poster="'+src(poster)+'" '+(sourceVideo[id]?'':'src="'+filmURL(id)+'"')+' aria-label="'+t(zh,en)+'"></video><button type="button" class="film-play" aria-label="'+t('播放 ','Play ')+t(zh,en)+'"><span aria-hidden="true">▶</span>'+(id==='piano-gameplay'?t('播放试玩录像','Play gameplay'):id.endsWith('-tour')||id==='lily-motion'?t('播放演示','Play demo'):t('播放成片','Play film'))+'</button></div><figcaption><small>0'+(n+1)+'</small><span>'+t(zh,en)+'</span><a href="'+(sourceVideo[id]?'#film-'+id:filmURL(id))+'" target="_blank" rel="noopener" '+(sourceVideo[id]?'data-film-export="'+id+'"':'')+'>'+t('单独打开','Open film')+' ↗</a><span class="film-status" role="status"></span></figcaption></figure>').join('');
+}
+function renderEvidence(id){
+ if(!evidenceFilms[id]?.length)return '';
+ return '<section class="evidence'+(hasLeadFilm(id)?' '+id+'-preview':'')+'" aria-labelledby="media-heading"><h2 id="media-heading">'+(id==='biskery'?t('AI 成片','AI film'):id==='xingyao'?t('电商短视频 · 成片选集','E-commerce films · Selected work'):id==='lily'?t('动作对照','Motion studies'):t('操作演示','Walkthrough'))+'</h2>'+(id==='xingyao'?'<div class="xingyao-film-stack">':'')+renderFilmFigures(id)+(id==='xingyao'?'</div>':'')+'</section>';
+}
+function renderAlbum(){
+ return '<figure class="album"><button class="photo" aria-label="'+t('放大图片','Enlarge image')+'"><img alt=""></button><figcaption class="image-controls">'+controls(false)+'</figcaption></figure>';
+}
+function renderStrategyMedia(w){
+ // Keep the live recording and supporting stills as one coherent exhibit:
+ // watch the interaction first, then examine the evidence at your own pace.
+ return '<section class="case-strategy" aria-labelledby="strategy-heading"><div class="strategy-heading"><small>'+t('项目策略 / 体验','STRATEGY / EXPERIENCE')+'</small><h2 id="strategy-heading">'+(w.id==='lily'?t('角色设计与动作演示','Character design & motion'):t('产品策略与体验','Product strategy & experience'))+'</h2></div><div class="strategy-media">'+renderFilmFigures(w.id)+'<div class="strategy-stills"><h3>'+t('项目界面与关键步骤','Project screens & key steps')+'</h3>'+renderAlbum()+'</div></div>'+renderCaseNarrative(w)+'</section>';
+}
+function renderCaseNarrative(w){
+ return (w.id==='insightloop'?renderLoopTrial()+renderCaseStar(w.star)+loopWorkflow():w.story?.length?renderStoryOverview(w.story):w.star?.length?renderCaseStar(w.star):w.body.map(line=>'<p>'+line+'</p>').join(''))+(w.id==='house'?renderHouseInstall():w.id==='didi'?renderDidiReview():'')+renderCaseSteps(w.id)+(w.id==='insightloop'?loopChecks():'')+reflection(w.id);
 }
 const reveals='IntersectionObserver' in window?new IntersectionObserver(entries=>{
  entries.forEach(({target,isIntersecting})=>{
@@ -1103,11 +1128,12 @@ function renderPage(){
   };
  } else {
   const w=localise(works.find(item=>item.id===page));
-  article.innerHTML='<small>'+[w.role,w.time].filter(Boolean).join('　/　')+'</small>'+(w.honour?'<span class="case-honour">'+w.honour+'</span>':'')+'<h1 id="heading" lang="'+(/[\u3400-\u9fff]/.test(w.title)?document.documentElement.lang:'en')+'">'+w.title+'</h1><p>'+w.tagline+'</p>'+companyContext(w.id)+caseHighlights(w.id)+(w.id==='fusion'?renderFusionWebsite(w):w.id==='wuyou'?'<a class="primary-live" href="'+routePath('insightloop')+'">'+t('查看我开发的反馈工具 InsightLoop','Explore InsightLoop, the feedback tool I built')+' →</a>':liveLink(w,'primary-live'))+
-   (hasLeadFilm(w.id)?(w.id==='xingyao'?renderXingyaoCover():'')+renderEvidence(w.id):w.id==='fusion'?'':'<figure class="album"><button class="photo" aria-label="'+t('放大图片','Enlarge image')+'"><img alt=""></button><figcaption class="image-controls">'+controls(false)+'</figcaption>'+'</figure>')+
-   (hasLeadFilm(w.id)?'':renderEvidence(w.id))+(w.id==='insightloop'?renderLoopTrial()+renderCaseStar(w.star)+loopWorkflow():w.story?.length?renderStoryOverview(w.story):w.star?.length?renderCaseStar(w.star):w.body.map(line=>'<p>'+line+'</p>').join(''))+(w.id==='house'?renderHouseInstall():w.id==='didi'?renderDidiReview():'')+renderCaseSteps(w.id)+(w.id==='insightloop'?loopChecks():'')+reflection(w.id)+
+  const leadMedia=hasLeadFilm(w.id)?(w.id==='xingyao'?renderXingyaoCover():'')+renderEvidence(w.id):renderAlbum()+renderEvidence(w.id);
+  const entryLink=w.id==='wuyou'?'<a class="primary-live" href="'+routePath('insightloop')+'">'+t('查看我开发的反馈工具 InsightLoop','Explore InsightLoop, the feedback tool I built')+' →</a>':liveLink(w,'primary-live');
+  article.innerHTML='<small>'+[w.role,w.time].filter(Boolean).join('　/　')+'</small>'+(w.honour?'<span class="case-honour">'+w.honour+'</span>':'')+'<h1 id="heading" lang="'+(/[\u3400-\u9fff]/.test(w.title)?document.documentElement.lang:'en')+'">'+w.title+'</h1><p>'+w.tagline+'</p>'+companyContext(w.id)+caseHighlights(w.id)+entryLink+
+   (strategyCases.has(w.id)?renderStrategyMedia(w):leadMedia+renderCaseNarrative(w))+
    w.links.filter(link=>link.url!==demoFor(w.id)?.url&&!/\/(?:lily-portfolio|new_profile-v2)(?:\/|$)/i.test(new URL(link.url).pathname)).map(link=>'<a href="'+link.url+'" rel="noopener noreferrer" target="_blank">'+link.name+'　↗</a>').join('')+renderNextCase(w.id);
-  if(w.id!=='fusion'&&!hasLeadFilm(w.id))refreshPhotos();
+  if(!hasLeadFilm(w.id))refreshPhotos();
  }
  activateEvidence(article);
  if(page==='insightloop')bindLoopTrial(article);
