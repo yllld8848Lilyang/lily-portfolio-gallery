@@ -1,5 +1,4 @@
 const images = {};
-const thumbs = {};
 const $ = s=>document.querySelector(s);
 const {works,education}=window.portfolio;
 const english = window.portfolioEnglish;
@@ -23,7 +22,107 @@ function localise(w){
 const src=file=>images[file]||'art/'+file;
 const photos=window.projectImages;
 const stepsByCase=window.caseProcess||{};
-const cover=id=>photos[id][0][0];
+// Each entrance, directory preview and video uses the same bilingual plate.
+const cover=id=>'plates/'+id+'-'+lang+'.webp';
+const plateCopy={
+ "insightloop": [
+  "InsightLoop · 把小U问卷反馈整理成迭代建议",
+  "InsightLoop · Turn Xiao U survey replies into product priorities"
+ ],
+ "yunshiji": [
+  "孕食记 · 按孕期选食谱、设饮食提醒",
+  "Yunshiji · Plan meals and reminders for each stage of pregnancy"
+ ],
+ "biskery": [
+  "The Biskery · 用一块定制饼干讲想家的故事",
+  "The Biskery · A biscuit, a family photo and a story of home"
+ ],
+ "fusion": [
+  "FUSION UGC · 为本地商户和日常好物拍短片",
+  "FUSION UGC · Short films for local brands and everyday products"
+ ],
+ "yuti": [
+  "UTi · 把参考视频拆成分镜",
+  "UTi · Break down a reference video shot by shot"
+ ],
+ "inspiration": [
+  "Inspiration AI · 从营销简报生成策略和预算",
+  "Inspiration AI · Turn a marketing brief into a strategy and budget"
+ ],
+ "coverlab": [
+  "小羊封面机 · 给短视频封面排标题、加贴纸",
+  "Lily Cover Studio · Compose a cover with a headline and stickers"
+ ],
+ "places": [
+  "我们与世界 · 把多座城市的合照拼成旅行长图",
+  "Our Places · Make one travel print from photos across cities"
+ ],
+ "courier": [
+  "星星邮差 · 找回礼盒，解开反向影子谜题",
+  "The Star Courier · Retrieve the gifts and outsmart a mirror shadow"
+ ],
+ "treegift": [
+  "圣诞树礼物 · 写下回忆，送一棵能点亮的树",
+  "Christmas Tree Gift · Send a tree that lights up with memories"
+ ],
+ "house": [
+  "灵感小屋 · 转动扭蛋机，抽回收藏的点子",
+  "Inspiration House · Spin the machine to rediscover a saved idea"
+ ],
+ "piano": [
+  "圣诞钢琴树 · 弹响琴键，点亮照片里的回忆",
+  "Christmas Piano Tree · Play the keys to light up photo memories"
+ ],
+ "luozi": [
+  "落子 · 古风 AI 漫剧的人物与分镜设计",
+  "Luozi · Characters and storyboards for an AI period drama"
+ ],
+ "didi": [
+  "滴滴出行 · 小桔充电春节促销与效果复盘",
+  "DiDi · Planning and reviewing a New Year charging campaign"
+ ],
+ "zeekr": [
+  "极氪 · 新车主之夜的招募与现场运营",
+  "ZEEKR · Bringing new owners together for a live Q&A"
+ ],
+ "wuyou": [
+  "无忧传媒 · 把编导和剪辑的痛点带给小U团队",
+  "Wuyou Media · Bring editors’ feedback to the Xiao U product team"
+ ],
+ "xingyao": [
+  "星耀集团 · 车载用品的短视频策划与拍摄",
+  "Xingyao Group · Planning and filming in-car product demos"
+ ],
+ "rush": [
+  "热石户外 · 用旅行内容招募下一团旅伴",
+  "Rush Outdoors · Turn trip stories into sign-ups for the next outing"
+ ],
+ "media": [
+  "校青年融媒体中心 · 统筹四个部门，把校园栏目带到线下",
+  "University Youth Media Centre · Leading four teams from campus broadcasts to live talks"
+ ],
+ "visual": [
+  "视觉与视频创作 · 旅行短片、城市故事与海报设计",
+  "Visual Storytelling · Travel films, city stories and posters"
+ ],
+ "lily": [
+  "Lily 小羊 · 从毛毡角色到会动的表情贴纸",
+  "Lily the Lamb · From a felt character to animated stickers"
+ ],
+ "xingyao-fire": [
+  "车载灭火器 · 新手操作教程",
+  "Car Fire Extinguisher · A first-time user’s guide"
+ ],
+ "xingyao-hammer": [
+  "口红式破窗器 · 小巧车载工具的使用演示",
+  "Pocket Window Breaker · See the compact tool in use"
+ ],
+ "xingyao-seat": [
+  "车载坐垫 · 看清材质、安装与实际乘坐效果",
+  "Car Seat Cushion · A closer look at the fabric, fit and finish"
+ ]
+};
+const plateLabel=id=>t(...plateCopy[id]);
 const demoPosters={
  courier:['01','帮 Pip 找回礼盒，解开影子谜题','Collect the gifts and solve the shadow puzzle','试玩星星邮差','Play The Star Courier'],
  treegift:['02','给一个人做一棵会亮的树','Turn your memories into a gift','制作圣诞树礼物','Make a Christmas tree'],
@@ -43,12 +142,10 @@ const publicDemos=Object.freeze({
  places:'https://our-places-lily.cappedbrownie32.chatgpt.site/'
 });
 const demoFor=id=>publicDemos[id]?{url:publicDemos[id]}:null;
-const textOnly=id=>id==='media'; // Title plate in the gallery and directory, not in case details.
 const hasLeadFilm=id=>id==='biskery'||id==='xingyao';
 const strategyCases=new Set(['insightloop','piano','house','courier','treegift','fusion','yuti','inspiration','coverlab','places','lily']);
 function demoArt(id){
- if(id!=='fusion')return '<img alt="" src="'+src(cover(id))+'">';
- return '<img alt="" src="'+src(cover(id))+'">';
+ return '<img width="1280" height="720" alt="'+plateLabel(id)+'" src="'+src(cover(id))+'">';
 }
 function liveLink(w,cls){
  const link=demoFor(w.id);
@@ -60,8 +157,7 @@ function renderDemoShelf(){
  return folioNav()+'<h2 id="heading">'+t('在线体验','Playground')+'</h2><div class="trial-links"><a href="#studio" data-jump="studio">'+t('工具与角色演示','Studio demos')+' ↓</a></div><p class="demo-intro">'+t('点击封面读案例，或通过下方链接直接体验。','Pick a cover to read the story, or open the live project.')+'</p><div class="demo-shelf">'+
  Object.keys(demoPosters).map(id=>{
   const w=localise(works.find(x=>x.id===id));
-  const [num,zh,en]=demoPosters[id];
-  return '<div class="demo-tile"><button type="button" class="demo-cover" data-case="'+id+'"><span class="demo-art" data-demo="'+id+'">'+demoArt(id)+'</span>'+zoneTag(id)+'<small>'+num+' / '+t('项目预览','PROJECT PREVIEW')+'</small><strong>'+w.title+'</strong><span class="demo-hook">'+t(zh,en)+'</span></button>'+liveLink(w,'demo-link')+'</div>';
+  return '<div class="demo-tile"><button type="button" class="demo-cover" data-case="'+id+'"><span class="demo-art" data-demo="'+id+'">'+demoArt(id)+'</span>'+zoneTag(id)+'<small>'+t('读案例','Read case')+'　↗</small></button>'+liveLink(w,'demo-link')+'</div>';
  }).join('')+'</div>'+projectShelf(true);
 }
 const graphemes=text=>typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(lang,{granularity:'grapheme'}).segment(text)].map(x=>x.segment):Array.from(text);
@@ -140,29 +236,29 @@ const zones=[
 ];
 const zoneOf=new Map(zones.flatMap(zone=>zone.groups.flatMap(group=>group.ids.map(id=>[id,zone]))));
 const zoneById=id=>zones.find(zone=>zone.id===id);
-// id, bearing, vertical wall position, width, aspect, emphasis, file, angular half-span
+// id, bearing, vertical wall position, width, emphasis, angular half-span
 const frames=[
- ['insightloop',-99,29,32,1.73,2,undefined,12.4],
- ['yunshiji',-86,67,19,.71,1,undefined,7.4],
- ['yuti',-67,35,20,1.575,2,undefined,8.0],
- ['inspiration',-45,25,29,1.575,2,undefined,10.6],
- ['places',-22,23,26,1.575,1,undefined,10.5],
- ['house',-62,67,24,1.72,1,undefined,9.0],
- ['coverlab',-37,71,18,1.575,1,undefined,7.4],
- ['courier',-13,74,17,1.59,0,undefined,7.5],
- ['piano',9,72,28,1.76,2,undefined,10.6],
- ['treegift',31,63,18,1.69,1,undefined,8.1],
- ['luozi',25,35,19,1.5,1,'luozi.png',7.7],
- ['biskery',2,23,27,1.71,2,undefined,10.4],
- ['fusion',44,23,29,2048/1325,1,'fusion-hero-selected.png',9.0],
- ['didi',65,28,31,1.34,2,undefined,10.3],
- ['zeekr',86,36,20,1.62,1,undefined,8.0],
- ['wuyou',104,21,18,1.74,1,undefined,7.6],
- ['xingyao',55,73,16,.86,0,undefined,6.9],
- ['rush',79,66,26,1.65,2,undefined,10.7],
- ['media',105,72,14,.73,0,undefined,6.5],
- ['visual',124,70,19,1.58,1,undefined,8.5],
- ['lily',125,29,17,1.54,1,undefined,7.5]
+ ['insightloop',-99,29,32,2,12.4],
+ ['yunshiji',-86,67,19,1,7.4],
+ ['yuti',-67,35,20,2,8.0],
+ ['inspiration',-45,25,29,2,10.6],
+ ['places',-22,23,26,1,10.5],
+ ['house',-62,67,24,1,9.0],
+ ['coverlab',-37,71,18,1,7.4],
+ ['courier',-13,74,17,0,7.5],
+ ['piano',9,72,28,2,10.6],
+ ['treegift',31,63,18,1,8.1],
+ ['luozi',25,35,19,1,7.7],
+ ['biskery',2,23,27,2,10.4],
+ ['fusion',44,23,29,1,9.0],
+ ['didi',65,28,31,2,10.3],
+ ['zeekr',86,36,20,1,8.0],
+ ['wuyou',104,21,18,1,7.6],
+ ['xingyao',55,73,16,0,6.9],
+ ['rush',79,66,26,2,10.7],
+ ['media',105,72,14,0,6.5],
+ ['visual',124,70,19,1,8.5],
+ ['lily',125,29,17,1,7.5]
 ];
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const trail=$('#cursor-trail'), letters=trail.firstElementChild;
@@ -301,7 +397,7 @@ function syncGalleryZone(force=false){
   else button.removeAttribute('aria-current');
  }
 }
-for(const [id,bearing,lane,width,aspect,depth,file,span] of frames){
+for(const [id,bearing,lane,width,depth,span] of frames){
  const el=document.createElement(id?'button':'div');
  el.className=id?'frame':'memory-plane';
  if(id){
@@ -310,11 +406,8 @@ for(const [id,bearing,lane,width,aspect,depth,file,span] of frames){
   el.classList.toggle('demo-frame',Boolean(demoFor(id)));
  }
  else el.setAttribute('aria-hidden','true');
- const art=textOnly(id)?'<span class="campus-titleplate" aria-hidden="true"><small></small><b></b><i>→</i></span>':'<img alt="" draggable="false" decoding="async"><span class="media-recovery" aria-hidden="true"></span>';
- if(textOnly(id))el.classList.add('text-project');
- const fileName=file||(id==='yunshiji'?'yunshiji.png':cover(id));
-
- el.innerHTML=art+(id?'<span class="frame-caption"></span><small class="frame-zone" aria-hidden="true">'+zoneOf.get(id).num+'</small>':'');
+ const fileName=cover(id);
+ el.innerHTML='<img alt="" draggable="false" decoding="async"><span class="media-recovery" aria-hidden="true"></span><small class="frame-zone" aria-hidden="true">'+zoneOf.get(id).num+'</small>';
  el.style.setProperty('--delay',(.24+Math.abs(bearing%30)*.022+Math.max(0,depth)*.07)+'s');
  el.style.setProperty('--card-light',depth<0?.31:.45+depth*.12);
  if(id)el.onclick=e=>{
@@ -326,12 +419,12 @@ for(const [id,bearing,lane,width,aspect,depth,file,span] of frames){
  };
  const img=el.querySelector('img');
  el.dataset.art=fileName;
- el.dataset.fit=['fusion','insightloop','luozi','yunshiji','piano','house','didi'].includes(id)?'contain':'cover';
+ el.dataset.fit='contain';
  el.style.setProperty('--card-light',depth<0?.36:['fusion','insightloop','didi','wuyou'].includes(id)?.77:.78+depth*.045);
  const n=panels.length+1, scramble=Math.sin(n*12.731);
  const entryAngles={insightloop:-23,yunshiji:-26,biskery:4,fusion:14,yuti:-12,inspiration:2};
  const scatter={angle:entryAngles[id]??Math.sin(n*7.37)*21,lane:Math.cos(n*5.13)*33,tilt:scramble*17,scale:Math.cos(n*4.22)*.27};
- panels.push({id,el,img,file:fileName,bearing,lane,width,aspect,depth,span,scatter,loaded:false});
+ panels.push({id,el,img,file:fileName,bearing,lane,width,aspect:16/9,depth,span,scatter,loaded:false});
 
  scene.append(el);
 }
@@ -383,18 +476,12 @@ function assignImage(part,visible){
  if(part.loaded||!visible||!part.img)return;
  part.loaded=true;
  const img=part.img;
-
- img.addEventListener('load',()=>part.el.classList.add('media-ready'),{once:true});
- const original=src(part.file);
- img.onerror=()=>{
-  if(img.getAttribute('src')!==original){img.src=original;return;}
-  part.el.classList.add('media-failed');
+ img.onload=()=>{
+  part.el.classList.remove('media-failed');
+  part.el.classList.add('media-ready');
  };
- const small=thumbs[part.file]||'art/preview/'+part.file.replace(/\.(png|jpg)$/i,'')+'.jpg';
- part.full=part.id==='fusion'||part.id==='luozi';
- img.src=part.full?original:small;
-
-
+ img.onerror=()=>part.el.classList.add('media-failed');
+ img.src=src(part.file);
 }
 function paintOrbit(){
  const w=scene.clientWidth||innerWidth,h=scene.clientHeight||innerHeight;
@@ -409,8 +496,7 @@ function paintOrbit(){
   const projectionF=f*(flight?.zoom??1);
   const x=radius*sn, y=((item.lane+(flight?.lane??0))/100-.5)*h*radius/f*(narrow?.86:1), z=radius*cs;
   const cy=y*orbit-z*lift, cz=y*lift+z*orbit;
-  // Angular gutter is 3.4 degrees; height is capped so tall art has its
-  // own wall space, preserving its aspect ratio instead of cropping it.
+  // Cap each plate by both the available angular gap and the row height.
   const maxWidth=2*radius*Math.tan(item.span*(narrow?.86:1)*deg);
   const verticalCap=h*radius/f*(narrow?(h<500?.18:.24):.23)*item.aspect;
   const worldW=Math.min(item.width*w*(narrow?2.54:1)/100,maxWidth,verticalCap)*(flight?.stretch??1);
@@ -530,12 +616,6 @@ function setLit(frame){
  $('#directory').classList.toggle('behind-credit',!!frame);
  if(!frame)return;
  frame.classList.add('in-focus');
- const part=panels.find(p=>p.el===frame);
- if(part?.img&&!part.full&&!lightweight.matches&&!navigator.connection?.saveData){
-  part.full=true;
-  const high=new Image();high.src=src(part.file);
-  high.decode().then(()=>{if(part.el.isConnected)part.img.src=high.src;},()=>{});
- }
  const work=localise(works.find(x=>x.id===frame.dataset.id));
  typeLine(credit.querySelector('strong'),work.title);
  typeLine(credit.querySelector(':scope > span'),work.tagline);
@@ -831,18 +911,11 @@ function showIndexPeek(row){
  const ticket=++previewSerial,image=new Image();
  const current=aside.querySelector('img');
  const file=cover(w.id);
- aside.classList.toggle('text-preview',textOnly(w.id));
- if(textOnly(w.id)){
-  current.removeAttribute('src');
-  aside.querySelector('strong').textContent=localise(w).title;
-  aside.querySelector('small').textContent=localise(w).tagline;
-  aside.classList.add('is-on');
-  return;
- }
  const show=()=>{
   if(ticket!==previewSerial||!aside.isConnected)return;
   current.src=image.src;
-  current.style.objectFit=['fusion','house'].includes(w.id)?'contain':'cover';
+  current.style.objectFit='contain';
+  current.alt=plateLabel(w.id);
   aside.querySelector('strong').textContent=localise(w).title;
   aside.querySelector('small').textContent=localise(w).tagline;
   aside.classList.add('is-on');
@@ -926,8 +999,12 @@ dialog.addEventListener('close',()=>{
 });
 const viewer=$('#viewer');
 function detail(id,from){go(id,{from,replace:validCases.has(getRoute())})}
+function albumFor(id){
+ const photoset=photos[id]||[];
+ return !plateCopy[id]||evidenceFilms[id]?.length||id==='fusion'?photoset:[[cover(id),...plateCopy[id]],...photoset];
+}
 function controls(expanded){
- const count=photos[page].length;
+ const count=albumFor(page).length;
  const arrows=count>1;
  return '<div class="photo-info"><span class="caption" '+(expanded?'id="viewName"':'')+' aria-live="polite"></span>'+
  (arrows?'<small class="position"></small>':'')+'</div>'+
@@ -935,7 +1012,7 @@ function controls(expanded){
  (expanded?'':'<button class="expand">'+t('放大','Expand')+' ↗</button>');
 }
 function refreshPhotos(){
- const group=photos[page];
+ const group=albumFor(page);
  const [file,zh,en]=group[photoIndex];
  const label=t(zh,en);
  for(const container of [$('.album'),viewer.open?viewer:null]){
@@ -950,7 +1027,7 @@ function refreshPhotos(){
  }
 }
 function changePhoto(step){
- const count=photos[page].length;
+ const count=albumFor(page).length;
  photoIndex=(photoIndex+step+count)%count;
  if(viewer.open)setZoom(false);
  refreshPhotos();
@@ -984,7 +1061,15 @@ viewer.onclose=()=>{
  if(dialog.open)dialog.querySelector('.photo')?.focus({preventScroll:true});
 };
 document.addEventListener('keydown',e=>{
- if(!dialog.open||!photos[page]||photos[page].length<2||e.ctrlKey||e.altKey||e.metaKey||(!viewer.open&&!e.target.closest?.('.album')))return;
+ const pin=e.target.closest?.('[data-stop]');
+ if(pin&&['ArrowRight','ArrowLeft','ArrowUp','ArrowDown','Home','End'].includes(e.key)){
+  const i=Number(pin.dataset.stop);
+  const next={ArrowRight:(i+1)%6,ArrowLeft:(i+5)%6,ArrowUp:(i+3)%6,ArrowDown:(i+3)%6,Home:0,End:5}[e.key];
+  const root=pin.closest('.atlas');
+  e.preventDefault();travelTo(next,root);
+  root.querySelector('[data-stop="'+next+'"]').focus({preventScroll:true});return;
+ }
+ if(!dialog.open||!photos[page]||albumFor(page).length<2||e.ctrlKey||e.altKey||e.metaKey||(!viewer.open&&!e.target.closest?.('.album')))return;
  if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
   e.preventDefault();
   changePhoto(e.key==='ArrowRight'?1:-1);
@@ -1001,7 +1086,6 @@ const roleViews={
  lab:new Set(['insightloop','biskery','house','piano','luozi','wuyou']),
  marketing:new Set(['inspiration','coverlab','lily','yuti','biskery','fusion','didi','zeekr','xingyao','rush','luozi','media','visual'])
 };
-const companyMarks={didi:'logo-didi.png',zeekr:'logo-zeekr.png',wuyou:'logo-joymedia.png',xingyao:'logo-jewel.png',rush:'logo-rush.png'};
 const zoneTag=id=>{
  const g=zoneOf.get(id);
  return g?'<span class="zone-tag" style="--zone-tint:'+g.tint+'">'+g.num+' · '+t(g.zh,g.en)+'</span>':'';
@@ -1022,8 +1106,8 @@ function renderIndex(){
     const heading=group.zh?'<h4 class="zone-subgroup">'+t(group.zh,group.en)+'</h4>':'';
     return heading+group.works.map(localise).map(w=>{
      counter++;
-     const mark=companyMarks[w.id], thumb=mark||(!textOnly(w.id)&&cover(w.id));
-     return '<button class="row'+(mark?' company-row':'')+'" data-id="'+w.id+'"><small>'+String(counter).padStart(2,'0')+'</small>'+(thumb?'<span class="index-thumb"><img loading="lazy" alt="" src="'+src(thumb)+'"></span>':'')+'<span class="index-copy"><strong lang="'+(/[\u3400-\u9fff]/.test(w.title)?document.documentElement.lang:'en')+'">'+w.title+'</strong><span>'+w.tagline+'</span></span><small class="index-role">'+w.role+'　→</small></button>';
+     const thumb=cover(w.id);
+     return '<button class="row" data-id="'+w.id+'"><small>'+String(counter).padStart(2,'0')+'</small><span class="index-thumb"><img loading="lazy" width="1280" height="720" alt="" src="'+src(thumb)+'"></span><span class="index-copy"><strong lang="'+(/[\u3400-\u9fff]/.test(w.title)?document.documentElement.lang:'en')+'">'+w.title+'</strong><span>'+w.tagline+'</span></span><small class="index-role">'+w.role+'　→</small></button>';
     }).join('');
    }).join('')+(zone.id==='lab'?'<a class="studio-path" href="'+routePath('demos')+'">'+t('查看工具与角色演示','View studio demos')+' →</a>':'')+'</section>';
  }).join('');
@@ -1085,20 +1169,13 @@ function flushFilms(){
  objectVideos.clear();
 }
 function renderXingyaoCover(){
- const cards=[
-  ['xingyao-hammer-poster.jpg','IP PRODUCT','02','破窗器','Window breaker'],
-  ['xingyao-seat-poster.jpg','PRODUCT VIDEO','03','车载坐垫','Car seat cushion'],
-  ['xingyao-fire-poster.jpg','SAFETY EDIT','01','灭火器','Fire extinguisher']
- ];
- return '<div class="xingyao-cover" role="group" aria-label="'+t('星耀集团电商视频案例封面','Xingyao Group e-commerce film case cover')+'">'+
-  '<div class="xingyao-cover-copy"><span class="xingyao-cover-brand"><i aria-hidden="true"></i>XINGYAO GROUP</span><p class="xingyao-cover-title">'+t('把安全用品<br>拍给日常','Safety in<br>everyday life')+'</p><span class="xingyao-cover-sub">'+t('电商短视频作品选','Selected e-commerce films')+'</span><span class="xingyao-cover-index" aria-hidden="true">VOL. 03　/　FILM SERIES</span></div>'+
-  '<div class="xingyao-cover-cards" aria-hidden="true">'+cards.map(([poster,kind,num,zh,en])=>'<div class="xingyao-cover-card"><span class="xingyao-cover-card-meta"><b>'+num+'</b>'+kind+'</span><img src="'+src(poster)+'" alt=""><span class="xingyao-cover-card-title">'+t(zh,en)+'</span></div>').join('')+'</div></div>';
+ return '<img class="product-plate" width="1280" height="720" src="'+src(cover('xingyao'))+'" alt="'+plateLabel('xingyao')+'">';
 }
-function renderFilmFigures(id){
- const films=evidenceFilms[id];
+function renderFilmFigures(project){
+ const films=evidenceFilms[project];
  if(!films?.length)return '';
  return films.map(([id,poster,zh,en],n)=>
- '<figure class="film" data-reveal data-film="'+id+'"><div class="film-player"><video controls playsinline preload="none" poster="'+src(poster)+'" '+(sourceVideo[id]?'':'src="'+filmURL(id)+'"')+' aria-label="'+t(zh,en)+'"></video><button type="button" class="film-play" aria-label="'+t('播放 ','Play ')+t(zh,en)+'"><span aria-hidden="true">▶</span>'+(id==='piano-gameplay'?t('播放试玩录像','Play gameplay'):id.endsWith('-tour')||id==='lily-motion'?t('播放演示','Play demo'):t('播放成片','Play film'))+'</button></div><figcaption><small>0'+(n+1)+'</small><span>'+t(zh,en)+'</span><a href="'+(sourceVideo[id]?'#film-'+id:filmURL(id))+'" target="_blank" rel="noopener" '+(sourceVideo[id]?'data-film-export="'+id+'"':'')+'>'+t('单独打开','Open film')+' ↗</a><span class="film-status" role="status"></span></figcaption></figure>').join('');
+ '<figure class="film" data-reveal data-film="'+id+'"><div class="film-player"><video controls playsinline preload="none" poster="'+src(cover(project==='xingyao'?id:project))+'" '+(sourceVideo[id]?'':'src="'+filmURL(id)+'"')+' aria-label="'+t(zh,en)+'"></video><button type="button" class="film-play" aria-label="'+t('播放 ','Play ')+t(zh,en)+'"><span aria-hidden="true">▶</span>'+(id==='piano-gameplay'?t('播放试玩录像','Play gameplay'):id.endsWith('-tour')||id==='lily-motion'?t('播放演示','Play demo'):t('播放成片','Play film'))+'</button></div><figcaption><small>0'+(n+1)+'</small><span>'+t(zh,en)+'</span><a href="'+(sourceVideo[id]?'#film-'+id:filmURL(id))+'" target="_blank" rel="noopener" '+(sourceVideo[id]?'data-film-export="'+id+'"':'')+'>'+t('单独打开','Open film')+' ↗</a><span class="film-status" role="status"></span></figcaption></figure>').join('');
 }
 function renderEvidence(id){
  if(!evidenceFilms[id]?.length)return '';
@@ -1110,7 +1187,7 @@ function renderAlbum(){
 function renderStrategyMedia(w){
  // Keep the live recording and supporting stills as one coherent exhibit:
  // watch the interaction first, then examine the evidence at your own pace.
- return '<section class="case-strategy" aria-labelledby="strategy-heading"><div class="strategy-heading"><small>'+t('项目策略 / 体验','STRATEGY / EXPERIENCE')+'</small><h2 id="strategy-heading">'+(w.id==='lily'?t('角色设计与动作演示','Character design & motion'):t('产品策略与体验','Product strategy & experience'))+'</h2></div><div class="strategy-media">'+renderFilmFigures(w.id)+'<div class="strategy-stills"><h3>'+t('项目界面与关键步骤','Project screens & key steps')+'</h3>'+renderAlbum()+'</div></div>'+renderCaseNarrative(w)+'</section>';
+ return '<section class="case-strategy" aria-labelledby="strategy-heading"><div class="strategy-heading"><small>'+t('项目策略 / 体验','STRATEGY / EXPERIENCE')+'</small><h2 id="strategy-heading">'+(w.id==='lily'?t('角色设计与动作演示','Character design & motion'):t('产品策略与体验','Product strategy & experience'))+'</h2></div><div class="strategy-media">'+renderFilmFigures(w.id)+'<div class="strategy-stills"><h3>'+(w.id==='lily'?t('毛毡与像素动作表','Felt and pixel gesture sheets'):t('项目界面与关键步骤','Project screens & key steps'))+'</h3>'+renderAlbum()+'</div></div>'+(w.id==='lily'?lilyShow():'')+renderCaseNarrative(w)+'</section>';
 }
 function renderCaseNarrative(w){
  return (w.id==='insightloop'?renderLoopTrial()+renderCaseStar(w.star)+loopWorkflow():w.story?.length?renderStoryOverview(w.story):w.star?.length?renderCaseStar(w.star):w.body.map(line=>'<p>'+line+'</p>').join(''))+(w.id==='house'?renderHouseInstall():w.id==='didi'?renderDidiReview():'')+renderCaseSteps(w.id)+(w.id==='insightloop'?loopChecks():'')+reflection(w.id);
@@ -1129,22 +1206,30 @@ function activateEvidence(article){
  for(const img of article.querySelectorAll('img'))img.addEventListener('error',()=>img.parentElement.classList.add('media-failed'),{once:true});
  for(const video of article.querySelectorAll('video')){
   const film=video.closest('.film'), status=film.querySelector('.film-status'), play=film.querySelector('.film-play');
+  video.controls=false;
+  video.addEventListener('click',()=>{if(!video.controls)play.click();});
   play.onclick=()=>{
+   video.controls=true;
    film.classList.remove('media-failed');
    if(!video.hasAttribute('src'))video.src=filmURL(film.dataset.film);
    status.textContent='';
-   video.play().catch(()=>{if(film.isConnected){film.classList.add('media-failed');status.textContent=t('无法播放，请用「单独打开」重试。','Playback failed. Try Open film.');}});
+   video.play().catch(()=>{if(film.isConnected){video.controls=false;film.classList.add('media-failed');status.textContent=t('无法播放，请用「单独打开」重试。','Playback failed. Try Open film.');}});
   };
-  video.addEventListener('playing',()=>{film.classList.add('is-playing');status.textContent='';});
+  video.addEventListener('playing',()=>{video.controls=true;film.classList.add('is-playing');status.textContent='';});
   video.addEventListener('play',()=>article.querySelectorAll('video').forEach(other=>{if(other!==video)other.pause();}));
+  video.addEventListener('ended',()=>{
+   film.classList.remove('is-playing');
+   video.controls=false;
+   video.load();
+  });
   video.addEventListener('waiting',()=>{if(!video.paused)status.textContent=t('正在缓冲','Buffering');});
-  video.addEventListener('error',()=>{film.classList.remove('is-playing');film.classList.add('media-failed');status.textContent=t('无法播放，请用「单独打开」重试。','Playback failed. Try Open film.');});
+  video.addEventListener('error',()=>{video.controls=false;film.classList.remove('is-playing');film.classList.add('media-failed');status.textContent=t('无法播放，请用「单独打开」重试。','Playback failed. Try Open film.');});
  }
 
 }
 function renderFusionWebsite(w){
  const url=demoFor(w.id).url, label=t('打开 FUSION 小组网站','Open the FUSION team website');
- return '<a class="fusion-site-preview" href="'+url+'" target="_blank" rel="noopener noreferrer"><img src="'+src(cover(w.id))+'" alt=""><span><strong>'+label+'</strong><b aria-hidden="true">↗</b></span></a>';
+ return '<a class="fusion-site-preview" href="'+url+'" target="_blank" rel="noopener noreferrer"><img src="'+src(cover(w.id))+'" alt="'+plateLabel(w.id)+'"><span><strong>'+label+'</strong><b aria-hidden="true">↗</b></span></a>';
 }
 function renderPage(){
  const article=$('article');
@@ -1176,7 +1261,8 @@ function renderPage(){
     return '<p>'+course.title+'<br>'+course.role+'<br><small>'+e.time+'</small></p>';
    }).join('');
   article.insertAdjacentHTML('beforeend',skillMap(false));
-  $('.bio-name').append($('#replay svg').cloneNode(true),$('#lamb svg').cloneNode(true));
+  $('.bio-name').append($('#replay svg').cloneNode(true));
+  $('.bio-name').insertAdjacentHTML('beforeend','<a class="guide-friend" href="'+routePath('lily')+'" aria-label="'+t('和小羊打招呼','Meet Lily the Lamb')+'"><img data-pose="hello" src="'+guideSrc('hello')+'" alt="" width="96" height="96"></a>');
  } else if(page==='resume'){
   const campus=localise(works.find(w=>w.id==='media'));
   const shown=['didi','zeekr','wuyou','xingyao','rush'].map(id=>localise(works.find(w=>w.id===id)));
@@ -1366,6 +1452,7 @@ function renderNextCase(id){
  return '<button type="button" class="next-case" data-next="'+next.id+'"><span><small>'+t('下一项目','NEXT PROJECT')+'</small><strong>'+localise(next).title+'</strong></span><span aria-hidden="true">→</span></button>';
 }
 $('article').onclick=e=>{
+ if(guideAction(e))return;
  const zoom=e.target.closest('.cv-zoom');
  if(zoom){
   const large=zoom.getAttribute('aria-pressed')!=='true';
@@ -1387,7 +1474,7 @@ $('article').onclick=e=>{
   e.preventDefault();const suffix=anchor.hash.split('/').at(-1);
   const view=Object.keys(routes).find(k=>routes[k]===suffix)||suffix;
   if(view===page)return;
-  if(validCases.has(view))caseOrigin={view:page,top:dialog.scrollTop,id:view,ids:anchor.hasAttribute('data-feature')?selections:anchor.dataset.shelf?recentProjects.filter(c=>anchor.dataset.shelf==='recent'||!demoFor(c.id)).map(c=>c.id):[],expanded:!!$('.skill-map')?.open,link:1+[...panelArticle.querySelectorAll('a')].indexOf(anchor)};
+  if(validCases.has(view))caseOrigin={view:page,top:dialog.scrollTop,id:view,ids:anchor.hasAttribute('data-atlas-link')?stops[currentStop].ids:anchor.hasAttribute('data-feature')?selections:anchor.dataset.shelf?recentProjects.filter(c=>anchor.dataset.shelf==='recent'||!demoFor(c.id)).map(c=>c.id):[],expanded:!!$('.skill-map')?.open,link:1+[...panelArticle.querySelectorAll('a')].indexOf(anchor)};
   go(view);
   if(anchor.classList.contains('studio-path')){
    const studio=$('#studio');
@@ -1476,15 +1563,14 @@ function renderLanguage(){
  $('#arrival-role').textContent=t('AI 产品运营 / 品牌营销','AI PRODUCT OPERATIONS / BRAND MARKETING');
  $('#close').textContent=t('关闭　×','Close　×');
  updateSoundLabel();
- for(const frame of document.querySelectorAll('.frame')){
-  const title=localise(works.find(w=>w.id===frame.dataset.id)).title, g=zoneOf.get(frame.dataset.id);
-  frame.setAttribute('aria-label',title+' · '+t(g.zh,g.en));
-  frame.querySelector('.frame-caption').textContent=title;
-  const plate=frame.querySelector('.campus-titleplate');
-  if(plate){
-   plate.querySelector('small').textContent=t('校园经历','CAMPUS EXPERIENCE');
-   plate.querySelector('b').textContent=title;
-  }else frame.querySelector('.media-recovery').textContent=title;
+ for(const item of panels){
+  const g=zoneOf.get(item.id);
+  item.el.setAttribute('aria-label',plateLabel(item.id)+' · '+t(g.zh,g.en));
+  item.el.querySelector('.media-recovery').textContent=plateLabel(item.id);
+  const file=cover(item.id);
+  if(item.file===file)continue;
+  item.el.dataset.art=item.file=file;
+  if(item.loaded)item.img.src=src(file);
  }
  if(dialog.open){
   const top=dialog.scrollTop, expanded=$('.skill-map')?.open;

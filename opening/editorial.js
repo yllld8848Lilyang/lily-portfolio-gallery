@@ -81,22 +81,119 @@ function featuredWork(){
  ];
  return folioNav()+'<div class="edition"><h1 id="heading">'+t('精选作品','Featured Work')+'</h1><div class="index-shortcuts"><a href="#recent" data-jump="recent">'+t('近期作品','Recent work')+' ↓</a><a href="#catalogue" data-jump="catalogue">'+t('全部作品','All work')+' ↓</a></div></div>'+
  '<div class="picks">'+selections.map((id,i)=>{
-  const w=localise(works.find(x=>x.id===id));
-  return '<a class="pick" href="'+routePath(id)+'" data-feature="'+id+'"><picture class="still">'+(id==='zeekr'?'<source media="(max-width:780px)" srcset="'+src('lynk.jpg')+'">':'')+'<img src="'+src(cover(id))+'" alt=""></picture>'+zoneTag(id)+'<small>0'+(i+1)+'　/　'+picks[i][0]+'</small><strong>'+w.title+' <i aria-hidden="true">↗</i></strong><span>'+picks[i][1]+'</span></a>';
+  return '<a class="pick" href="'+routePath(id)+'" data-feature="'+id+'"><picture class="still"><img src="'+src(cover(id))+'" alt="'+plateLabel(id)+'" width="1280" height="720"></picture>'+zoneTag(id)+'<span>'+picks[i][1]+'</span></a>';
  }).join('')+'</div>'+skillMap(true);
 }
+// The same six skills are available in the work index and in About.
+const guideAssets={};
+const guideURL=stem=>guideAssets[stem]||'art/guide/'+stem+'.webp';
+const stops=[
+ {name:['AI 产品运营','AI product operations'],label:['产品运营','Product'],place:['反馈邮局','Feedback Post Office'],x:18,y:38,pose:'look',
+ text:['编导和剪辑说「等太久」，可能卡在处理速度，也可能卡在排队。我用 InsightLoop 整理问卷，回看反馈原文，再把需要分开验证的问题交给小U产品团队。','When editors said they were waiting too long, I checked whether processing or queuing caused the delay. I used InsightLoop to review the survey responses and sent the Xiao U team two distinct questions to investigate.'],ids:['insightloop','wuyou','yunshiji']},
+ {name:['用户增长','User growth'],label:['用户增长','Growth'],place:['增长温室','Growth Greenhouse'],x:50,y:37,pose:'jump',
+ text:['极氪车主活动有 266 人报名，78 人到场。我把招募、报名和签到分开看，找出下次活动最值得跟进的环节。','At ZEEKR, 266 people signed up and 78 checked in. I separated recruitment, registration and attendance to see where follow-up could help most.'],ids:['zeekr','didi','rush']},
+ {name:['品牌与内容','Brand and content'],label:['品牌内容','Brand'],place:['故事烘焙坊','Story Bakery'],x:82.5,y:39,pose:'heart',
+ text:['给利兹的 The Biskery 拍片时，我让同一张合照先出现在手机里，再出现在饼干上。两次露面，就把定制礼物和想家的心情连起来了。','For The Biskery in Leeds I showed a family photo on a phone, then on a biscuit. Repeating the image linked a personalised gift to missing home.'],ids:['biskery','fusion','inspiration']},
+ {name:['团队管理','Team leadership'],label:['团队管理','Leadership'],place:['校园编辑部','Campus Newsroom'],x:18,y:81,pose:'hello',
+ text:['担任校青年融媒体中心主任时，我统筹四个部门的内容协作，带成员练脚本、看数据，让一次活动从选题走到发布和复盘。','As Director of the University Youth Media Centre, I coordinated four teams. I coached members on writing scripts and reviewing data, from the first pitch to the post-publication review.'],ids:['media']},
+ {name:['独立开发','Independent builds'],label:['独立开发','Tools'],place:['创作工坊','Maker Workshop'],x:50,y:82,pose:'build',
+ text:['做旅行攻略时，我得来回找参考镜头、改脚本、排封面。UTi 帮我留下拍法和分镜，小羊封面机让我在同一张画布上调整人像、标题和贴纸。','Travel guides meant looking up reference shots, rewriting scripts and designing covers. I built UTi to keep filming techniques and shot lists together, and Lily Cover Studio to arrange type, stickers and portraits.'],ids:['yuti','coverlab','places','house']},
+ {name:['影像创作','Visual storytelling'],label:['影像创作','Film'],place:['小羊放映室','Lily’s Cinema'],x:82,y:81,pose:'photo',
+ text:['做短片时，我会先确定观众该看见的动作，再安排镜头和转场。从电商教程到角色动画，我都用这个方法检查画面能不能把故事讲明白。','I start by choosing the action the viewer needs to see, then plan the shots and transitions around it. I use that test for product tutorials, illustrated stories and character animation.'],ids:['visual','luozi','xingyao','lily']}
+];
+let currentStop=0,guideMotion=true;
+function guideSrc(pose){
+ return guideURL(pose+(quiet()||lightweight.matches||!guideMotion?'-still':''));
+}
+function stopNote(i){
+ const d=stops[i];
+ return '<div class="atlas-count">0'+(i+1)+' / 06　·　'+t(...d.place)+'</div><h3>'+t(...d.name)+'</h3><p>'+t(...d.text)+'</p><div class="atlas-links">'+d.ids.map(id=>{
+  const entry=works.find(w=>w.id===id);
+  return '<a href="'+routePath(id)+'" data-atlas-link>'+localise(entry).title+' <span aria-hidden="true">↗</span></a>';
+ }).join('')+'</div>';
+}
+function stopPos(i){
+ const s=stops[i];
+ return [s.x+(i%3===2?-9:9),s.y-2];
+}
+function guideToggle(){
+ if(quiet()||lightweight.matches)return '';
+ return '<button class="guide-toggle" type="button" data-guide-toggle aria-pressed="'+guideMotion+'">'+(guideMotion?t('暂停动效','Pause motion'):t('开启动效','Play motion'))+'</button>';
+}
 function skillMap(fold){
- const skills=[
-  ['AI 产品运营','AI product operations','用问卷和访谈收集反馈，拆分需求交给产品团队，改版后再回访。','I analyse surveys and interviews, pass requests to the product team and follow up after releases.',['wuyou','insightloop']],
-  ['用户增长','User growth','把活动参与、功能使用和后续复访分开看，找到用户在哪一步离开。','I separate participation, feature adoption and return visits to see where people drop out.',['didi','zeekr','rush']],
-  ['品牌与内容','Brand & content','从商户最想让顾客记住的细节出发，选择实拍或 AI 叙事。','I choose live action or AI storytelling around what customers should remember.',['biskery','fusion']],
-  ['团队管理','Team leadership','统筹四个部门的内容协作，带成员练习脚本写作和数据分析。','I coordinated four teams and coached contributors in scriptwriting and data analysis.',['media']],
-  ['独立开发','Independent builds','从自己的使用习惯出发，做出可以直接在浏览器里试用的工具。','I turn everyday habits into working browser tools.',['house','piano']],
-  ['影像创作','Visual storytelling','用角色参考、镜头衔接和剪辑节奏保持故事连贯。','I use character references, matching shots and pacing to keep a story coherent.',['luozi','visual']]
- ];
- const body='<div class="skill-rows">'+skills.map(([a,b,c,d,ids])=>'<div><h3>'+t(a,b)+'</h3><p>'+t(c,d)+'</p><span>'+ids.map(id=>'<a href="'+routePath(id)+'">'+localise(works.find(w=>w.id===id)).title+' ↗</a>').join('')+'</span></div>').join('')+'</div>';
- const heading=t('能力地图','Skills in practice');
- return fold?'<details class="skill-map"><summary>'+heading+' <small>'+t('从能力找案例','Browse by skill')+'</small></summary>'+body+'</details>':'<div class="field"><h2>'+heading+'</h2>'+body+'</div>';
+ const s=stops[currentStop],[x,y]=stopPos(currentStop),h=t('能力地图','Skills map');
+ const map='<div class="atlas"><div class="atlas-bar"><span>'+t('点选建筑，跟小羊去看相关作品。','Pick a building to explore the work inside.')+'</span>'+guideToggle()+'</div>'+
+ '<div class="atlas-layout"><div class="atlas-art" role="group" aria-label="'+h+'"><img class="atlas-paper" alt="" width="1536" height="1024" loading="lazy" src="'+guideURL('town')+'">'+
+ stops.map((d,i)=>'<button type="button" class="atlas-stop" data-stop="'+i+'" style="left:'+d.x+'%;top:'+d.y+'%" aria-pressed="'+(i===currentStop)+'" aria-label="'+t(...d.name)+' · '+t(...d.place)+'" aria-controls="atlas-note"><span>'+t(...d.label)+'</span></button>').join('')+
+ '<img class="atlas-lamb" aria-hidden="true" alt="" loading="lazy" data-pose="'+s.pose+'" src="'+guideSrc(s.pose)+'" style="left:'+x+'%;top:'+y+'%"></div>'+
+ '<div class="atlas-note" id="atlas-note" aria-live="polite" aria-atomic="true">'+stopNote(currentStop)+'</div></div></div>';
+ return fold?'<details class="skill-map"><summary>'+h+' <small>'+t('从能力找案例','Browse by skill')+'</small></summary>'+map+'</details>':'<div class="field bio-atlas" id="skills"><h2>'+h+'</h2>'+map+'</div>';
+}
+function travelTo(i,root){
+ const old=currentStop;
+ currentStop=i;
+ const stopsUI=root.querySelectorAll('[data-stop]');
+ for(const el of stopsUI)el.setAttribute('aria-pressed',String(Number(el.dataset.stop)===i));
+ const note=root.querySelector('.atlas-note');
+ note.innerHTML=stopNote(i);
+ const lamb=root.querySelector('.atlas-lamb');
+ const [x,y]=stopPos(i),[px,py]=stopPos(old);
+ lamb.dataset.pose=stops[i].pose;
+ const box=root.querySelector('.atlas-art');
+ const finish=()=>{lamb.src=guideSrc(lamb.dataset.pose);};
+ if(lamb.trip){lamb.trip.onfinish=null;lamb.trip.cancel();lamb.trip=null;}
+ lamb.style.left=x+'%';lamb.style.top=y+'%';
+ if(!guideMotion||quiet()||lightweight.matches||!lamb.animate||old===i||!box.clientWidth){finish();return;}
+ // Short trips follow the lanes between houses. Stop at the selected doorstep.
+ const waypoints=[[px,py]];
+ if(Math.abs(py-y)>22){
+  const lane=px<50?32:66;
+  waypoints.push([lane,py],[lane,56],[lane,y]);
+ }
+ waypoints.push([x,y]);
+ const frames=waypoints.map(([left,top])=>({left:left+'%',top:top+'%'}));
+ lamb.src=guideURL('walk');
+ lamb.trip=lamb.animate(frames,{duration:Math.min(1120,400+Math.hypot(x-px,y-py)*8),easing:'ease-in-out'});
+ lamb.trip.onfinish=()=>{lamb.trip=null;finish();};
+}
+const gestures=[
+ ['hello','打招呼','Wave'],['walk','走路','Walk'],['look','看这里','Point'],['idea','有灵感','Idea'],
+ ['build','敲电脑','Type'],['photo','拍照','Camera'],['jump','开心跳','Jump'],['heart','比心','Heart']
+];
+let gestureIndex=0;
+const inUse=[
+ ['winter','乌兰布统跨年攻略','A winter trip to Ulan Butong','把小羊放在肩膀旁，给雪地和人物留出空间。','A small shoulder companion leaves the landscape in view.'],
+ ['keys','圣诞钢琴树','Christmas Piano Tree','小羊在琴键旁探头，和手势一起引出玩法。','A small figure by the keys points to the gesture controls.'],
+ ['pip','星星邮差','The Star Courier','小羊抱着礼盒，呼应游戏里找回礼物的任务。','A gift in the lamb’s arms echoes the game’s mission.']
+];
+function lilyShow(){
+ const [pose,zh,en]=gestures[gestureIndex];
+ return '<div class="lily-live"><div class="lily-top"><h2>'+t('给小羊挑个动作','Pick a gesture')+'</h2>'+guideToggle()+'</div>'+
+ '<div class="pose-lab"><div class="pose-scene"><img loading="lazy" class="pose-preview" width="208" height="208" src="'+guideSrc(pose)+'" alt="'+t(zh,en)+'" data-pose="'+pose+'"></div>'+
+ '<div class="pose-keys" role="group" aria-label="'+t('小羊动作','Lily’s gestures')+'">'+gestures.map(([k,a,b],i)=>'<button type="button" data-gesture="'+i+'" aria-pressed="'+(i===gestureIndex)+'">'+t(a,b)+'</button>').join('')+'</div></div>'+
+ '<h2>'+t('小羊出现在我的笔记里','Lily in my posts')+'</h2><div class="lily-examples">'+inUse.map(([file,a,b,c,d])=>'<figure><a href="'+guideURL(file)+'" target="_blank" rel="noopener" aria-label="'+t('查看原图','Open image')+' · '+t(a,b)+'"><img loading="lazy" width="800" height="1067" src="'+guideURL(file)+'" alt="'+t(a,b)+'"></a><figcaption><strong>'+t(a,b)+'</strong>'+t(c,d)+'</figcaption></figure>').join('')+'</div></div>';
+}
+function guideAction(e){
+ const btn=e.target.closest('[data-stop],[data-guide-toggle],[data-gesture]');
+ if(!btn)return false;
+ if(btn.hasAttribute('data-stop'))travelTo(Number(btn.dataset.stop),btn.closest('.atlas'));
+ if(btn.hasAttribute('data-gesture')){
+  gestureIndex=Number(btn.dataset.gesture);
+  const group=btn.closest('.pose-lab'),img=group.querySelector('.pose-preview');
+  const [pose,zh,en]=gestures[gestureIndex];
+  img.dataset.pose=pose;img.src=guideSrc(pose);img.alt=t(zh,en);
+  for(const item of group.querySelectorAll('[data-gesture]'))item.setAttribute('aria-pressed',String(item===btn));
+ }
+ if(btn.hasAttribute('data-guide-toggle')){
+  guideMotion=!guideMotion;
+  btn.setAttribute('aria-pressed',String(guideMotion));
+  btn.textContent=guideMotion?t('暂停动效','Pause motion'):t('开启动效','Play motion');
+  for(const img of document.querySelectorAll('article [data-pose]')){
+    if(img.trip){img.trip.onfinish=null;img.trip.cancel();img.trip=null;}
+    img.src=guideSrc(img.dataset.pose);
+  }
+ }
+ return true;
 }
 function readNotes(){
  const essays=[
@@ -205,7 +302,7 @@ function renderContacts(){
   ['LinkedIn','Lily Yang','https://www.linkedin.com/in/lily-yang-98312b439/'],
   ['GitHub','yllld8848Lilyang','https://github.com/yllld8848Lilyang']
  ];
- return folioNav()+'<small>LILY YANG</small><h1 id="heading">'+t('联系','Contact')+'</h1><p>'+t('欢迎联系我，聊聊 AI 产品运营、内容运营和品牌营销的工作机会。','I’d love to hear about opportunities in AI product operations, content and brand marketing.')+'</p>'+
+ return folioNav()+'<small>LILY YANG</small><h1 id="heading">'+t('联系','Contact')+'<a class="guide-friend" href="'+routePath('lily')+'" aria-label="'+t('看看小羊的其他动作','See Lily’s other gestures')+'"><img data-pose="heart" src="'+guideSrc('heart')+'" alt="" width="96" height="96"></a></h1><p>' +t('欢迎联系我，聊聊 AI 产品运营、内容运营和品牌营销的工作机会。','I’d love to hear about opportunities in AI product operations, content and brand marketing.')+'</p>'+
  '<div class="contact-list">'+links.map(([name,label,url])=>'<a href="'+url+'"'+(url.startsWith('https:')?' target="_blank" rel="noopener noreferrer"':'')+'><small>'+name+'</small><span>'+label+'</span><i aria-hidden="true">↗</i></a>').join('')+
  '<div><small>'+t('微信','WeChat')+'</small><span>yllld8848</span><button type="button" id="copy-wechat">'+t('复制微信号','Copy ID')+'</button></div></div><p id="copy-status" role="status"></p><a class="primary-live" href="#/resume">'+t('查看简历','View CV')+' →</a>';
 }
@@ -351,7 +448,7 @@ function projectShelf(studio=false){
   const film=evidenceFilms[c.id]?.[0][0];
   const duration=filmDurations[film];
   const label=duration?'▶　'+Math.floor(duration/60)+':'+String(Math.round(duration%60)).padStart(2,'0'):demoFor(c.id)?t('可体验','LIVE'):t('界面预览','PREVIEW');
-  const img=thumbs[file]||'art/preview/'+file;
-  return '<a href="'+routePath(c.id)+'" class="shelf-card" data-shelf="'+shelf+'"><div class="shelf-art"><img alt="" loading="lazy" width="512" height="325" src="'+img+'"><small>'+label+'</small></div>'+zoneTag(c.id)+'<strong>'+title+'</strong><span>'+t(...c.teaser)+'</span></a>';
+  const img=src(file);
+  return '<a href="'+routePath(c.id)+'" class="shelf-card" data-shelf="'+shelf+'"><div class="shelf-art"><img alt="'+title+' · '+t(...c.role)+'" loading="lazy" width="1280" height="720"  src="'+img+'"></div><div class="plate-meta">'+zoneTag(c.id)+'<small>'+label+'　↗</small></div><span>'+t(...c.teaser)+'</span></a>';
  }).join('')+'</div></section>';
 }
