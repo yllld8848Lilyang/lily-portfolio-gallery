@@ -1360,3 +1360,58 @@ article .case-strategy{position:static;overflow:visible;margin:var(--space-6) 0 
 .case-strategy .strategy-stills .album .photo{max-height:65dvh}
 .case-strategy .strategy-stills .album .photo img{object-fit:contain;max-height:62dvh}
 @media(max-width:680px){.case-strategy .strategy-media{padding:10px;gap:12px}.case-strategy .strategy-heading h2{font-size:clamp(21px,6vw,32px)}}
+
+/* Curated salon: asymmetric works and quiet, luminous curatorial labels. */
+:root{
+ --gallery-brass:#d9c6a5;
+ --gallery-rail:#96806a;
+ --gallery-light:rgba(215,193,162,.075);
+ --gallery-sign-size:clamp(10px,.78vw,13px);
+ --gallery-sign-glimmer:8s;
+}
+body:not(.open) #gallery{visibility:visible;pointer-events:none}
+body:not(.open) #gallery :is(header,footer,#audio,#intro-again,#orbit-controls,#directory,#mobile-case,#arrival-note,#space-credit){visibility:hidden!important}
+body:not(.open) #frames.arc{opacity:.38;filter:blur(.6px)}
+body:not(.open) #entry{z-index:3;background:radial-gradient(ellipse at center,#000 0%,#000e 22%,#0005 61%,transparent 92%)}
+body:not(.open) main>.language{z-index:4}
+#gallery[data-phase=arrival] #frames.arc{animation:none!important}
+#frames.arc{background:radial-gradient(ellipse at var(--glow-x,50%) 43%,#19140f,#0b0908 62%,#020202 100%)}
+#frames.arc:before{content:"";position:absolute;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse at 18% 33%,var(--gallery-light),transparent 36%),radial-gradient(ellipse at 82% 32%,var(--gallery-light),transparent 38%),linear-gradient(180deg,transparent 83%,#85775e12 84%,#0008 100%)}
+#frames.arc .frame{border:1.5px solid #9b83674d;background:#141210;box-shadow:0 2px 3px #000e,0 8px 30px #0009,0 0 1px #ead4ae80}
+#frames.arc .frame[data-id="insightloop"],#frames.arc .frame[data-id="didi"],#frames.arc .frame[data-id="piano"]{border-color:#af926b88;box-shadow:0 2px 4px #000e,0 12px 34px #000b,0 0 1px #d8b996}
+#frames.arc .frame:not(.text-project)>img{background:#151310}
+#frames.arc .room-sign{position:absolute;z-index:205;transform:translate(-50%,-50%);display:flex;align-items:center;gap:7px;white-space:nowrap;pointer-events:none;font:400 var(--gallery-sign-size)/1.4 var(--font-ui);letter-spacing:.12em;color:var(--room-tint);opacity:var(--sign-opacity,0);text-shadow:0 0 9px currentColor,0 1px 5px #000;transition:opacity .35s ease}
+#frames.arc .room-sign[hidden]{display:none}
+.room-sign .room-no{font-size:.82em;font-variant-numeric:tabular-nums;opacity:.72}
+.room-sign i{height:1px;width:18px;background:currentColor;box-shadow:0 0 6px currentColor;opacity:.56}
+.room-sign .room-name{animation:room-light var(--gallery-sign-glimmer) ease-in-out infinite}
+.room-sign[data-room=marketing] .room-name{animation-delay:-2.4s}
+.room-sign[data-room=lab] .room-name{animation-delay:-4.2s}
+.room-sign[data-room=internships] .room-name{animation-delay:-5.7s}
+@keyframes room-light{0%,100%{opacity:.78;text-shadow:0 0 6px currentColor,0 1px 4px #000}50%{opacity:1;text-shadow:0 0 12px currentColor,0 1px 4px #000}}
+#frames.arc.is-focused .room-sign{opacity:0}
+#gallery #directory{left:auto;right:clamp(12px,2.7vw,40px);top:5%;transform:none;padding:7px 10px;letter-spacing:.2em;text-indent:.2em;z-index:215}
+#gallery #directory::before{margin-bottom:8px}
+#gallery #directory::after{top:7px}
+#gallery #orbit-controls{bottom:8.1%}
+#gallery #mobile-case{top:56%;bottom:auto}
+@media(max-width:680px),(pointer:coarse){
+ #gallery #directory{top:3.3%;right:9px;font-size:10px;padding:4px 6px}
+ #gallery #directory::before,#gallery #directory::after{width:11px}
+ #gallery #directory::after{top:4px}
+ #frames.arc .room-sign{gap:4px;font-size:9.5px;letter-spacing:.075em}
+ .room-sign i{width:10px}
+ #gallery #orbit-controls{bottom:13%}
+}
+@media(max-height:500px) and (max-width:680px){#gallery #mobile-case{display:none}#gallery #orbit-controls{bottom:9%}}
+@media(prefers-reduced-motion:reduce){.room-sign .room-name{animation:none}}
+body:not(.open) #frames.arc{opacity:.72;filter:blur(.5px)}
+body:not(.open) #entry{background:radial-gradient(ellipse at center,#000 0%,#000d 20%,#0004 50%,transparent 80%)}
+#gallery #directory{background:#050403c9;padding:9px 12px;border:1px solid #d9c8ac24;border-radius:2px}
+#gallery #directory::after{top:9px}
+@media(max-width:680px),(pointer:coarse){
+ #gallery #directory{padding:6px 8px}
+ #gallery #directory::after{top:6px}
+ #gallery #mobile-case{top:50%;bottom:auto;display:none}
+ #frames.arc .room-sign{font-size:10px}
+}

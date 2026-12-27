@@ -122,20 +122,40 @@ function animateWords(text){
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const scene=$('#frames');
 scene.classList.add('arc');
-// Gallery curation: two staggered, gently irregular hanging lines, each with its own
-// uninterrupted angular spacing. All frames occupy the same exhibition wall.
+// Five consecutively curated exhibition rooms, not a uniform card grid.
+// Each room has a focal artwork, then smaller companion pieces with different
+// axes, vertical rhythms and wall space. Bearings are ordered like the index.
+const galleryRooms=[
+ ['product',-92,'01','产品运营','PRODUCT OPERATIONS','#e4c9a3'],
+ ['marketing',-56,'02','市场营销 · 影像与品牌','MARKETING · FILM & BRAND','#e7b99c'],
+ ['lab',-20,'03','AI 项目 · 创作工具','AI PROJECTS · CREATIVE TOOLS','#bcddd1'],
+ ['lab-media',25,'03','AI 项目 · 游戏与影像','AI PROJECTS · GAMES & FILM','#bcddd1'],
+ ['internships',70,'04','实习经历','INTERNSHIPS','#d4d0bd'],
+ ['creative',113,'05','校园 · 独立创作','CAMPUS · INDEPENDENT WORK','#e5c8d1']
+];
+// id, bearing, vertical wall position, width, aspect, emphasis, file, angular half-span
 const frames=[
- ['media',-110,28,15,.73,0], ['visual',-88,27,19,1.58,1],
- ['xingyao',-66,30,17,.86,0], ['zeekr',-44,29,24,1.62,1],
- ['piano',-22,27,24,1.76,2], ['insightloop',0,29,26,1.67,1],
- ['yuti',22,27,24,1.575,2], ['inspiration',44,30,23,1.575,1],
- ['didi',66,27,21,1.34,1], ['wuyou',88,30,22,1.74,2],
- ['yunshiji',110,27,19,.82,1],
- ['rush',-99,70,24,1.65,2], ['coverlab',-77,68,23,1.575,1],
- ['courier',-55,71,24,1.59,1], ['house',-33,69,23,1.72,0],
- ['luozi',-11,70,24,1.5,0,'luozi.png'], ['fusion',11,68,24,2048/1325,1,'fusion-hero-selected.png'],
- ['biskery',33,71,24,1.71,2], ['places',55,69,24,1.575,1],
- ['lily',77,71,22,1.54,1], ['treegift',99,68,23,1.69,1]
+ ['insightloop',-99,29,32,1.73,2,undefined,12.4],
+ ['yunshiji',-84,67,19,.71,1,undefined,7.4],
+ ['biskery',-66,22,27,1.71,2,undefined,10.4],
+ ['fusion',-48,72,22,2048/1325,1,'fusion-hero-selected.png',10.4],
+ ['yuti',-39,35,20,1.575,2,undefined,8.0],
+ ['inspiration',-17,25,29,1.575,2,undefined,10.6],
+ ['coverlab',4,36,18,1.575,1,undefined,7.4],
+ ['places',23,22,26,1.575,1,undefined,10.5],
+ ['luozi',43,35,19,1.5,1,'luozi.png',7.7],
+ ['courier',-28,74,17,1.59,0,undefined,7.5],
+ ['house',-10,63,24,1.72,1,undefined,9.0],
+ ['piano',12,72,28,1.76,2,undefined,10.6],
+ ['treegift',34,61,18,1.69,1,undefined,8.1],
+ ['didi',63,26,32,1.34,2,undefined,11.3],
+ ['zeekr',84,37,20,1.62,1,undefined,8.0],
+ ['wuyou',101,21,18,1.74,1,undefined,7.6],
+ ['xingyao',54,74,16,.86,0,undefined,6.9],
+ ['rush',75,66,26,1.65,2,undefined,10.7],
+ ['media',105,70,14,.73,0,undefined,6.5],
+ ['visual',124,70,19,1.58,1,undefined,8.5],
+ ['lily',121,29,17,1.54,1,undefined,7.5]
 ];
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const trail=$('#cursor-trail'), letters=trail.firstElementChild;
@@ -157,7 +177,8 @@ const motion=Object.freeze({
  leave:token('ease-exit','cubic-bezier(.38,.12,.74,.62)')
 });
 let arrivalMs=null;
-const camera={introAt:null,base:0,yaw:0,hover:0,pitch:0,level:0,drag:null,raf:0,last:0,suppressUntil:0,absolute:false};
+const openingBearing=-71;
+const camera={introAt:null,base:openingBearing,yaw:openingBearing,hover:0,pitch:0,level:0,drag:null,raf:0,last:0,suppressUntil:0,absolute:false};
 const marker={x:0,y:0,tx:0,ty:0,cx:0,cy:0,visible:false,inside:false,burst:false,lit:null,tail:[],dx:0,dy:0,candidate:null,changedAt:0,lastHit:0};
 const coarseMotion=matchMedia('(pointer: coarse)');
 const compact=matchMedia('(max-width: 680px)');
@@ -228,26 +249,33 @@ function drawEntryDust(ms){
  }
  ctx.globalAlpha=1;
 }
-// The viewpoint remains fixed while the room approaches it in a coherent group.
-// The shared perspective scale preserves the artwork spacing throughout the shot;
-// only the opacity of individual prints is staggered. No rebound at arrival.
+// An unframed-looking composition in the entrance gradually becomes a
+// curated hanging. Each item's independent scattered pose eases into place;
+// the shared zoom provides the forward camera sensation, with no rebound.
 function arrivalFlight(item,narrow){
- if(arrivalMs===null)return null;
+ const idle=!document.body.classList.contains('open');
+ if(arrivalMs===null&&!idle)return null;
+ const ms=idle?0:arrivalMs;
  const wing=clamp(Math.abs(item.bearing)/90,0,1);
- const delay=motion.hold+wing*290+(2-item.depth)*32;
- const u=clamp((arrivalMs-motion.hold)/(motion.intro-motion.hold),0,1);
+ const u=clamp((ms-motion.hold)/(motion.intro-motion.hold),0,1);
  const k=.79, exponent=1.72, d=1/(k/exponent+(1-k)/2);
  const progress=u<k?d*k/exponent*(u/k)**exponent:1-d*(1-k)/2*((1-u)/(1-k))**2;
- const start=narrow?.23:.175;
- return {
-  zoom:start+(1-start)*progress,
-  alpha:smooth(clamp((arrivalMs-delay-120)/650,0,1))*(.76+progress*.24)
- };
+ const settle=smooth(clamp((u-.13)/.82,0,1));
+ const raw=item.scatter;
+ const start=narrow?.36:.30;
+ return {zoom:start+(1-start)*progress, bearing:raw.angle*(1-settle), lane:raw.lane*(1-settle),
+  twist:raw.tilt*(1-settle), stretch:1+raw.scale*(1-settle),
+  alpha:idle?.76:(.50+.50*smooth(clamp((ms-motion.hold)/1050,0,1)))};
 }
-
 const credit=$('#space-credit');
 const panels=[];
-for(const [id,bearing,lane,width,aspect,depth,file] of frames){
+const roomSigns=galleryRooms.map(([id,bearing,num,zh,en,tint])=>{
+ const sign=document.createElement('div');sign.className='room-sign';sign.dataset.room=id;sign.setAttribute('aria-hidden','true');
+ sign.style.setProperty('--room-tint',tint);
+ sign.innerHTML='<span class="room-no">'+num+'</span><i></i><span class="room-name"></span>';
+ scene.append(sign);return {id,bearing,zh,en,sign};
+});
+for(const [id,bearing,lane,width,aspect,depth,file,span] of frames){
  const el=document.createElement(id?'button':'div');
  el.className=id?'frame':'memory-plane';
  if(id){
@@ -273,7 +301,10 @@ for(const [id,bearing,lane,width,aspect,depth,file] of frames){
  el.dataset.art=fileName;
  el.dataset.fit=['fusion','insightloop','luozi','yunshiji','piano','house','didi'].includes(id)?'contain':'cover';
  el.style.setProperty('--card-light',depth<0?.36:['fusion','insightloop','didi','wuyou'].includes(id)?.77:.78+depth*.045);
- panels.push({id,el,img,file:fileName,bearing,lane,width,aspect,depth,loaded:false});
+ const n=panels.length+1, scramble=Math.sin(n*12.731);
+ const entryAngles={insightloop:-23,yunshiji:-26,biskery:4,fusion:14,yuti:-12,inspiration:2};
+ const scatter={angle:entryAngles[id]??Math.sin(n*7.37)*21,lane:Math.cos(n*5.13)*33,tilt:scramble*17,scale:Math.cos(n*4.22)*.27};
+ panels.push({id,el,img,file:fileName,bearing,lane,width,aspect,depth,span,scatter,loaded:false});
 
  scene.append(el);
 }
@@ -344,21 +375,22 @@ function paintOrbit(){
  const f=halfW*(narrow?2.55:1.17), orbit=Math.cos(camera.level*deg), lift=Math.sin(camera.level*deg);
  const painted=[];
  for(const item of panels){
-  const delta=item.bearing-camera.yaw;
   const flight=arrivalFlight(item,narrow);
+  const delta=item.bearing*(narrow?.86:1)+(flight?.bearing??0)-camera.yaw;
   const theta=delta*deg, sn=Math.sin(theta), cs=Math.cos(theta);
   const radius=790;
   const projectionF=f*(flight?.zoom??1);
-  const x=radius*sn, y=(item.lane/100-.5)*h*radius/f*(narrow?.86:1), z=radius*cs;
+  const x=radius*sn, y=((item.lane+(flight?.lane??0))/100-.5)*h*radius/f*(narrow?.86:1), z=radius*cs;
   const cy=y*orbit-z*lift, cz=y*lift+z*orbit;
   // Angular gutter is 3.4 degrees; height is capped so tall art has its
   // own wall space, preserving its aspect ratio instead of cropping it.
-  const maxWidth=2*radius*Math.tan(9.3*deg);
-  const verticalCap=h*radius/f*(narrow?(h<500?.16:.26):.20)*item.aspect;
-  const worldW=Math.min(item.width*w*(narrow?2.54:1)/100,maxWidth,verticalCap);
+  const maxWidth=2*radius*Math.tan(item.span*(narrow?.86:1)*deg);
+  const verticalCap=h*radius/f*(narrow?(h<500?.18:.24):.23)*item.aspect;
+  const worldW=Math.min(item.width*w*(narrow?2.54:1)/100,maxWidth,verticalCap)*(flight?.stretch??1);
   const worldH=worldW/item.aspect;
-  const ux=cs, uy=sn*lift, uz=-sn*orbit;
-  const vx=0,vy=orbit,vz=lift;
+  const twist=(flight?.twist??0)*deg, c=Math.cos(twist), si=Math.sin(twist);
+  const ux=cs*c, uy=sn*lift*c+orbit*si, uz=-sn*orbit*c+lift*si;
+  const vx=-cs*si,vy=-sn*lift*si+orbit*c,vz=sn*orbit*si+lift*c;
   const left=x-ux*worldW/2, top=cy-uy*worldW/2-vy*worldH/2, depth=cz-uz*worldW/2-vz*worldH/2;
   const arc=68;
   const vis=smooth(clamp((arc-Math.abs(delta))/16,0,1))*smooth(clamp((depth-radius*.18)/(radius*.1),0,1))*(flight?.alpha??1);
@@ -381,6 +413,19 @@ function paintOrbit(){
  }
  painted.sort((a,b)=>b.cz-a.cz);
  painted.forEach(({item},i)=>{item.el.style.setProperty('--plane-order',i+1);});
+ // Discreet illuminated wall lettering, anchored to the same camera bearing.
+ for(const room of roomSigns){
+  const theta=(room.bearing*(narrow?.86:1)-camera.yaw)*deg;
+  const cos=Math.cos(theta), sin=Math.sin(theta);
+  const x=halfW+f*sin/(cos*orbit),y=halfH-f*lift/orbit;
+  const valid=arrivalMs===null&&document.body.classList.contains('open')&&cos>0&&x>10&&x<w-10;
+  const sign=room.sign;
+  sign.style.left=x+'px';sign.style.top=y+'px';
+  const margin=(sign.offsetWidth||120)/2+6;
+  const opacity=valid?smooth(clamp((Math.min(x,w-x)-margin)/36,0,1)):0;
+  sign.style.setProperty('--sign-opacity',opacity);
+  sign.hidden=!valid;
+ }
  scene.style.setProperty('--glow-x',(.5-camera.yaw/520)*100+'%');
  const degrees=Math.round(camera.yaw);
  scene.dataset.yaw=String(degrees);
@@ -511,7 +556,7 @@ scene.addEventListener('pointermove',e=>{
  if(!document.body.classList.contains('open')||gallery.dataset.phase==='arrival'||marker.burst||e.pointerType!=='mouse'||mobileMode())return;
  const nx=clamp((e.clientX/w-.5)*2,-1,1),ny=e.clientY/h-.5;
  camera.absolute=!quiet();
- camera.hover=quiet()?0:Math.sign(nx)*Math.pow(Math.abs(nx),1.15)*motion.yaw;camera.pitch=quiet()?0:ny*3.6;
+ camera.hover=quiet()?0:openingBearing+Math.sign(nx)*Math.pow(Math.abs(nx),1.15)*(nx<0?motion.yaw+openingBearing:motion.yaw-openingBearing);camera.pitch=quiet()?0:ny*3.6;
  marker.dx=marker.inside?e.clientX-marker.cx:0;marker.dy=marker.inside?e.clientY-marker.cy:0;
  marker.cx=e.clientX;marker.cy=e.clientY;marker.inside=true;
  const cueWidth=Math.max(54,letters.offsetWidth);
@@ -556,7 +601,7 @@ function refreshInputMode(){
 }
 window.addEventListener('resize',refreshInputMode);
 coarseMotion.addEventListener?.('change',refreshInputMode);
-function clearParallax(){destroyEntryDust();camera.introAt=null;arrivalMs=null;camera.absolute=false;camera.base=0;camera.hover=0;camera.pitch=0;camera.yaw=0;camera.level=0;hideMarker();paintOrbit();}
+function clearParallax(){destroyEntryDust();camera.introAt=null;arrivalMs=null;camera.absolute=false;camera.base=openingBearing;camera.hover=0;camera.pitch=0;camera.yaw=openingBearing;camera.level=0;hideMarker();paintOrbit();}
 reducedMotion.addEventListener?.('change',()=>{clearParallax();finishIntro();});
 // Original ambient score: eight slow bars and a felt-piano-like attack.
 let ctx,on=false,master,musicGain,musicSource,musicBuffer;
@@ -667,7 +712,7 @@ function enter(listen,instant=false){
   gallery.querySelector('footer').inert=true;
   $('#orbit-controls').inert=true;
   $('#directory').setAttribute('aria-hidden','true');$('#directory').tabIndex=-1;
-  camera.absolute=false;camera.base=0;camera.hover=0;camera.pitch=0;camera.yaw=0;camera.level=0;hideMarker();
+  camera.absolute=false;camera.base=openingBearing;camera.hover=0;camera.pitch=0;camera.yaw=openingBearing;camera.level=0;hideMarker();
   camera.introAt=performance.now();arrivalMs=0;paintOrbit();scheduleOrbit();
  }else finishIntro();
  refreshInputMode();
@@ -1400,6 +1445,7 @@ function renderLanguage(){
  $('#work').textContent=t('作品','Work');
  $('#try-work').textContent=t('点击体验','Try the work');
  $('#bio').textContent=t('关于我','About me');
+ for(const room of roomSigns)room.sign.querySelector('.room-name').textContent=t(room.zh,room.en);
  refreshTrailText();
  $('#orbit-controls').setAttribute('aria-label',t('展厅方向','Gallery angle'));
  $('#orbit-left').setAttribute('aria-label',t('向左看','Look left'));
