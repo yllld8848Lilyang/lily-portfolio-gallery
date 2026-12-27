@@ -61,7 +61,7 @@ function renderDemoShelf(){
  Object.keys(demoPosters).map(id=>{
   const w=localise(works.find(x=>x.id===id));
   const [num,zh,en]=demoPosters[id];
-  return '<div class="demo-tile"><button type="button" class="demo-cover" data-case="'+id+'"><span class="demo-art" data-demo="'+id+'">'+demoArt(id)+'</span><small>'+num+' / '+t('项目预览','PROJECT PREVIEW')+'</small><strong>'+w.title+'</strong><span class="demo-hook">'+t(zh,en)+'</span></button>'+liveLink(w,'demo-link')+'</div>';
+  return '<div class="demo-tile"><button type="button" class="demo-cover" data-case="'+id+'"><span class="demo-art" data-demo="'+id+'">'+demoArt(id)+'</span>'+zoneTag(id)+'<small>'+num+' / '+t('项目预览','PROJECT PREVIEW')+'</small><strong>'+w.title+'</strong><span class="demo-hook">'+t(zh,en)+'</span></button>'+liveLink(w,'demo-link')+'</div>';
  }).join('')+'</div>'+projectShelf(true);
 }
 const graphemes=text=>typeof Intl.Segmenter==='function'?[...new Intl.Segmenter(lang,{granularity:'grapheme'}).segment(text)].map(x=>x.segment):Array.from(text);
@@ -122,40 +122,47 @@ function animateWords(text){
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const scene=$('#frames');
 scene.classList.add('arc');
-// Five consecutively curated exhibition rooms, not a uniform card grid.
-// Each room has a focal artwork, then smaller companion pieces with different
-// axes, vertical rhythms and wall space. Bearings are ordered like the index.
-const galleryRooms=[
- ['product',-92,'01','产品运营','PRODUCT OPERATIONS','#e4c9a3'],
- ['marketing',-56,'02','市场营销 · 影像与品牌','MARKETING · FILM & BRAND','#e7b99c'],
- ['lab',-20,'03','AI 项目 · 创作工具','AI PROJECTS · CREATIVE TOOLS','#bcddd1'],
- ['lab-media',25,'03','AI 项目 · 游戏与影像','AI PROJECTS · GAMES & FILM','#bcddd1'],
- ['internships',70,'04','实习经历','INTERNSHIPS','#d4d0bd'],
- ['creative',113,'05','校园 · 独立创作','CAMPUS · INDEPENDENT WORK','#e5c8d1']
+// Gallery and index share one primary zone per project. Career lenses
+// are a separate index control and do not change the primary zones.
+const zones=[
+ {id:'product',num:'01',zh:'产品运营',en:'Product Operations',tint:'#e4c9a3',bearing:-84,max:-72,groups:[
+  {ids:['insightloop','yunshiji']}]},
+ {id:'lab',num:'02',zh:'AI 产品与创意开发',en:'AI Products & Creative Development',tint:'#b9ddd0',bearing:-27,max:37,groups:[
+  {id:'lab-tools',zh:'创作工具与助手',en:'Creator Tools & Assistants',ids:['yuti','inspiration','coverlab','places','house']},
+  {id:'lab-interactive',zh:'游戏与互动体验',en:'Games & Interactive Experiences',ids:['courier','treegift','piano']},
+  {id:'lab-film',zh:'AI 影像创作',en:'AI Filmmaking',ids:['biskery','luozi']}]},
+ {id:'marketing',num:'03',zh:'市场营销',en:'Marketing',tint:'#f1bca5',bearing:45,max:55,groups:[
+  {ids:['fusion']}]},
+ {id:'internships',num:'04',zh:'实习经历',en:'Internships',tint:'#d3d2a9',bearing:70,max:83,groups:[
+  {ids:['didi','zeekr','wuyou','xingyao','rush']}]},
+ {id:'creative',num:'05',zh:'校园与独立创作',en:'Campus & Independent Work',tint:'#ebc4df',bearing:90,max:Infinity,groups:[
+  {ids:['media','lily','visual']}]}
 ];
+const zoneOf=new Map(zones.flatMap(zone=>zone.groups.flatMap(group=>group.ids.map(id=>[id,zone]))));
+const zoneById=id=>zones.find(zone=>zone.id===id);
 // id, bearing, vertical wall position, width, aspect, emphasis, file, angular half-span
 const frames=[
  ['insightloop',-99,29,32,1.73,2,undefined,12.4],
- ['yunshiji',-84,67,19,.71,1,undefined,7.4],
- ['biskery',-66,22,27,1.71,2,undefined,10.4],
- ['fusion',-48,72,22,2048/1325,1,'fusion-hero-selected.png',10.4],
- ['yuti',-39,35,20,1.575,2,undefined,8.0],
- ['inspiration',-17,25,29,1.575,2,undefined,10.6],
- ['coverlab',4,36,18,1.575,1,undefined,7.4],
- ['places',23,22,26,1.575,1,undefined,10.5],
- ['luozi',43,35,19,1.5,1,'luozi.png',7.7],
- ['courier',-28,74,17,1.59,0,undefined,7.5],
- ['house',-10,63,24,1.72,1,undefined,9.0],
- ['piano',12,72,28,1.76,2,undefined,10.6],
- ['treegift',34,61,18,1.69,1,undefined,8.1],
- ['didi',63,26,32,1.34,2,undefined,11.3],
- ['zeekr',84,37,20,1.62,1,undefined,8.0],
- ['wuyou',101,21,18,1.74,1,undefined,7.6],
- ['xingyao',54,74,16,.86,0,undefined,6.9],
- ['rush',75,66,26,1.65,2,undefined,10.7],
- ['media',105,70,14,.73,0,undefined,6.5],
+ ['yunshiji',-86,67,19,.71,1,undefined,7.4],
+ ['yuti',-67,35,20,1.575,2,undefined,8.0],
+ ['inspiration',-45,25,29,1.575,2,undefined,10.6],
+ ['places',-22,23,26,1.575,1,undefined,10.5],
+ ['house',-62,67,24,1.72,1,undefined,9.0],
+ ['coverlab',-37,71,18,1.575,1,undefined,7.4],
+ ['courier',-13,74,17,1.59,0,undefined,7.5],
+ ['piano',9,72,28,1.76,2,undefined,10.6],
+ ['treegift',31,63,18,1.69,1,undefined,8.1],
+ ['luozi',25,35,19,1.5,1,'luozi.png',7.7],
+ ['biskery',2,23,27,1.71,2,undefined,10.4],
+ ['fusion',44,23,29,2048/1325,1,'fusion-hero-selected.png',9.0],
+ ['didi',65,28,31,1.34,2,undefined,10.3],
+ ['zeekr',86,36,20,1.62,1,undefined,8.0],
+ ['wuyou',104,21,18,1.74,1,undefined,7.6],
+ ['xingyao',55,73,16,.86,0,undefined,6.9],
+ ['rush',79,66,26,1.65,2,undefined,10.7],
+ ['media',105,72,14,.73,0,undefined,6.5],
  ['visual',124,70,19,1.58,1,undefined,8.5],
- ['lily',121,29,17,1.54,1,undefined,7.5]
+ ['lily',125,29,17,1.54,1,undefined,7.5]
 ];
 const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const trail=$('#cursor-trail'), letters=trail.firstElementChild;
@@ -177,7 +184,7 @@ const motion=Object.freeze({
  leave:token('ease-exit','cubic-bezier(.38,.12,.74,.62)')
 });
 let arrivalMs=null;
-const openingBearing=-71;
+const openingBearing=zones[0].bearing;
 const camera={introAt:null,base:openingBearing,yaw:openingBearing,hover:0,pitch:0,level:0,drag:null,raf:0,last:0,suppressUntil:0,absolute:false};
 const marker={x:0,y:0,tx:0,ty:0,cx:0,cy:0,visible:false,inside:false,burst:false,lit:null,tail:[],dx:0,dy:0,candidate:null,changedAt:0,lastHit:0};
 const coarseMotion=matchMedia('(pointer: coarse)');
@@ -269,17 +276,37 @@ function arrivalFlight(item,narrow){
 }
 const credit=$('#space-credit');
 const panels=[];
-const roomSigns=galleryRooms.map(([id,bearing,num,zh,en,tint])=>{
- const sign=document.createElement('div');sign.className='room-sign';sign.dataset.room=id;sign.setAttribute('aria-hidden','true');
- sign.style.setProperty('--room-tint',tint);
- sign.innerHTML='<span class="room-no">'+num+'</span><i></i><span class="room-name"></span>';
- scene.append(sign);return {id,bearing,zh,en,sign};
+const zoneNav=$('#zone-nav'), zonePlate=$('#zone-plate');
+const zoneButtons=zones.map(zone=>{
+ const button=document.createElement('button');button.type='button';button.dataset.zone=zone.id;
+ button.style.setProperty('--zone-tint',zone.tint);
+ button.innerHTML='<small aria-hidden="true">'+zone.num+'</small><span></span>';
+ button.onclick=()=>{
+  hideMarker();camera.base=zone.bearing;camera.absolute=false;camera.hover=0;camera.pitch=0;scheduleOrbit();
+ };
+ zoneNav.append(button);return button;
 });
+let shownZone=null;
+function syncGalleryZone(force=false){
+ const zone=zones.find(x=>camera.yaw<x.max)||zones.at(-1);
+ if(!force&&shownZone===zone)return;
+ shownZone=zone;
+ for(const p of panels)p.el.classList.toggle('zone-active',p.el.dataset.zone===zone.id);
+ zonePlate.style.setProperty('--zone-tint',zone.tint);
+ zonePlate.querySelector('small').textContent=zone.num+' / 05';
+ zonePlate.querySelector('strong').textContent=t(zone.zh,zone.en);
+ zonePlate.querySelector('span').textContent=zone.id==='lab'?t('创作工具与助手 · 游戏与互动 · AI 影像','TOOLS & ASSISTANTS · GAMES & INTERACTION · FILM'):'';
+ for(const button of zoneButtons){
+  if(button.dataset.zone===zone.id)button.setAttribute('aria-current','true');
+  else button.removeAttribute('aria-current');
+ }
+}
 for(const [id,bearing,lane,width,aspect,depth,file,span] of frames){
  const el=document.createElement(id?'button':'div');
  el.className=id?'frame':'memory-plane';
  if(id){
-  el.type='button';el.dataset.id=id;
+  el.type='button';el.dataset.id=id;el.dataset.zone=zoneOf.get(id).id;
+  el.style.setProperty('--zone-tint',zoneOf.get(id).tint);
   el.classList.toggle('demo-frame',Boolean(demoFor(id)));
  }
  else el.setAttribute('aria-hidden','true');
@@ -287,7 +314,7 @@ for(const [id,bearing,lane,width,aspect,depth,file,span] of frames){
  if(textOnly(id))el.classList.add('text-project');
  const fileName=file||(id==='yunshiji'?'yunshiji.png':cover(id));
 
- el.innerHTML=art+(id?'<span class="frame-caption"></span>':'');
+ el.innerHTML=art+(id?'<span class="frame-caption"></span><small class="frame-zone" aria-hidden="true">'+zoneOf.get(id).num+'</small>':'');
  el.style.setProperty('--delay',(.24+Math.abs(bearing%30)*.022+Math.max(0,depth)*.07)+'s');
  el.style.setProperty('--card-light',depth<0?.31:.45+depth*.12);
  if(id)el.onclick=e=>{
@@ -413,19 +440,7 @@ function paintOrbit(){
  }
  painted.sort((a,b)=>b.cz-a.cz);
  painted.forEach(({item},i)=>{item.el.style.setProperty('--plane-order',i+1);});
- // Discreet illuminated wall lettering, anchored to the same camera bearing.
- for(const room of roomSigns){
-  const theta=(room.bearing*(narrow?.86:1)-camera.yaw)*deg;
-  const cos=Math.cos(theta), sin=Math.sin(theta);
-  const x=halfW+f*sin/(cos*orbit),y=halfH-f*lift/orbit;
-  const valid=arrivalMs===null&&document.body.classList.contains('open')&&cos>0&&x>10&&x<w-10;
-  const sign=room.sign;
-  sign.style.left=x+'px';sign.style.top=y+'px';
-  const margin=(sign.offsetWidth||120)/2+6;
-  const opacity=valid?smooth(clamp((Math.min(x,w-x)-margin)/36,0,1)):0;
-  sign.style.setProperty('--sign-opacity',opacity);
-  sign.hidden=!valid;
- }
+ syncGalleryZone();
  scene.style.setProperty('--glow-x',(.5-camera.yaw/520)*100+'%');
  const degrees=Math.round(camera.yaw);
  scene.dataset.yaw=String(degrees);
@@ -582,7 +597,7 @@ scene.addEventListener('dragstart',e=>e.preventDefault());
 $('#orbit-left').onclick=()=>rotate(-motion.turnStep);
 $('#orbit-right').onclick=()=>rotate(motion.turnStep);
 gallery.addEventListener('keydown',e=>{
- if(e.altKey||e.metaKey||e.ctrlKey)return;
+ if(e.altKey||e.metaKey||e.ctrlKey||e.target.closest('#zone-nav'))return;
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();rotate(e.key==='ArrowLeft'?-motion.turnStep:motion.turnStep);}
 });
 gallery.addEventListener('focusin',e=>{
@@ -790,7 +805,7 @@ function syncRoute(from=null){
  const old=page, previousOrigin=caseOrigin;
  if(state?.filter)activeFilter=state.filter;
  if(state?.origin)caseOrigin=state.origin;
- else if(validCases.has(next)&&next!==page)caseOrigin={view:'index',top:0,id:next,ids:fillIndexGroups().flatMap(g=>g[3])};
+ else if(validCases.has(next)&&next!==page)caseOrigin={view:'index',top:0,id:next,ids:zones.flatMap(g=>g.groups.flatMap(section=>section.ids))};
  if(!document.body.classList.contains('open')&&next!=='space')enter(false,true);
  if(next==='space'){if(viewer.open)viewer.close();closePortal();if(document.body.classList.contains('open'))finishIntro();return;}
  if(viewer.open&&!hash.endsWith('?image')){viewer.close();if(next===old)return;}
@@ -980,49 +995,44 @@ document.addEventListener('click',e=>{
  if(button)changePhoto(Number(button.dataset.step));
 });
 
-// One source entry per project. Role filters are independent of the display section.
-const indexGroups=[
- ['product','产品运营案例','Product Operations Cases',['insightloop','yunshiji']],
- ['marketing','市场营销案例','Marketing Cases',['biskery','fusion']],
- ['lab','AI 项目与互动实验','AI Playground',['yuti','inspiration','coverlab','places','courier','treegift','house','piano','luozi']],
- ['internships','实习经历','Internships',['didi','zeekr','wuyou','xingyao','rush']],
- ['creative','校园与独立创作','Campus & Independent Work',['media','lily','visual']]
-];
+// Career lenses intentionally cut across the primary zones without moving cases.
 const roleViews={
  product:new Set(['yuti','inspiration','coverlab','places','insightloop','yunshiji','didi','wuyou','rush','house']),
  lab:new Set(['insightloop','biskery','house','piano','luozi','wuyou']),
- marketing:new Set(['inspiration','coverlab','lily','yuti','biskery','fusion','didi','zeekr','xingyao','rush','luozi','media','visual']),
+ marketing:new Set(['inspiration','coverlab','lily','yuti','biskery','fusion','didi','zeekr','xingyao','rush','luozi','media','visual'])
 };
 const companyMarks={didi:'logo-didi.png',zeekr:'logo-zeekr.png',wuyou:'logo-joymedia.png',xingyao:'logo-jewel.png',rush:'logo-rush.png'};
-const fillIndexGroups=()=>{
- const assigned=new Set(indexGroups.flatMap(([, , ,ids])=>ids));
- const more=works.filter(w=>!assigned.has(w.id));
- return indexGroups.map(group=>group[0]==='lab'?[...group.slice(0,3),[...group[3],...more.filter(w=>w.group==='ai'||w.group==='lab').map(w=>w.id)]]:
- group[0]==='creative'?[...group.slice(0,3),[...group[3],...more.filter(w=>w.group!=='ai'&&w.group!=='lab').map(w=>w.id)]]:group);
+const zoneTag=id=>{
+ const g=zoneOf.get(id);
+ return g?'<span class="zone-tag" style="--zone-tint:'+g.tint+'">'+g.num+' · '+t(g.zh,g.en)+'</span>':'';
 };
 let activeFilter='all';
 function renderIndex(){
- const filters=[['product','产品运营','Product Operations'],['marketing','市场营销','Marketing'],['lab','AI 项目','AI Projects'],['internships','实习经历','Internships']];
+ const filters=[['all',t('全部','All')],...zones.map(z=>[z.id,z.num+' '+t(z.zh,z.en)])];
+ const careerLens=activeFilter.startsWith('role-')?activeFilter.slice(5):null;
  let counter=0;
- const body=fillIndexGroups().map(([group,zh,en,ids])=>{
-  const shown=ids.filter(id=>{
-   if(activeFilter==='all')return true;
-   if(activeFilter==='internships')return activeFilter===group;
-   if(activeFilter==='lab')return group==='lab'||roleViews.lab.has(id);
-   return roleViews[activeFilter].has(id) || works.find(w=>w.id===id)?.careerTracks?.includes(activeFilter);
-  }).map(id=>works.find(w=>w.id===id)).filter(Boolean);
-  if(!shown.length)return '';
-  return '<section class="index-group" aria-labelledby="group-'+group+'"><h3 id="group-'+group+'">'+t(zh,en)+' <small>'+String(shown.length).padStart(2,'0')+'</small></h3>'+
-   shown.map(localise).map(w=>{
-    counter++;
-    const mark=companyMarks[w.id], thumb=mark||(!textOnly(w.id)&&cover(w.id));
-    return '<button class="row'+(mark?' company-row':'')+'" data-id="'+w.id+'"><small>'+String(counter).padStart(2,'0')+'</small>'+(thumb?'<span class="index-thumb"><img loading="lazy" alt="" src="'+src(thumb)+'"></span>':'')+'<span class="index-copy"><strong lang="'+(/[\u3400-\u9fff]/.test(w.title)?document.documentElement.lang:'en')+'">'+w.title+'</strong><span>'+w.tagline+'</span></span><small class="index-role">'+w.role+'　→</small></button>';
-   }).join('')+(group==='lab'?'<a class="studio-path" href="'+routePath('demos')+'">'+t('查看工具与角色演示','View studio demos')+' →</a>':'')+'</section>';
+ const body=zones.map(zone=>{
+  if(activeFilter!=='all'&&!careerLens&&activeFilter!==zone.id)return '';
+  const groups=zone.groups.map(group=>({...group,works:group.ids.map(id=>works.find(w=>w.id===id)).filter(w=>w&&(!careerLens
+   ||(careerLens==='lab'&&zone.id==='lab')||roleViews[careerLens]?.has(w.id)||w.careerTracks?.includes(careerLens)))})).filter(group=>group.works.length);
+  const total=groups.reduce((n,group)=>n+group.works.length,0);
+  if(!total)return '';
+  return '<section class="index-group" data-zone="'+zone.id+'" style="--zone-tint:'+zone.tint+'" aria-labelledby="group-'+zone.id+'"><h3 id="group-'+zone.id+'"><span class="zone-number">'+zone.num+'</span>'+t(zone.zh,zone.en)+' <small>'+String(total).padStart(2,'0')+'</small></h3>'+
+   groups.map(group=>{
+    const heading=group.zh?'<h4 class="zone-subgroup">'+t(group.zh,group.en)+'</h4>':'';
+    return heading+group.works.map(localise).map(w=>{
+     counter++;
+     const mark=companyMarks[w.id], thumb=mark||(!textOnly(w.id)&&cover(w.id));
+     return '<button class="row'+(mark?' company-row':'')+'" data-id="'+w.id+'"><small>'+String(counter).padStart(2,'0')+'</small>'+(thumb?'<span class="index-thumb"><img loading="lazy" alt="" src="'+src(thumb)+'"></span>':'')+'<span class="index-copy"><strong lang="'+(/[\u3400-\u9fff]/.test(w.title)?document.documentElement.lang:'en')+'">'+w.title+'</strong><span>'+w.tagline+'</span></span><small class="index-role">'+w.role+'　→</small></button>';
+    }).join('');
+   }).join('')+(zone.id==='lab'?'<a class="studio-path" href="'+routePath('demos')+'">'+t('查看工具与角色演示','View studio demos')+' →</a>':'')+'</section>';
  }).join('');
- return featuredWork()+projectShelf()+'<div id="catalogue"><h2>'+t('作品目录','Work Index')+'</h2><div class="index-filters" role="group" aria-label="'+t('按方向筛选','Filter by career track')+'">'+
-  filters.map(([id,zh,en])=>'<button type="button" data-filter="'+id+'" aria-pressed="'+(activeFilter===id)+'">'+t(zh,en)+'</button>').join('')+
-  '</div><div class="index-meta"><p class="index-count" role="status">'+counter+' '+t('项','entries')+'</p>'+
-  (activeFilter==='all'?'':'<button type="button" class="index-reset" data-filter="all">'+t('查看全部','Show all')+'</button>')+'</div><div class="index-layout"><div class="index-list">'+body+'</div><aside class="index-peek" aria-hidden="true"><img alt=""><small></small><strong></strong></aside></div></div>'+folioNav();
+ const careerFilters=[['role-product',t('产品运营','Product Operations')],['role-lab',t('AI 项目','AI Projects')],['role-marketing',t('市场营销','Marketing')]];
+ const filterButton=([id,label])=>'<button type="button" data-filter="'+id+'" aria-pressed="'+(activeFilter===id)+'">'+label+'</button>';
+ return featuredWork()+projectShelf()+'<div id="catalogue"><h2>'+t('作品目录','Work Index')+'</h2><div class="index-filters" role="group" aria-label="'+t('按展区筛选','Filter by gallery zone')+'">'+
+  filters.map(filterButton).join('')+'</div><details class="career-lenses"'+(careerLens?' open':'')+'><summary>'+t('按求职方向浏览（跨展区）','Browse by career focus (across zones)')+'</summary><div class="index-filters" role="group" aria-label="'+t('按求职方向筛选','Filter by career focus')+'">'+careerFilters.map(filterButton).join('')+
+  '</div></details><div class="index-meta"><p class="index-count" role="status">'+counter+' '+t('项','entries')+'</p>'+
+  '</div><div class="index-layout"><div class="index-list">'+body+'</div><aside class="index-peek" aria-hidden="true"><img alt=""><small></small><strong></strong></aside></div></div>'+folioNav();
 }
 
 // Existing film assets. New interaction captures are merged by the recording
@@ -1193,7 +1203,7 @@ function renderPage(){
   const w=localise(works.find(item=>item.id===page));
   const leadMedia=hasLeadFilm(w.id)?(w.id==='xingyao'?renderXingyaoCover():'')+renderEvidence(w.id):renderAlbum()+renderEvidence(w.id);
   const entryLink=w.id==='wuyou'?'<a class="primary-live" href="'+routePath('insightloop')+'">'+t('查看我开发的反馈工具 InsightLoop','Explore InsightLoop, the feedback tool I built')+' →</a>':liveLink(w,'primary-live');
-  article.innerHTML='<small>'+[w.role,w.time].filter(Boolean).join('　/　')+'</small>'+(w.honour?'<span class="case-honour">'+w.honour+'</span>':'')+'<h1 id="heading" lang="'+(/[\u3400-\u9fff]/.test(w.title)?document.documentElement.lang:'en')+'">'+w.title+'</h1><p>'+w.tagline+'</p>'+companyContext(w.id)+caseHighlights(w.id)+entryLink+
+  article.innerHTML=zoneTag(w.id)+'<small class="case-role">'+[w.role,w.time].filter(Boolean).join('　/　')+'</small>'+(w.honour?'<span class="case-honour">'+w.honour+'</span>':'')+'<h1 id="heading" lang="'+(/[\u3400-\u9fff]/.test(w.title)?document.documentElement.lang:'en')+'">'+w.title+'</h1><p>'+w.tagline+'</p>'+companyContext(w.id)+caseHighlights(w.id)+entryLink+
    (strategyCases.has(w.id)?renderStrategyMedia(w):leadMedia+renderCaseNarrative(w))+
    w.links.filter(link=>link.url!==demoFor(w.id)?.url&&!/\/(?:lily-portfolio|new_profile-v2)(?:\/|$)/i.test(new URL(link.url).pathname)).map(link=>'<a href="'+link.url+'" rel="noopener noreferrer" target="_blank">'+link.name+'　↗</a>').join('')+renderNextCase(w.id);
   if(!hasLeadFilm(w.id))refreshPhotos();
@@ -1396,7 +1406,7 @@ $('article').onclick=e=>{
   renderPage();
   $('.skill-map').open=expanded;
   dialog.scrollTop+=$('#catalogue').getBoundingClientRect().top-oldOffset;
-  const nextFocus=$('button[data-filter="'+(filterId==='all'?'product':filterId)+'"]');
+  const nextFocus=$('button[data-filter="'+activeFilter+'"]');
   nextFocus?.focus({preventScroll:true});
   return;
  }
@@ -1445,7 +1455,14 @@ function renderLanguage(){
  $('#work').textContent=t('作品','Work');
  $('#try-work').textContent=t('点击体验','Try the work');
  $('#bio').textContent=t('关于我','About me');
- for(const room of roomSigns)room.sign.querySelector('.room-name').textContent=t(room.zh,room.en);
+ zoneNav.setAttribute('aria-label',t('跳转至展区','Jump to gallery zone'));
+ for(const button of zoneButtons){
+  const zone=zoneById(button.dataset.zone), label=t(zone.zh,zone.en);
+  button.querySelector('span').textContent=zone.id==='lab'?t('AI 产品与创意','AI & Creative'):zone.id==='creative'?t('校园与创作','Campus & Creative'):label;
+  button.title=label;
+  button.setAttribute('aria-label',zone.num+' '+label);
+ }
+ syncGalleryZone(true);
  refreshTrailText();
  $('#orbit-controls').setAttribute('aria-label',t('展厅方向','Gallery angle'));
  $('#orbit-left').setAttribute('aria-label',t('向左看','Look left'));
@@ -1460,8 +1477,8 @@ function renderLanguage(){
  $('#close').textContent=t('关闭　×','Close　×');
  updateSoundLabel();
  for(const frame of document.querySelectorAll('.frame')){
-  const title=localise(works.find(w=>w.id===frame.dataset.id)).title;
-  frame.setAttribute('aria-label',title);
+  const title=localise(works.find(w=>w.id===frame.dataset.id)).title, g=zoneOf.get(frame.dataset.id);
+  frame.setAttribute('aria-label',title+' · '+t(g.zh,g.en));
   frame.querySelector('.frame-caption').textContent=title;
   const plate=frame.querySelector('.campus-titleplate');
   if(plate){

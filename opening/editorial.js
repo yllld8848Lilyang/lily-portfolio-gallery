@@ -82,7 +82,7 @@ function featuredWork(){
  return folioNav()+'<div class="edition"><h1 id="heading">'+t('精选作品','Featured Work')+'</h1><div class="index-shortcuts"><a href="#recent" data-jump="recent">'+t('近期作品','Recent work')+' ↓</a><a href="#catalogue" data-jump="catalogue">'+t('全部作品','All work')+' ↓</a></div></div>'+
  '<div class="picks">'+selections.map((id,i)=>{
   const w=localise(works.find(x=>x.id===id));
-  return '<a class="pick" href="'+routePath(id)+'" data-feature="'+id+'"><picture class="still">'+(id==='zeekr'?'<source media="(max-width:780px)" srcset="'+src('lynk.jpg')+'">':'')+'<img src="'+src(cover(id))+'" alt=""></picture><small>0'+(i+1)+'　/　'+picks[i][0]+'</small><strong>'+w.title+' <i aria-hidden="true">↗</i></strong><span>'+picks[i][1]+'</span></a>';
+  return '<a class="pick" href="'+routePath(id)+'" data-feature="'+id+'"><picture class="still">'+(id==='zeekr'?'<source media="(max-width:780px)" srcset="'+src('lynk.jpg')+'">':'')+'<img src="'+src(cover(id))+'" alt=""></picture>'+zoneTag(id)+'<small>0'+(i+1)+'　/　'+picks[i][0]+'</small><strong>'+w.title+' <i aria-hidden="true">↗</i></strong><span>'+picks[i][1]+'</span></a>';
  }).join('')+'</div>'+skillMap(true);
 }
 function skillMap(fold){
@@ -352,6 +352,6 @@ function projectShelf(studio=false){
   const duration=filmDurations[film];
   const label=duration?'▶　'+Math.floor(duration/60)+':'+String(Math.round(duration%60)).padStart(2,'0'):demoFor(c.id)?t('可体验','LIVE'):t('界面预览','PREVIEW');
   const img=thumbs[file]||'art/preview/'+file;
-  return '<a href="'+routePath(c.id)+'" class="shelf-card" data-shelf="'+shelf+'"><div class="shelf-art"><img alt="" loading="lazy" width="512" height="325" src="'+img+'"><small>'+label+'</small></div><strong>'+title+'</strong><span>'+t(...c.teaser)+'</span></a>';
+  return '<a href="'+routePath(c.id)+'" class="shelf-card" data-shelf="'+shelf+'"><div class="shelf-art"><img alt="" loading="lazy" width="512" height="325" src="'+img+'"><small>'+label+'</small></div>'+zoneTag(c.id)+'<strong>'+title+'</strong><span>'+t(...c.teaser)+'</span></a>';
  }).join('')+'</div></section>';
 }

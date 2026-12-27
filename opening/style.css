@@ -1380,16 +1380,6 @@ body:not(.open) main>.language{z-index:4}
 #frames.arc .frame{border:1.5px solid #9b83674d;background:#141210;box-shadow:0 2px 3px #000e,0 8px 30px #0009,0 0 1px #ead4ae80}
 #frames.arc .frame[data-id="insightloop"],#frames.arc .frame[data-id="didi"],#frames.arc .frame[data-id="piano"]{border-color:#af926b88;box-shadow:0 2px 4px #000e,0 12px 34px #000b,0 0 1px #d8b996}
 #frames.arc .frame:not(.text-project)>img{background:#151310}
-#frames.arc .room-sign{position:absolute;z-index:205;transform:translate(-50%,-50%);display:flex;align-items:center;gap:7px;white-space:nowrap;pointer-events:none;font:400 var(--gallery-sign-size)/1.4 var(--font-ui);letter-spacing:.12em;color:var(--room-tint);opacity:var(--sign-opacity,0);text-shadow:0 0 9px currentColor,0 1px 5px #000;transition:opacity .35s ease}
-#frames.arc .room-sign[hidden]{display:none}
-.room-sign .room-no{font-size:.82em;font-variant-numeric:tabular-nums;opacity:.72}
-.room-sign i{height:1px;width:18px;background:currentColor;box-shadow:0 0 6px currentColor;opacity:.56}
-.room-sign .room-name{animation:room-light var(--gallery-sign-glimmer) ease-in-out infinite}
-.room-sign[data-room=marketing] .room-name{animation-delay:-2.4s}
-.room-sign[data-room=lab] .room-name{animation-delay:-4.2s}
-.room-sign[data-room=internships] .room-name{animation-delay:-5.7s}
-@keyframes room-light{0%,100%{opacity:.78;text-shadow:0 0 6px currentColor,0 1px 4px #000}50%{opacity:1;text-shadow:0 0 12px currentColor,0 1px 4px #000}}
-#frames.arc.is-focused .room-sign{opacity:0}
 #gallery #directory{left:auto;right:clamp(12px,2.7vw,40px);top:5%;transform:none;padding:7px 10px;letter-spacing:.2em;text-indent:.2em;z-index:215}
 #gallery #directory::before{margin-bottom:8px}
 #gallery #directory::after{top:7px}
@@ -1399,12 +1389,9 @@ body:not(.open) main>.language{z-index:4}
  #gallery #directory{top:3.3%;right:9px;font-size:10px;padding:4px 6px}
  #gallery #directory::before,#gallery #directory::after{width:11px}
  #gallery #directory::after{top:4px}
- #frames.arc .room-sign{gap:4px;font-size:9.5px;letter-spacing:.075em}
- .room-sign i{width:10px}
  #gallery #orbit-controls{bottom:13%}
 }
 @media(max-height:500px) and (max-width:680px){#gallery #mobile-case{display:none}#gallery #orbit-controls{bottom:9%}}
-@media(prefers-reduced-motion:reduce){.room-sign .room-name{animation:none}}
 body:not(.open) #frames.arc{opacity:.72;filter:blur(.5px)}
 body:not(.open) #entry{background:radial-gradient(ellipse at center,#000 0%,#000d 20%,#0004 50%,transparent 80%)}
 #gallery #directory{background:#050403c9;padding:9px 12px;border:1px solid #d9c8ac24;border-radius:2px}
@@ -1413,5 +1400,52 @@ body:not(.open) #entry{background:radial-gradient(ellipse at center,#000 0%,#000
  #gallery #directory{padding:6px 8px}
  #gallery #directory::after{top:6px}
  #gallery #mobile-case{top:50%;bottom:auto;display:none}
- #frames.arc .room-sign{font-size:10px}
 }
+
+/* Gallery wayfinding: the room plate, artwork marks and index share one zone. */
+#zone-plate{position:absolute;z-index:14;top:49.8%;left:50%;transform:translate(-50%,-50%);width:max-content;max-width:88vw;opacity:0;text-align:center;pointer-events:none;color:var(--zone-tint);text-shadow:0 2px 10px #000,0 0 26px #000;transition:opacity .23s ease}
+#zone-plate :is(small,strong,span){display:block;max-width:100%;text-wrap:balance}
+#zone-plate small{font:500 10px/1.35 var(--font-ui);letter-spacing:.24em;color:var(--zone-tint)}
+#zone-plate strong{font:500 clamp(14px,1.35vw,23px)/1.3 var(--folio);letter-spacing:.08em;margin-top:5px;color:var(--paper)}
+#zone-plate span{font:400 9px/1.4 var(--font-ui);letter-spacing:.1em;margin-top:5px}
+#zone-plate span:empty{display:none}
+.open #gallery[data-phase=ready] #zone-plate{opacity:1}
+.open #gallery[data-phase=ready]:has(#frames.is-focused) #zone-plate{opacity:0}
+#gallery:has(.static-space) #zone-plate{display:none}
+#gallery #orbit-controls{width:max-content;max-width:100%;bottom:9%;gap:4px}
+#orbit-controls .zone-pager{min-width:0}
+#zone-nav{display:flex;justify-content:center;padding:0 2px;gap:3px}
+#gallery #orbit-controls #zone-nav button{display:flex;align-items:center;justify-content:center;gap:5px;min-height:44px;min-width:40px;opacity:1;
+ padding:4px 8px;font:400 11px/1.2 var(--font-ui);letter-spacing:0;color:#bcb09f;background:#100e0ce3;border:1px solid #b99c6938;border-radius:2px;text-transform:none}
+#zone-nav button small{color:var(--zone-tint);font-weight:650}
+#zone-nav button span{font:inherit}
+#gallery #orbit-controls #zone-nav button:is(:focus-visible,:hover,[aria-current=true]){color:var(--paper);border-color:var(--zone-tint);background:#211a15}
+#gallery #orbit-controls #zone-nav button[aria-current=true]{box-shadow:inset 0 2px var(--zone-tint);font-weight:650}
+#frames.arc .frame .frame-zone{position:absolute;z-index:3;left:4px;bottom:4px;padding:2px 4px;font:600 9px/1.15 var(--font-ui);color:var(--zone-tint);background:#17100ddf;outline:1px solid #e9d8af38;border-radius:1px;pointer-events:none}
+#gallery[data-phase=arrival] .frame-zone,body:not(.open) .frame-zone{opacity:0}
+article .zone-tag{display:inline-block;width:fit-content;max-width:100%;margin:7px 0 6px;padding:4px 7px;border:1px solid #af9c794f;border-radius:2px;color:var(--zone-tint);font:500 11px/1.3 var(--font-ui);letter-spacing:.035em;text-align:left}
+article .case-role{display:block}
+article .index-layout .index-group h3{border-block:1px solid #bda58354;padding:12px 0;color:var(--paper);font-size:clamp(14px,1.6vw,20px);font-weight:550;letter-spacing:.045em}
+article .index-group .zone-number{color:var(--zone-tint);font:600 12px/1.4 var(--font-ui);font-variant-numeric:tabular-nums}
+article .index-group .zone-subgroup{margin:18px 0 2px;color:var(--zone-tint);font:500 12px/1.4 var(--font-ui);letter-spacing:.065em}
+article .career-lenses{margin:5px 0 9px;color:#c1b7a5;font-size:12px}
+article .career-lenses summary{cursor:pointer;padding:6px 0;min-height:28px}
+article .career-lenses .index-filters{margin:0}
+@media(max-width:950px),(pointer:coarse){
+ #gallery #orbit-controls{bottom:10%}
+ #gallery #orbit-controls #zone-nav button{min-width:36px;min-height:44px;padding:4px 6px}
+ #zone-nav button span{display:none}
+ #zone-plate strong{font-size:15px}
+ #zone-plate span{font-size:8px}
+}
+@media(max-width:680px),(pointer:coarse){
+ #gallery #orbit-controls{bottom:13%}
+ #frames.arc .frame .frame-zone{left:3px;bottom:3px;font-size:8px}
+}
+@media(max-height:510px){
+ #gallery #orbit-controls{bottom:12%}
+ #gallery #orbit-controls #zone-nav button{min-height:32px}
+}
+
+#gallery[data-phase=ready] #frames.arc:not(.is-focused) .frame:not(.zone-active):not(:focus-visible)>img{filter:brightness(calc(var(--card-light) * .62)) saturate(.68) blur(var(--sweepblur,0px))}
+#gallery[data-phase=ready] #frames.arc:not(.is-focused) .frame.zone-active{border-color:color-mix(in srgb,var(--zone-tint) 57%,transparent)}
