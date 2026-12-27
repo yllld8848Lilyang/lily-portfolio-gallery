@@ -997,6 +997,24 @@ const evidenceFilms={
 };
 const filmDurations={'yuti-tour':24,'spark-tour':20,'lamb-tour':12,'lily-motion':18,'piano-gameplay':15};
 /* VERIFIED-TOUR-MANIFEST-BEGIN */
+evidenceFilms["yuti"]=[["yuti-tour","yuti-clips.jpg","UTi · 导入测试片段、时间轴拆镜、全片与拍法分析（实际录屏）","UTi · Recorded test-clip import, shot timeline, full-film and technique analysis"]];
+filmDurations["yuti-tour"]=17;
+evidenceFilms["inspiration"]=[["spark-tour","spark-budget.jpg","Inspiration AI · 模拟滴滴营销简报、策略、预算与复盘（实际原型录屏，数值为测试）","Inspiration AI · Recorded prototype campaign brief, strategy, budget and review; illustrative figures only"]];
+filmDurations["spark-tour"]=16;
+evidenceFilms["treegift"]=[["treegift-tour","tree-gift.jpg","圣诞树礼物 · 制作人编辑回忆、信件、兑换券并预览收礼人视角（实际录屏）","A Christmas Tree for You · Recorded editing of memories, a letter, vouchers and receiver preview"]];
+filmDurations["treegift-tour"]=26;
+evidenceFilms["insightloop"]=[["insightloop-tour","insightloop.png","InsightLoop · 原始反馈、人工排序、回访问卷及未解决需求回池（实际录屏）","InsightLoop · Recorded feedback review, manual priority adjustment and follow-up reopening"]];
+filmDurations["insightloop-tour"]=21;
+evidenceFilms["places"]=[["places-tour","places-studio.jpg","我们与世界 · 示例照片排序、风格切换与高清 PNG 导出（实际录屏）","Our Places · Recorded reordering, styling and PNG export using sample photos"]];
+filmDurations["places-tour"]=17;
+evidenceFilms["house"]=[["house-tour","house-selected.png","灵感小屋 · 保存灵感、标签归类和随机扭蛋（实际录屏）","Inspiration House · Recorded saving, tagging and gacha reveal"]];
+filmDurations["house-tour"]=18;
+evidenceFilms["courier"]=[["courier-tour","star-journey.jpg","星星邮差 · 收集星星与钥匙、打开礼盒、完成第一关（实际试玩）","The Star Courier · Recorded Level 1: collecting stars and key, opening gift, completing puzzle"]];
+filmDurations["courier-tour"]=33;
+evidenceFilms["piano"]=[["piano-gameplay","piano-gameplay-poster.jpg","圣诞钢琴树 · 组合圣诞树、键盘模式切换与弹奏（实际试玩）","Christmas Piano Tree · Recorded tree assembly, keyboard mode switching and key interaction"]];
+filmDurations["piano-gameplay"]=29;
+evidenceFilms["coverlab"]=[["lamb-tour","lamb-colours.jpg","小羊封面机 · 原有界面在本地测试预览中调整文字、配色与角色贴纸；未演示原生导出","Lily Cover Studio · Recorded local preview of the original editor: text, colour and character sticker; native export not demonstrated"]];
+filmDurations["lamb-tour"]=18;
 /* VERIFIED-TOUR-MANIFEST-END */
 function filmURL(id){
  const embedded=sourceVideo[id];
