@@ -96,8 +96,8 @@ const stops=[
  text:['给利兹的 The Biskery 拍片时，我让同一张合照先出现在手机里，再出现在饼干上。两次露面，就把定制礼物和想家的心情连起来了。','For The Biskery in Leeds I showed a family photo on a phone, then on a biscuit. Repeating the image linked a personalised gift to missing home.'],ids:['biskery','fusion','inspiration']},
  {name:['团队管理','Team leadership'],label:['团队管理','Leadership'],place:['校园编辑部','Campus Newsroom'],x:18,y:81,pose:'hello',
  text:['担任校青年融媒体中心主任时，我统筹四个部门的内容协作，带成员练脚本、看数据，让一次活动从选题走到发布和复盘。','As Director of the University Youth Media Centre, I coordinated four teams. I coached members on writing scripts and reviewing data, from the first pitch to the post-publication review.'],ids:['media']},
- {name:['独立开发','Independent builds'],label:['独立开发','Tools'],place:['创作工坊','Maker Workshop'],x:50,y:82,pose:'build',
- text:['做旅行攻略时，我得来回找参考镜头、改脚本、排封面。UTi 帮我留下拍法和分镜，小羊封面机让我在同一张画布上调整人像、标题和贴纸。','Travel guides meant looking up reference shots, rewriting scripts and designing covers. I built UTi to keep filming techniques and shot lists together, and Lily Cover Studio to arrange type, stickers and portraits.'],ids:['yuti','coverlab','places','house']},
+ {name:['独立开发','Independent builds'],label:['独立开发','Building'],place:['创作工坊','Maker Workshop'],x:50,y:82,pose:'build',
+ text:['拍旅行攻略时，我用 UTi 拆镜头，再用小羊封面机排标题。做游戏时，我把同样的拆解方法用在关卡上，让玩家先学会找钥匙，再试着和影子反向走。','For travel guides, I break shots down in UTi and lay out titles in Lily Cover Studio. I also break games into small steps. Players learn to find a key before tackling a mirror-image puzzle.'],ids:['yuti','coverlab','places','house','courier','piano','treegift']},
  {name:['影像创作','Visual storytelling'],label:['影像创作','Film'],place:['小羊放映室','Lily’s Cinema'],x:82,y:81,pose:'photo',
  text:['做短片时，我会先确定观众该看见的动作，再安排镜头和转场。从电商教程到角色动画，我都用这个方法检查画面能不能把故事讲明白。','I start by choosing the action the viewer needs to see, then plan the shots and transitions around it. I use that test for product tutorials, illustrated stories and character animation.'],ids:['visual','luozi','xingyao','lily']}
 ];
@@ -106,10 +106,10 @@ function guideSrc(pose){
  return guideURL(pose+(quiet()||lightweight.matches||!guideMotion?'-still':''));
 }
 function stopNote(i){
- const d=stops[i];
- return '<div class="atlas-count">0'+(i+1)+' / 06　·　'+t(...d.place)+'</div><h3>'+t(...d.name)+'</h3><p>'+t(...d.text)+'</p><div class="atlas-links">'+d.ids.map(id=>{
-  const entry=works.find(w=>w.id===id);
-  return '<a href="'+routePath(id)+'" data-atlas-link>'+localise(entry).title+' <span aria-hidden="true">↗</span></a>';
+ const d=stops[i],compact=d.ids.length>4;
+ return '<div class="atlas-count">0'+(i+1)+' / 06　·　'+t(...d.place)+'</div><h3>'+t(...d.name)+'</h3><p>'+t(...d.text)+'</p><div class="atlas-links'+(compact?' atlas-grid':'')+'">'+d.ids.map(id=>{
+  const label=compact?plateLabel(id).split(' · ')[0]:localise(works.find(w=>w.id===id)).title;
+  return '<a href="'+routePath(id)+'" data-atlas-link>'+label+' <span aria-hidden="true">↗</span></a>';
  }).join('')+'</div>';
 }
 function stopPos(i){

@@ -229,9 +229,9 @@ const zones=[
   {id:'lab-film',zh:'AI 影像创作',en:'AI Filmmaking',ids:['biskery','luozi']}]},
  {id:'marketing',num:'03',zh:'市场营销',en:'Marketing',tint:'#f1bca5',bearing:45,max:55,groups:[
   {ids:['fusion']}]},
- {id:'internships',num:'04',zh:'实习经历',en:'Internships',tint:'#d3d2a9',bearing:70,max:83,groups:[
+ {id:'internships',num:'04',zh:'实习经历',en:'Internships',tint:'#d3d2a9',bearing:70,max:93,groups:[
   {ids:['didi','zeekr','wuyou','xingyao','rush']}]},
- {id:'creative',num:'05',zh:'校园与独立创作',en:'Campus & Independent Work',tint:'#ebc4df',bearing:90,max:Infinity,groups:[
+ {id:'creative',num:'05',zh:'校园与独立创作',en:'Campus & Independent Work',tint:'#ebc4df',bearing:115,max:Infinity,groups:[
   {ids:['media','lily','visual']}]}
 ];
 const zoneOf=new Map(zones.flatMap(zone=>zone.groups.flatMap(group=>group.ids.map(id=>[id,zone]))));
@@ -289,6 +289,9 @@ const lightweight=matchMedia('(prefers-reduced-data: reduce)');
 const staticSpace=()=>!CSS.supports('transform','matrix3d(1,0,0,0,0,1,0,0,0,0,1,0,0,0,0,1)');
 let lastMobile=null;
 const mobileMode=()=>compact.matches||coarseMotion.matches;
+// The zone controls and the frames share the same angular scale on narrow screens.
+const wallBearing=angle=>angle*(mobileMode()?.86:1);
+const lastBearing=()=>wallBearing(zones.at(-1).bearing);
 const gallery=$('#gallery');
 const quiet=()=>reducedMotion.matches;
 let introTimer=0;
@@ -378,13 +381,13 @@ const zoneButtons=zones.map(zone=>{
  button.style.setProperty('--zone-tint',zone.tint);
  button.innerHTML='<small aria-hidden="true">'+zone.num+'</small><span></span>';
  button.onclick=()=>{
-  hideMarker();camera.base=zone.bearing;camera.absolute=false;camera.hover=0;camera.pitch=0;scheduleOrbit();
+  hideMarker();camera.base=wallBearing(zone.bearing);camera.absolute=false;camera.hover=0;camera.pitch=0;scheduleOrbit();
  };
  zoneNav.append(button);return button;
 });
 let shownZone=null;
 function syncGalleryZone(force=false){
- const zone=zones.find(x=>camera.yaw<x.max)||zones.at(-1);
+ const zone=zones.find(x=>camera.yaw<wallBearing(x.max))||zones.at(-1);
  if(!force&&shownZone===zone)return;
  shownZone=zone;
  for(const p of panels)p.el.classList.toggle('zone-active',p.el.dataset.zone===zone.id);
@@ -490,7 +493,7 @@ function paintOrbit(){
  const painted=[];
  for(const item of panels){
   const flight=arrivalFlight(item,narrow);
-  const delta=item.bearing*(narrow?.86:1)+(flight?.bearing??0)-camera.yaw;
+  const delta=wallBearing(item.bearing)+(flight?.bearing??0)-camera.yaw;
   const theta=delta*deg, sn=Math.sin(theta), cs=Math.cos(theta);
   const radius=790;
   const projectionF=f*(flight?.zoom??1);
@@ -532,9 +535,10 @@ function paintOrbit(){
  scene.dataset.yaw=String(degrees);
  $('#orbit-angle').textContent=(degrees>0?'+':'')+degrees+'°';
  $('#orbit-left').disabled=degrees<=-motion.yaw;
- $('#orbit-right').disabled=degrees>=motion.yaw;
+ $('#orbit-right').disabled=degrees>=Math.round(lastBearing());
  if(narrow&&!staticSpace()){
   const nearest=painted.filter(p=>p.item.id&&p.vis>.55&&p.x>0&&p.x<w&&p.y>0&&p.y<h).sort((a,b)=>
+    Number(zoneOf.get(b.item.id)===shownZone)-Number(zoneOf.get(a.item.id)===shownZone)||
     Math.hypot(a.x-halfW,(a.y-halfH)*.95)-Math.hypot(b.x-halfW,(b.y-halfH)*.95))[0];
   const mobile=$('#mobile-case'), id=nearest?.item.id;
   mobile.hidden=!id;
@@ -571,7 +575,7 @@ function tickOrbit(now){
  const dt=camera.last?clamp(now-camera.last,1,motion.maxFrame):16.7;
  camera.last=now;
  const k=quiet()?1:1-Math.exp(-dt/motion.cameraTau);
- const target=clamp(camera.absolute?camera.hover:camera.base+camera.hover,-motion.yaw,motion.yaw);
+ const target=clamp(camera.absolute?camera.hover:camera.base+camera.hover,-motion.yaw,lastBearing());
  const previous=camera.yaw;
  camera.yaw+=(target-camera.yaw)*k;
  camera.level+=(camera.pitch-camera.level)*k;
@@ -601,7 +605,7 @@ function scheduleOrbit(continueFrame=false){
 }
 function rotate(degrees){
  hideMarker();
- camera.base=clamp((camera.absolute?camera.yaw:camera.base)+degrees,-motion.yaw,motion.yaw);
+ camera.base=clamp((camera.absolute?camera.yaw:camera.base)+degrees,-motion.yaw,lastBearing());
  camera.absolute=false;camera.hover=0;camera.pitch=0;
  scheduleOrbit();
 }
@@ -644,14 +648,14 @@ scene.addEventListener('pointermove',e=>{
    camera.drag.moved=true;scene.setPointerCapture(e.pointerId);scene.classList.add('dragging');
   }
   if(camera.drag.moved){
-   camera.base=clamp(camera.drag.base-dx*180/w,-motion.yaw,motion.yaw);camera.absolute=false;
+   camera.base=clamp(camera.drag.base-dx*180/w,-motion.yaw,lastBearing());camera.absolute=false;
    camera.hover=0;camera.pitch=0;hideMarker();scheduleOrbit();return;
   }
  }
  if(!document.body.classList.contains('open')||gallery.dataset.phase==='arrival'||marker.burst||e.pointerType!=='mouse'||mobileMode())return;
  const nx=clamp((e.clientX/w-.5)*2,-1,1),ny=e.clientY/h-.5;
  camera.absolute=!quiet();
- camera.hover=quiet()?0:openingBearing+Math.sign(nx)*Math.pow(Math.abs(nx),1.15)*(nx<0?motion.yaw+openingBearing:motion.yaw-openingBearing);camera.pitch=quiet()?0:ny*3.6;
+ camera.hover=quiet()?0:openingBearing+Math.sign(nx)*Math.pow(Math.abs(nx),1.15)*(nx<0?motion.yaw+openingBearing:lastBearing()-openingBearing);camera.pitch=quiet()?0:ny*3.6;
  marker.dx=marker.inside?e.clientX-marker.cx:0;marker.dy=marker.inside?e.clientY-marker.cy:0;
  marker.cx=e.clientX;marker.cy=e.clientY;marker.inside=true;
  const cueWidth=Math.max(54,letters.offsetWidth);
@@ -948,7 +952,7 @@ function openPage(next,from){
  const already=dialog.open;
  dialog.querySelectorAll('.cover-flight').forEach(x=>x.remove());
  page=next;photoIndex=0;renderPage();
- document.title=($('#heading')?.textContent||t('关于我','About'))+' · Lily Yang';
+ document.title=(page==='bio'?t('关于我','About'):$('#heading')?.textContent.trim()||t('作品集','Portfolio'))+' · Lily Yang';
  if(!already){
   if(!focusedEntry)focusedEntry=document.activeElement;
   dialog.showModal();
@@ -1576,7 +1580,7 @@ function renderLanguage(){
   const top=dialog.scrollTop, expanded=$('.skill-map')?.open;
   renderPage();
   if(expanded&&$('.skill-map'))$('.skill-map').open=true;
-  document.title=($('#heading')?.textContent||t('关于我','About'))+' · Lily Yang';
+  document.title=(page==='bio'?t('关于我','About'):$('#heading')?.textContent.trim()||t('作品集','Portfolio'))+' · Lily Yang';
   dialog.scrollTop=top;
  }
 }
