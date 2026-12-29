@@ -102,8 +102,8 @@ const plateCopy={
   "University Youth Media Centre · Leading four teams from campus broadcasts to live talks"
  ],
  "visual": [
-  "视觉与视频创作 · 旅行短片、城市故事与海报设计",
-  "Visual Storytelling · Travel films, city stories and posters"
+  "视觉与视频创作 · 旅行短片、城市故事与实用攻略",
+  "Visual Storytelling · Travel films, city stories and practical guides"
  ],
  "lily": [
   "Lily 小羊 · 从毛毡角色到会动的表情贴纸",
@@ -1126,6 +1126,13 @@ function renderIndex(){
 // Existing film assets. New interaction captures are merged by the recording
 // verifier, only after the actual MP4 is present on disk and has been inspected.
 const evidenceFilms={
+ visual:[
+  ["visual-york", "visual-york-poster.jpg", "约克一日游｜利兹当天往返", "York in a day | A day trip from Leeds"],
+  ["visual-ulan", "visual-ulan-poster.jpg", "乌兰布统｜跨年旅行攻略", "Ulan Butong | New Year winter travel guide"],
+  ["visual-qingpu", "visual-qingpu-poster.jpg", "上海青浦｜皮划艇体验", "Shanghai Qingpu | Kayaking experience"],
+  ["visual-pingtan", "visual-pingtan-poster.jpg", "平潭岛｜三天两晚旅行攻略", "Pingtan Island | Three days and two nights"],
+  ["visual-qiantang", "visual-qiantang-poster.jpg", "年轻人逛钱塘是什么体验？", "What is it like to explore Qiantang?"]
+ ],
  yuti:[['yuti-tour','yuti-clips.jpg','UTi · 界面步骤预览（截图剪辑）：拆镜、标记拍法、比较脚本','UTi · Screen previews edited into a walkthrough: shots, technique tags and scripts']],
  inspiration:[['spark-tour','spark-budget.jpg','Inspiration AI · 界面步骤预览（截图剪辑），预算和结果均为测试值','Inspiration AI · Screen previews edited into a walkthrough; illustrative budget and results']],
  coverlab:[['lamb-tour','lamb-colours.jpg','小羊封面机 · 界面步骤预览（截图剪辑）：构图、文字和贴纸','Lily Cover Studio · Screen previews edited into a walkthrough: layout, type and stickers']],
@@ -1179,11 +1186,11 @@ function renderFilmFigures(project){
  const films=evidenceFilms[project];
  if(!films?.length)return '';
  return films.map(([id,poster,zh,en],n)=>
- '<figure class="film" data-reveal data-film="'+id+'"><div class="film-player"><video controls playsinline preload="none" poster="'+src(cover(project==='xingyao'?id:project))+'" '+(sourceVideo[id]?'':'src="'+filmURL(id)+'"')+' aria-label="'+t(zh,en)+'"></video><button type="button" class="film-play" aria-label="'+t('播放 ','Play ')+t(zh,en)+'"><span aria-hidden="true">▶</span>'+(id==='piano-gameplay'?t('播放试玩录像','Play gameplay'):id.endsWith('-tour')||id==='lily-motion'?t('播放演示','Play demo'):t('播放成片','Play film'))+'</button></div><figcaption><small>0'+(n+1)+'</small><span>'+t(zh,en)+'</span><a href="'+(sourceVideo[id]?'#film-'+id:filmURL(id))+'" target="_blank" rel="noopener" '+(sourceVideo[id]?'data-film-export="'+id+'"':'')+'>'+t('单独打开','Open film')+' ↗</a><span class="film-status" role="status"></span></figcaption></figure>').join('');
+ '<figure class="film" data-reveal data-film="'+id+'"><div class="film-player"><video controls playsinline preload="none" poster="'+src(project==='visual'?poster:cover(project==='xingyao'?id:project))+'" '+(sourceVideo[id]?'':'src="'+filmURL(id)+'"')+' aria-label="'+t(zh,en)+'"></video><button type="button" class="film-play" aria-label="'+t('播放 ','Play ')+t(zh,en)+'"><span aria-hidden="true">▶</span>'+(id==='piano-gameplay'?t('播放试玩录像','Play gameplay'):id.endsWith('-tour')||id==='lily-motion'?t('播放演示','Play demo'):t('播放成片','Play film'))+'</button></div><figcaption><small>0'+(n+1)+'</small><span>'+t(zh,en)+'</span><a href="'+(sourceVideo[id]?'#film-'+id:filmURL(id))+'" target="_blank" rel="noopener" '+(sourceVideo[id]?'data-film-export="'+id+'"':'')+'>'+t('单独打开','Open film')+' ↗</a><span class="film-status" role="status"></span></figcaption></figure>').join('');
 }
 function renderEvidence(id){
  if(!evidenceFilms[id]?.length)return '';
- return '<section class="evidence'+(hasLeadFilm(id)?' '+id+'-preview':'')+'" aria-labelledby="media-heading"><h2 id="media-heading">'+(id==='biskery'?t('AI 成片','AI film'):id==='xingyao'?t('电商短视频 · 成片选集','E-commerce films · Selected work'):id==='lily'?t('动作对照','Motion studies'):t('操作演示','Walkthrough'))+'</h2>'+(id==='xingyao'?'<div class="xingyao-film-stack">':'')+renderFilmFigures(id)+(id==='xingyao'?'</div>':'')+'</section>';
+ return '<section class="evidence'+(hasLeadFilm(id)?' '+id+'-preview':'')+'" aria-labelledby="media-heading"><h2 id="media-heading">'+(id==='biskery'?t('AI 成片','AI film'):id==='xingyao'?t('电商短视频 · 成片选集','E-commerce films · Selected work'):id==='lily'?t('动作对照','Motion studies'):id==='visual'?t('旅行与城市影像 · 成片选集','Travel & city films · Selected work'):t('操作演示','Walkthrough'))+'</h2>'+(id==='xingyao'?'<div class="xingyao-film-stack">':id==='visual'?'<div class="visual-film-stack">':'')+renderFilmFigures(id)+(['xingyao','visual'].includes(id)?'</div>':'')+'</section>';
 }
 function renderAlbum(){
  return '<figure class="album"><button class="photo" aria-label="'+t('放大图片','Enlarge image')+'"><img alt=""></button><figcaption class="image-controls">'+controls(false)+'</figcaption></figure>';
@@ -1291,7 +1298,7 @@ function renderPage(){
   };
  } else {
   const w=localise(works.find(item=>item.id===page));
-  const leadMedia=hasLeadFilm(w.id)?(w.id==='xingyao'?renderXingyaoCover():'')+renderEvidence(w.id):renderAlbum()+renderEvidence(w.id);
+  const leadMedia=w.id==='visual'?renderEvidence(w.id)+renderAlbum():hasLeadFilm(w.id)?(w.id==='xingyao'?renderXingyaoCover():'')+renderEvidence(w.id):renderAlbum()+renderEvidence(w.id);
   const entryLink=w.id==='wuyou'?'<a class="primary-live" href="'+routePath('insightloop')+'">'+t('查看我开发的反馈工具 InsightLoop','Explore InsightLoop, the feedback tool I built')+' →</a>':liveLink(w,'primary-live');
   article.innerHTML=zoneTag(w.id)+'<small class="case-role">'+[w.role,w.time].filter(Boolean).join('　/　')+'</small>'+(w.honour?'<span class="case-honour">'+w.honour+'</span>':'')+'<h1 id="heading" lang="'+(/[\u3400-\u9fff]/.test(w.title)?document.documentElement.lang:'en')+'">'+w.title+'</h1><p>'+w.tagline+'</p>'+companyContext(w.id)+caseHighlights(w.id)+entryLink+
    (strategyCases.has(w.id)?renderStrategyMedia(w):leadMedia+renderCaseNarrative(w))+

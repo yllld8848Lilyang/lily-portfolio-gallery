@@ -1569,3 +1569,15 @@ article .demo-cover small{display:inline-block;float:right;margin-top:16px}
 .atlas-links.atlas-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px;border:0}
 article .atlas-grid a{border-top:1px solid var(--divider);gap:6px;font-size:15px;text-transform:none;letter-spacing:0}
 article .atlas-grid a:lang(en){font-size:14px}
+
+/* Film and graphic design: portrait reels and landscape features. */
+.visual-film-stack{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-items:start;gap:var(--space-4)}
+.visual-film-stack .film{margin:0;min-width:0;max-width:none}
+.visual-film-stack .film-player{background:var(--stage-dark);border:1px solid var(--divider);border-radius:var(--radius-sm);overflow:hidden}
+article .visual-film-stack .film:not(.is-playing) .film-player video,article .visual-film-stack .film.is-playing .film-player video{width:100%;aspect-ratio:9/16;max-height:none;object-fit:contain;border:0;border-radius:0}
+.visual-film-stack .film[data-film="visual-qiantang"]{grid-column:2/span 2}
+article .visual-film-stack .film[data-film="visual-qiantang"] .film-player video{aspect-ratio:16/9!important}
+.visual-film-stack .film figcaption{align-items:flex-start;justify-content:flex-start;gap:var(--space-2);padding-inline:var(--space-2)}
+.visual-film-stack .film figcaption span:not(.film-status){flex:1 1 70%}
+@media(max-width:760px){.visual-film-stack{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-film-stack .film[data-film="visual-qiantang"]{grid-column:1/-1}}
+@media(max-width:420px){.visual-film-stack{grid-template-columns:minmax(0,1fr)}.visual-film-stack .film[data-film="visual-qiantang"]{grid-column:1/-1}}

@@ -68,9 +68,9 @@ window.projectImages = {
     ['fusion-logo.jpg','小组账号头像','Group profile picture']
   ],
   visual: [
+
     ['rush-film.png','跟着 Rush 旅行','Travelling with Rush'],
     ['sichuan.png','当我的脚步踏足 · 川西','Travels in western Sichuan'],
-    ['qiantang.jpg','年轻人逛“钱塘”是一种什么样的体验？','Exploring Qiantang'],
     ['northeast.jpg','东北不太热','A chilly trip to northeast China'],
     ['fusion-logo.jpg','FUSION · 账号视觉','FUSION · Social profile']
   ],

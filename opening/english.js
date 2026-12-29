@@ -177,9 +177,9 @@ window.portfolioEnglish = {
     },
     visual: {
       title:'Film and Graphic Design', role:'Video editing and graphic design',
-      tagline:'Travel films, event posters and social media graphics',
+      tagline:'Travel guides, city films, event posters and social media graphics',
       body:[
-        'For the short film Travelling with Rush, I used a sequence of shots to tell the story of an outdoor trip. An event poster challenged me to tell a similar story in a single image.',
+        'These five films range from practical day-trip and winter travel guides to outdoor experiences and a city story. I use on-camera narration, location footage, animated type and illustrated covers to make the routes and experiences easier to understand. An event poster calls for a similar story in a single image.',
         'I also used AI to help create the profile picture and write the bio for FUSION, giving first-time visitors a quick introduction to the group’s films.'
       ]
     }
