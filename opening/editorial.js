@@ -295,18 +295,16 @@ function feedbackHandover(){
  t('如果把两条合成「提升解析速度」，第一条即使变快，编导仍得排队提交。我把等待时间和并行能力分开整理，交给产品同学分别评估。','A faster result for one video can still leave an editor queuing to submit the next. I separated processing time from parallel use so the product team could assess them independently.')+'</p></div>';
 }
 function renderContacts(){
- const links=[
-  [t('求职邮箱','Email'),'yllld8848@gmail.com','mailto:yllld8848@gmail.com'],
-  [t('中国手机','China mobile'),'+86 195 5810 7086','tel:+8619558107086'],
-  [t('英国手机','UK mobile'),'+44 7349 282270','tel:+447349282270'],
+ const contacts=[
+  [t('求职邮箱','Email'),'yllld8848@gmail.com','yllld8848@gmail.com'],
+  [t('中国手机','China mobile'),'+86 195 5810 7086','+8619558107086'],
+  [t('英国手机','UK mobile'),'+44 7349 282270','+447349282270'],
   ['LinkedIn','Lily Yang','https://www.linkedin.com/in/lily-yang-98312b439/'],
-  ['GitHub','yllld8848Lilyang','https://github.com/yllld8848Lilyang']
+  [t('微信','WeChat'),'yllld8848','yllld8848']
  ];
- return folioNav()+'<small>LILY YANG</small><h1 id="heading">'+t('联系','Contact')+'<a class="guide-friend" href="'+routePath('lily')+'" aria-label="'+t('看看小羊的其他动作','See Lily’s other gestures')+'"><img data-pose="heart" src="'+guideSrc('heart')+'" alt="" width="96" height="96"></a></h1><p>' +t('欢迎联系我，聊聊 AI 产品运营、内容运营和品牌营销的工作机会。','I’d love to hear about opportunities in AI product operations, content and brand marketing.')+'</p>'+
- '<div class="contact-list">'+links.map(([name,label,url])=>'<a href="'+url+'"'+(url.startsWith('https:')?' target="_blank" rel="noopener noreferrer"':'')+'><small>'+name+'</small><span>'+label+'</span><i aria-hidden="true">↗</i></a>').join('')+
- '<div><small>'+t('微信','WeChat')+'</small><span>yllld8848</span><button type="button" id="copy-wechat">'+t('复制微信号','Copy ID')+'</button></div></div><p id="copy-status" role="status"></p><a class="primary-live" href="#/resume">'+t('查看简历','View CV')+' →</a>';
+ return folioNav()+'<small>LILY YANG</small><h1 id="heading">'+t('联系','Contact')+'<a class="guide-friend" href="'+routePath('lily')+'" aria-label="'+t('看看小羊的其他动作','See Lily’s other gestures')+'"><img data-pose="heart" src="'+guideSrc('heart')+'" alt="" width="96" height="96"></a></h1><p>'+t('欢迎联系我，聊聊 AI 产品运营、内容运营和品牌营销的工作机会。','I’d love to hear about opportunities in AI product operations, content and brand marketing.')+'</p>'+
+ '<div class="contact-list">'+contacts.map(([name,label,value])=>'<div><small>'+name+'</small><span>'+label+'</span><button type="button" class="copy-contact" data-copy="'+value+'" data-contact="'+name+'" aria-label="'+t('复制','Copy ')+name+'">'+t('复制','Copy')+'</button></div>').join('')+'</div><p id="copy-status" role="status" aria-live="polite"></p><a class="primary-live" href="#/resume">'+t('查看英文简历','View English CV')+' →</a>';
 }
-
 
 // Recent independent work. Keep source files and personal drafts out of the gallery.
 const recentProjects = [
@@ -427,16 +425,9 @@ for(const c of recentProjects){
 }
 const cvFiles={};
 function cvDocuments(){
- const docs=[['Yang-Li-CV-CN.pdf','中文简历','ZH'],['Li_Yang_CV_UK_Marketing.pdf','UK Marketing CV','EN']];
- return '<div class="cv-documents">'+(lang==='en'?docs.reverse():docs).map(([file,label,code])=>{
-  const url=cvFiles[file]||'cv/'+file;
-  const download='<a href="'+url+'" download="'+file+'" aria-label="'+t('下载','Download ')+label+'">'+t('下载 PDF','Download PDF')+' ↓</a>';
-  return '<section class="cv-sheet"><div><h2 lang="'+code.toLowerCase()+'">'+label+'</h2><small>PDF · '+t('1 页','1 page')+'</small></div><div><a target="_blank" rel="noopener" href="'+url+'" aria-label="'+t('打开','Open ')+label+'">'+t('打开','Open')+' ↗</a>'+download+'</div></section>';
- }).join('')+'</div><div class="cv-preview">'+docs.map(([file,label])=>{
-  const preview=file.replace('.pdf','.webp');
-  const src=cvFiles[preview]||'cv/'+preview;
-  return '<details name="pdf-preview"><summary>'+t('预览','Preview')+' · '+label+'</summary><div class="cv-paper"><button class="cv-zoom" type="button" aria-pressed="false" aria-label="'+t('放大或还原','Toggle zoom on ')+label+'"><img loading="lazy" src="'+src+'" alt="'+label+'"></button></div></details>';
- }).join('')+'</div>';
+ const file='Li_Yang_CV_UK_Marketing.pdf', url=cvFiles[file]||'cv/'+file;
+ const label=t('英文简历','English CV');
+ return '<div class="cv-documents"><section class="cv-sheet"><div><h2 lang="'+t('zh','en')+'">'+label+'</h2><small>PDF</small></div><div><a target="_blank" rel="noopener noreferrer" href="'+url+'" aria-label="'+t('打开英文简历','Open English CV')+'">'+t('打开 PDF','Open PDF')+' ↗</a><a href="'+url+'" download="'+file+'" aria-label="'+t('下载英文简历','Download English CV')+'">'+t('下载 PDF','Download PDF')+' ↓</a></div></section></div>';
 }
 function projectShelf(studio=false){
  const cards=recentProjects.filter(c=>!studio||!demoFor(c.id));

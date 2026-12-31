@@ -1581,3 +1581,8 @@ article .visual-film-stack .film[data-film="visual-qiantang"] .film-player video
 .visual-film-stack .film figcaption span:not(.film-status){flex:1 1 70%}
 @media(max-width:760px){.visual-film-stack{grid-template-columns:repeat(2,minmax(0,1fr))}.visual-film-stack .film[data-film="visual-qiantang"]{grid-column:1/-1}}
 @media(max-width:420px){.visual-film-stack{grid-template-columns:minmax(0,1fr)}.visual-film-stack .film[data-film="visual-qiantang"]{grid-column:1/-1}}
+
+/* Contact copy controls: domestic recruitment edition */
+article .contact-list .copy-contact{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:70px;padding:8px 13px;border:1px solid var(--divider);border-radius:3px;text-decoration:none;color:var(--stroke-focus);white-space:nowrap;cursor:pointer;background:transparent;transition:background .16s,color .16s}
+article .contact-list .copy-contact:is(:hover,:focus-visible){background:#f3ebdc;color:#171713;border-color:#f3ebdc}
+#copy-status{min-height:1.5em;overflow-wrap:anywhere}

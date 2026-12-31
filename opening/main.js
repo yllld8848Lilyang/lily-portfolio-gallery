@@ -1275,27 +1275,34 @@ function renderPage(){
   $('.bio-name').append($('#replay svg').cloneNode(true));
   $('.bio-name').insertAdjacentHTML('beforeend','<a class="guide-friend" href="'+routePath('lily')+'" aria-label="'+t('和小羊打招呼','Meet Lily the Lamb')+'"><img data-pose="hello" src="'+guideSrc('hello')+'" alt="" width="96" height="96"></a>');
  } else if(page==='resume'){
-  const campus=localise(works.find(w=>w.id==='media'));
-  const shown=['didi','zeekr','wuyou','xingyao','rush'].map(id=>localise(works.find(w=>w.id===id)));
   article.dataset.view='resume';
-  article.innerHTML=folioNav()+'<small>LILY YANG / CV</small><h1 id="heading">'+t('简历','Curriculum vitae')+'</h1><p>'+t('杨莉 · AI 产品运营 / 内容运营 / 品牌营销','Lily Yang · AI Product Operations / Content / Brand Marketing')+'</p>'+cvDocuments()+'<button class="utility" id="print-cv">'+t('打印下方经历摘要','Print the summary below')+'</button><div class="resume-list"><h2>'+t('教育','Education')+'</h2>'+education.map((e,i)=>{
-   const item=t(e,english.education[i]);return '<div><h3>'+item.title+'</h3><small>'+e.time+'</small><p>'+item.role+'</p></div>';
-  }).join('')+'<h2>'+t('实习经历','Internships')+'</h2>'+shown.map(w=>'<div><h3><a href="'+routePath(w.id)+'">'+w.title+'</a></h3><small>'+w.time+'</small><p>'+w.role+' · '+w.tagline+'</p></div>').join('')+'</div>';
-  article.querySelector('.resume-list').insertAdjacentHTML('beforeend','<h2>'+t('校园经历','Campus leadership')+'</h2><div><h3><a href="'+routePath('media')+'">'+campus.title+'</a></h3><small>'+campus.time+'</small><p>'+campus.tagline+'</p></div>');
-  article.querySelector('.resume-list').insertAdjacentHTML('beforeend','<h2>'+t('计算机软件著作权','Software copyright')+'</h2><div><h3>'+t('乡韵集锦——特色乡村一站式综合服务平台 V1.0','Xiangyun Jijin · One-stop rural services platform V1.0')+'</h3><small>'+t('2025.02 · 共同著作权人','Feb 2025 · Joint copyright holder')+'</small></div>');
-  $('#print-cv').onclick=()=>window.print();
+  article.innerHTML=folioNav()+'<small>LILY YANG / CV</small><h1 id="heading">'+t('简历','Curriculum vitae')+'</h1>'+cvDocuments();
  } else if(page==='contact'){
   article.dataset.view='contact';
   article.innerHTML=renderContacts();
   const status=$('#copy-status');
-  $('#copy-wechat').onclick=async()=>{
-   try{
-    await navigator.clipboard.writeText('yllld8848');
-    status.textContent=t('微信号已复制','WeChat ID copied');
-   }catch{
-    status.textContent=t('请长按或选中微信号复制','Select the WeChat ID to copy it manually.');
-   }
-  };
+  for(const button of article.querySelectorAll('.copy-contact')){
+   button.onclick=async()=>{
+    const value=button.dataset.copy,name=button.dataset.contact;
+    let copied=false;
+    try{await navigator.clipboard.writeText(value);copied=true;}catch{}
+    if(!copied){
+     const textarea=document.createElement('textarea');
+     textarea.value=value;textarea.setAttribute('readonly','');
+     textarea.style.cssText='position:fixed;left:-9999px;top:0;opacity:0';
+     article.appendChild(textarea);textarea.select();textarea.setSelectionRange(0,value.length);
+     try{copied=document.execCommand('copy');}catch{}
+     textarea.remove();button.focus();
+    }
+    if(copied){
+     button.textContent=t('已复制','Copied');
+     status.textContent=t(name+'已复制',name+' copied');
+     clearTimeout(button.copyTimer);button.copyTimer=setTimeout(()=>button.textContent=t('复制','Copy'),1700);
+    }else{
+     status.textContent=t('自动复制失败，请手动复制：','Copy manually: ')+value;
+    }
+   };
+  }
  } else {
   const w=localise(works.find(item=>item.id===page));
   const leadMedia=w.id==='visual'?renderEvidence(w.id)+renderAlbum():hasLeadFilm(w.id)?(w.id==='xingyao'?renderXingyaoCover():'')+renderEvidence(w.id):renderAlbum()+renderEvidence(w.id);
